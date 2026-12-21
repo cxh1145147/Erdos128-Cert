@@ -221,8 +221,17 @@ import Erdos128
 #check Erdos128.reduction_50
 #print axioms Erdos128.reduction_50
 
+/- HighDensityExact -/
+#check Erdos128.high_density_exact_50
+#print axioms Erdos128.high_density_exact_50
+#check Erdos128.high_density_exact_50_raw
+#print axioms Erdos128.high_density_exact_50_raw
+#check Erdos128.exact_density_regimes
+#print axioms Erdos128.exact_density_regimes
+
 /- Erdos128 -/
 #check Erdos128.MiddleBound
+#check Erdos128.MiddleBound50Strict
 
 #check Erdos128.sparseHalfBound_of_middle
 #print axioms Erdos128.sparseHalfBound_of_middle
@@ -238,3 +247,5 @@ import Erdos128
 #print axioms Erdos128.middle_45
 #check Erdos128.middle_50
 #print axioms Erdos128.middle_50
+#check Erdos128.middle_50_strict
+#print axioms Erdos128.middle_50_strict
