@@ -1,0 +1,26 @@
+{
+  "lo": "9/25",
+  "hi": "373/1000",
+  "target": "1/42",
+  "cap": "373/1000",
+  "solver": "clarabel",
+  "history": [
+    {
+      "status": "PrimalInfeasible",
+      "seconds": 61.07362409999769,
+      "primal": null,
+      "dual": null,
+      "eig": null
+    }
+  ],
+  "goal": "1/42",
+  "checked": {
+    "max_coeff": -3078802861632343048322648212992,
+    "columns": 2389,
+    "bound": null,
+    "margin": null,
+    "factors": 2696,
+    "blocks": 130,
+    "scalar": 7719
+  }
+}

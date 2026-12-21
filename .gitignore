@@ -1,0 +1,16 @@
+# Lean build artifacts
+lean/.lake/
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs
+docs/logs/
+*.log
+
+# LaTeX
+*.aux
+*.bbl
+*.blg
+*.out
