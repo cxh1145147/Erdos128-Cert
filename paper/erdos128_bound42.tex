@@ -1,0 +1,548 @@
+\documentclass[11pt,a4paper]{article}
+
+\ifdefined\XeTeXversion\else\usepackage[utf8]{inputenc}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\emergencystretch=3em
+
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\-\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9\do\a\do\b\do\c\do\d\do\e\do\f}
+\makeatother
+\newcommand{\lean}[1]{{\nolinkurl{#1}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\dash}{\text{-}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\geometry{margin=1in}
+\hypersetup{
+  pdftitle={A Pure-Kernel Lean 4 Proof of the 1/42 Sparse-Half Bound for Triangle-Free Graphs},
+  pdfauthor={Cui Xinghui}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\cost}{\operatorname{cost}}
+
+\title{A Pure-Kernel Lean~4 Proof of the $n^2/42$ Sparse-Half Bound\\for Triangle-Free Graphs}
+\author{Cui Xinghui\\
+\small Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s Problem~\#128 asks whether every $n$-vertex triangle-free simple graph contains an induced subgraph on at least $\lfloor n/2 \rfloor$ vertices spanning at most $n^2/50$ edges. We prove unconditionally for all finite orders $n \ge 0$ that every triangle-free simple graph admits an induced subgraph on at least $\lfloor n/2 \rfloor$ vertices with at most $n^2/42$ edges, and we formalize the entire proof in Lean~4 strictly within the three standard axioms (\code{propext}, \code{Classical.choice}, and \code{Quot.sound}), with no compiler-trust axiom (\code{Lean.ofReduceBool}), no \code{native\_decide}, and no external graph catalogue. The middle-density band $0.228 < 2e(G)/n^2 < 0.373$ is closed by eight uncolored order-$8$ flag-algebra certificates using a two-branch, two-free-vertex fractional split inequality that accommodates six-vertex roots at order~$8$ with replacement and without independence-number caps. Inside Lean~4, all three verification layers---mathematical soundness, inductive $410$-representative coverage for triangle-free $8$-vertex graphs, and multiplicity-preserving weighted orbit aggregation with Kronecker-packed base-$2^{128}$ Gram verification---are proved in the kernel; local empty-environment replay via \code{leanchecker \dash\dash fresh} completes in $780.2$\,s. Alongside the $1/42$ theorem, we formalize all-$n$ exact $1/50$ sparse-half bounds for both low densities ($e(G) \le \frac{23}{250}n^2 = 0.092\,n^2$) and high densities ($e(G) \ge \frac{1999}{10000}n^2 = 0.1999\,n^2$), as well as exact $1/50$ sharpness for balanced $C_5$ blow-ups and balanced Petersen blow-ups.
+\end{abstract}
+
+\section{Introduction, Prior Work, and Main Results}
+
+Let $G = (V, E)$ be a finite simple graph with $n = |V|$ vertices and $m = |E|$ edges. Throughout the paper we distinguish three density quantities for $n > 0$:
+\[
+  \mu(G) = \frac{m}{n^2}, \qquad
+  \rho(G) = 2\mu(G) = \frac{2m}{n^2}, \qquad
+  \beta(G) = \min_{|S| = \lfloor n/2 \rfloor} \frac{e(G[S])}{n^2}.
+\]
+Here $\mu(G)$ is the edge-to-$n^2$ ratio, $\rho(G)$ is the ordered edge density (matching \cite{Razborov2022}), and $\beta(G)$ is the sparse-half ratio. In the Lean formalization, density hypotheses are written in cleared-denominator integer form ($2000\,m \lesseqgtr d\,n^2$ on the parameterized band, $250\,m \le 23\,n^2$ for low-density $1/50$, and $10000\,m \ge 1999\,n^2$ for high-density $1/50$) so that $n = 0$ is handled uniformly without division.
+
+Paul Erd\H{o}s conjectured---recorded as Erd\H{o}s Problem~\#128 \cite{ErdosProblems128} and studied by Erd\H{o}s, Faudree, Rousseau, and Schelp \cite{EFRS1994}---that every graph $G$ on $n$ vertices in which every induced subgraph on at least $\lfloor n/2 \rfloor$ vertices spans strictly more than $n^2/50$ edges must contain a triangle. Following the frozen specification \lean{lean/Erdos128/Spec.lean}, which aligns with \lean{FormalConjectures/ErdosProblems/128.lean} \cite{FormalConjectures128}, we write $|S| \ge \lfloor n/2 \rfloor$ as $2|S| + 1 \ge n$ and state the rational-threshold predicates for $p, q \in \N$ (interpreted as the threshold $p/q$ when $q > 0$, while the cleared-denominator predicates remain well-defined for $q = 0$):
+\begin{align*}
+  \mathrm{Erdos128RationalBound}(p, q) &:\iff \forall G,\ \bigl(\forall S,\ 2|S|+1 \ge n \Rightarrow q\,e(G[S]) > p\,n^2\bigr) \\
+  &\qquad\quad \Rightarrow \neg\,\mathrm{CliqueFree}_3(G), \\
+  \mathrm{SparseHalfBound}(p, q) &:\iff \forall G,\ \mathrm{CliqueFree}_3(G) \\
+  &\qquad\quad \Rightarrow \exists S,\ 2|S|+1 \ge n \land q\,e(G[S]) \le p\,n^2.
+\end{align*}
+The conjecture is $\mathrm{Erdos128Conjecture} = \mathrm{Erdos128RationalBound}(1, 50)$ (up to $1 \cdot n^2 = n^2$), and \lean{Erdos128.rational\_iff} proves $\mathrm{Erdos128RationalBound}(p,q) \leftrightarrow \mathrm{SparseHalfBound}(p,q)$.
+
+\subsection{Main Formalized Theorems}
+
+All results below hold unconditionally for every finite type $V$ (including $n = 0$ and odd $n$) and are formally proved in \code{Erdos128-Cert} within the standard axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}. Verbatim Lean declarations appear in Appendix~\ref{app:verbatim}.
+
+\begin{theorem}[Unconditional all-$n$ $1/42$ sparse-half bound]\label{thm:main42}
+In \lean{Erdos128.Bound42}, \lean{Erdos128.erdos\_128\_constant\_42} and \lean{Erdos128.bound\_42} establish \lean{Erdos128RationalBound 1 42} and \lean{SparseHalfBound 1 42}: every finite triangle-free simple graph $G$ on $n$ vertices contains a vertex subset $S$ with $2|S|+1 \ge n$ and $42\,e(G[S]) \le n^2$.
+\end{theorem}
+
+\begin{theorem}[Two-sided exact $1/50$ density regimes]\label{thm:exact50}
+In \lean{Erdos128.HighDensityExact}, \lean{Erdos128.exact\_density\_regimes} proves that if $G$ is a finite triangle-free simple graph on $n$ vertices satisfying
+\begin{align*}
+  250\,e(G) &\le 23\,n^2 &&\bigl(\mu(G) \le 0.092,\ \rho(G) \le 0.184\bigr), \qquad\text{or} \\
+  10000\,e(G) &\ge 1999\,n^2 &&\bigl(\mu(G) \ge 0.1999,\ \rho(G) \ge 0.3998\bigr),
+\end{align*}
+then there exists $S \subseteq V$ with $|S| = \lfloor n/2 \rfloor$ and $50\,e(G[S]) \le n^2$.
+\end{theorem}
+
+Theorem~\ref{thm:exact50} combines \lean{low\_density\_exact\_50} ($\mu \le 0.092$) and \lean{high\_density\_exact\_50} ($\mu \ge 0.1999$, an explicit finite-$n$ stability margin below the balanced $C_5$ blow-up density $1/5$). For the exact $1/50$ threshold, this leaves open the interval $0.092 < \mu(G) < 0.1999$ (equivalently $0.184 < \rho(G) < 0.3998$).
+
+\begin{theorem}[Double sharpness and constant necessity]\label{thm:tight}
+In \lean{Erdos128.Tightness}, \lean{blowupC5\_tight} and \lean{blowupPetersen\_tight} prove that for every $k \in \N$, both the balanced $C_5$ blow-up $\mathrm{blowupC5}(2k)$ and the balanced Petersen blow-up $\mathrm{blowupPetersen}(k)$ are triangle-free graphs on $10k$ vertices in which every subset $S$ with $2|S|+1 \ge 10k$ spans at least $2k^2 = (10k)^2/50$ edges, with equality attained at $|S| = 5k$. Moreover, \lean{blowupC5\_exact} proves that for every $k \in \N$ (including odd $k$), $\mathrm{blowupC5}(k)$ has exact minimum edge count $k\lfloor k/2 \rfloor$ over all subsets of size at least $\lfloor 5k/2 \rfloor$, and \lean{blowupPetersen\_exact} gives the corresponding exact minimum $2k^2$ over all subsets of size at least $5k$. Consequently, \lean{sparseHalf\_constant\_necessary} proves $\mathrm{SparseHalfBound}(p,q) \Rightarrow q \le 50p$.
+\end{theorem}
+
+\subsection{Prior Work, Literature Attribution, and Scope}
+
+A random half of an $n$-vertex triangle-free graph (which has at most $n^2/4$ edges by Mantel's theorem) yields the trivial expectation bound $\beta(G) \le 1/16$. Erd\H{o}s--Faudree--Rousseau--Schelp \cite{EFRS1994} improved this to $1/30$ (see also the historical summary in \cite{Razborov2022}), and Krivelevich \cite{Krivelevich1995} proved $\beta(G) \le 1/36 \approx 0.027778$. Keevash and Sudakov \cite{KeevashSudakov2006} proved the exact $1/50$ conjecture for $\mu \le 1/12 \approx 0.083333$ and $\mu \ge 1/5$, and Norin and Yepremyan \cite{NorinYepremyan2015} proved it for graphs with average degree at least $(2/5 - \varepsilon)n$ (for a small positive constant $\varepsilon > 0$ whose numerical value is not specified in their theorem statement), minimum degree at least $\frac{5}{14}n$, or small edit distance to the Petersen graph. Using flag algebras \cite{Razborov2007}, Razborov \cite{Razborov2022} established the published global bound $\beta(G) \le 27/1024 \approx 0.026367$, improved the low-density exact $1/50$ threshold to $\mu \le (33 - \sqrt{161})/232 \approx 0.087549$, and settled several structured subclasses (including graphs with girth at least~$5$ or $\alpha(G) \ge 2n/5$).
+
+During December 2026, several automated and formalized bounds appeared in public registries and repositories (Table~\ref{tab:landscape}; external repositories are listed as reported by their authors and were not recompiled by us). Chris Wiseman \cite{Wiseman2026} reported an all-$n$ kernel-checked Lean~4 proof at $1/39 \approx 0.025641$ using homomorphism flags; Sonny \cite{Sonny2026} reported $0.0253$ in Lean~4; Lluis Eriksson \cite{Eriksson2026} reported $31/1250 = 0.0248$ via seeded partition inequalities with partial Lean formalization; and Javier N\'{u}\~{n}ez Gallego-Albertos \cite{Nunez2026} (release \code{v2.0.0}) reported a strict bound $< 23/1000 = 0.0230$ on nonempty graphs (together with a low-density $1/50$ threshold $\mu \le 7751/80000 = 0.0968875$) using weighted selection inequalities in Lean~4 with \code{Lean.ofReduceBool}.
+
+Our contribution should be read precisely against this landscape:
+\begin{itemize}
+  \item For global bounds, we do not claim to improve on the compiler-trusted $0.0230$ threshold of \cite{Nunez2026}; rather, we provide a self-contained, unconditional all-$n$ proof at $1/42 \approx 0.023810$ checked strictly inside the Lean~4 kernel without \code{Lean.ofReduceBool} or external catalogues.
+  \item For low-density exact $1/50$, our $\mu \le 0.092$ improves on Keevash--Sudakov ($1/12$) and Razborov ($\approx 0.087549$), while \cite{Nunez2026} reports a larger low-density range ($0.0968875$); our contribution here is a self-contained exact quartic recursion and pure-kernel Bernstein formalization.
+  \item For the two-free-vertex split inequality (Theorem~\ref{thm:split}), related seeded/weighted cut ideas appear in \cite{Wiseman2026,Eriksson2026,Nunez2026}; we make no priority claim for the general family of weighted rooted cuts, and contribute the explicit two-branch algebraic formulation, its two-line proof with exact cross-term cancellation, and its kernel-checked integration into an order-$8$ flag algebra.
+\end{itemize}
+
+\begin{table}[!ht]
+\centering
+\caption{Selected published bounds and publicly archived formalizations for Erd\H{o}s Problem~\#128 ($\beta(G) \le c$; lower $c$ is stronger). Third-party Lean projects are summarized as reported by their authors.}
+\label{tab:landscape}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{0.31\textwidth} r L{0.11\textwidth} Y@{}}
+\toprule
+Reference & $c$ & Decimal & Scope / Verification Status \\
+\midrule
+Random half (trivial) & $1/16$ & $0.062500$ & Elementary expectation (via Mantel's theorem) \\
+EFRS (1994) \cite{EFRS1994} & $1/30$ & $0.033333$ & Published paper (all $n$) \\
+Krivelevich (1995) \cite{Krivelevich1995} & $1/36$ & $0.027778$ & Published paper (all $n$) \\
+Keevash--Sudakov (2006) \cite{KeevashSudakov2006} & $1/50$ & $0.020000$ & Published exact $1/50$ for $\mu \le 1/12$ or $\mu \ge 1/5$ \\
+Norin--Yepremyan (2015) \cite{NorinYepremyan2015} & $1/50$ & $0.020000$ & Published exact $1/50$ for $\bar d \ge (\frac25-\varepsilon)n$, $\delta \ge \frac{5}{14}n$, or near Petersen \\
+Razborov (2022) \cite{Razborov2022} & $27/1024$ & $0.026367$ & Published flag-algebra bound; exact $1/50$ for $\mu \le \frac{33-\sqrt{161}}{232} \approx 0.0875$ \\
+C.\ Wiseman (2026) \cite{Wiseman2026} & $1/39$ & $0.025641$ & Reported Lean~4 all-$n$, kernel-checked \\
+Sonny (2026) \cite{Sonny2026} & $253/10000$ & $0.025300$ & Reported Lean~4 public archive \\
+L.\ Eriksson (2026) \cite{Eriksson2026} & $31/1250$ & $0.024800$ & Reported exact certificate + partial Lean \\
+J.\ N\'{u}\~{n}ez Gallego-Albertos \cite{Nunez2026} & $<23/1000$ & $0.023000$ & Reported Lean~4 (\code{v2.0.0}, nonempty $G$, low-density $\mu \le \frac{7751}{80000} = 0.0968875$) with \code{Lean.ofReduceBool} \\
+\textbf{This work (\code{Erdos128-Cert})} & $\mathbf{1/42}$ & $\mathbf{0.023810}$ & \textbf{Lean~4 all-$n$, pure-kernel standard axioms only} \\
+\textbf{This work (exact $1/50$ regimes)} & $\mathbf{1/50}$ & $\mathbf{0.020000}$ & \textbf{Lean~4 pure-kernel for $\mu \le 0.092$ or $\mu \ge 0.1999$} \\
+Erd\H{o}s Conjecture (open) & $1/50$ & $0.020000$ & Open for $0.092 < \mu < 0.1999$ (in our library) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Fractional Rounding, Blow-Up Transfer, and Extremal Sharpness}
+
+A structural simplification throughout our formalization is working in exact rational arithmetic over fractional weights $x : V \to [0,1] \cap \Q$, and rounding to actual vertex subsets with zero edge loss.
+
+\subsection{Zero-Loss Fractional Rounding (\code{Basic.lean})}
+
+For $x, y : V \to \Q$, define the ordered bilinear form and fractional edge cost
+\[
+  \operatorname{pairCost}_G(x,y) = \sum_{u,v \in V} x_u \ind_{uv} y_v, \qquad
+  \cost_G(x) = \frac{1}{2}\operatorname{pairCost}_G(x,x),
+\]
+where $\ind_{uv} = 1$ if $uv \in E(G)$ and $0$ otherwise (\lean{Erdos128.arc}). For an indicator vector $\mathrm{mark}_S$, we have $\sum_v \mathrm{mark}_S(v) = |S|$ and $\cost_G(\mathrm{mark}_S) = e(G[S])$. Writing $\operatorname{slope}_G(x, i) = \sum_j \ind_{ij} x_j$ and shifting mass $t$ from vertex $j$ to vertex $i$ via $x' = x + t\,\mathbf{e}_i - t\,\mathbf{e}_j$ gives the exact identity (\lean{cost\_shift}):
+\[
+  \cost_G(x') = \cost_G(x) + t\bigl(\operatorname{slope}_G(x, i) - \operatorname{slope}_G(x, j)\bigr) - \ind_{ij}\,t^2.
+\]
+Whenever two distinct vertices $i \ne j$ lie in the strict interior $\{v : 0 < x_v < 1\}$, orienting the pair so that $\operatorname{slope}_G(x, i) \le \operatorname{slope}_G(x, j)$ and taking $t = \min(1 - x_i, x_j) > 0$ preserves $x' \in [0,1]^V$, total mass, and zero coordinates, satisfies $\cost_G(x') \le \cost_G(x)$, and strictly decreases the interior size (\lean{compress\_step}).
+
+By well-founded recursion on the interior size (\lean{compress}), there exists $y \in [0,1]^V$ with $\sum_v y_v = \sum_v x_v$, $\cost_G(y) \le \cost_G(x)$, and at most one coordinate in $(0,1)$. (In Lean this is formalized as a noncomputable existential via classical choice; fixing any vertex ordering makes the procedure deterministic.) If $\sum_v x_v \ge k$ for $k \in \N$, then $A = \{v : y_v = 1\}$ satisfies $k \le \sum_v y_v < |A| + 1$, so $|A| \ge k$. Trimming $A$ to a subset $S \subseteq A$ of cardinality $k$ only lowers $\cost_G$ by monotonicity (\lean{round\_down}, which also guarantees $S \subseteq \{v : x_v \ne 0\}$).
+
+\begin{proposition}[Zero-loss fractional rounding]\label{prop:round}
+Define $\mathrm{Good}(G, p, q)$ to mean that there exists $S \subseteq V$ with $|S| = \lfloor n/2 \rfloor$ and $q\,e(G[S]) \le p\,n^2$, and $\mathrm{FractionalGood}(G, p, q)$ to mean that there exists $x : V \to [0,1] \cap \Q$ with $2\sum_v x_v = n$ and $q\,\cost_G(x) \le p\,n^2$. Then:
+\begin{enumerate}
+  \item (\lean{good\_of\_fractional}) Any $x : V \to [0,1] \cap \Q$ satisfying $n \le 2\sum_v x_v$ and $q\,\cost_G(x) \le p\,n^2$ implies $\mathrm{Good}(G, p, q)$.
+  \item (\lean{FractionalGood.good}, \lean{Good.witness}) In particular, $\mathrm{FractionalGood}(G,p,q) \Rightarrow \mathrm{Good}(G,p,q)$, which provides the specification witness $2|S|+1 \ge n$.
+\end{enumerate}
+\end{proposition}
+
+At odd orders, integer and fractional feasibility can differ, yet universally over all finite graphs they are equivalent (\lean{sparseHalfBound\_iff\_fractional}): applying $\mathrm{SparseHalfBound}(p,q)$ to the uniform $2$-blow-up $\mathrm{blowup}(G, 2)$, trimming the resulting witness to cardinality exactly $n$ via \lean{round\_down}, and transferring back through \lean{fractional\_blowup\_iff} yields $\mathrm{FractionalGood}(G, p, q)$.
+
+\subsection{Double Exact Sharpness (\code{Tightness.lean})}
+
+The balanced $C_5$ blow-up $\mathrm{blowupC5}(k)$ has vertex set $\Z_5 \times \mathrm{Fin}\,k$, with fractional cost $\sum_{i \in \Z_5} x_i x_{i+1}$ on fiber masses $x_0,\dots,x_4 \in [0,k]$ (\lean{cycle5\_cost}). Splitting at $x_0 + x_3 \gtrless k$ yields the exact identity (\lean{cycle5\_lower}):
+\begin{align*}
+  &\sum_{i \in \Z_5} x_i x_{i+1} - k\Bigl(\sum_{i \in \Z_5} x_i - 2k\Bigr) \\
+  &\quad = \begin{cases}
+    (k-x_0)(k-x_1) + (k-x_2)(k-x_3) + x_1 x_2 + x_4(x_0+x_3-k), & x_0+x_3 \ge k, \\
+    (k-x_1)(k-x_2) + x_0 x_1 + x_2 x_3 + (k-x_4)(k-x_0-x_3), & x_0+x_3 \le k,
+  \end{cases}
+\end{align*}
+both nonnegative on $[0,k]^5$. Choosing $x_0 = x_2 = k$, $x_3 = \lfloor k/2 \rfloor$, $x_1 = x_4 = 0$ attains $k\lfloor k/2 \rfloor$ edges on $\lfloor 5k/2 \rfloor$ vertices (\lean{blowupC5\_exact}), and setting $k \mapsto 2k$ proves \lean{blowupC5\_tight}.
+
+For the Petersen graph $P$ on $\mathrm{Bool} \times \Z_5$, \lean{petersen\_bits} quantifies over all $2^{10} = 1{,}024$ Boolean membership vectors via \code{decide +kernel}, checking the $\binom{10}{5} = 252$ weight-$5$ vectors to prove that every $5$-vertex subset spans at least $2$ edges (\lean{petersen\_five}). For $\mathrm{blowupPetersen}(k)$, the $k = 0$ case is trivial and for $k > 0$ pulling back any subset of size $\ge 5k$ via \lean{blowup\_round} forces at least $2k^2$ edges, while selecting the $5$ full fibers at $(\mathrm{false},0), (\mathrm{false},2), (\mathrm{false},4), (\mathrm{true},1), (\mathrm{true},3)$---whose induced subgraph in $P$ is $2K_2 \sqcup K_1$, spanning exactly two edges---attains $2k^2$ (\lean{blowupPetersen\_exact}, \lean{blowupPetersen\_tight}). Specializing \lean{blowupC5\_tight} to $k = 1$ proves $q \le 50p$ (\lean{sparseHalf\_constant\_necessary}).
+
+\section{Low-Density and High-Density Regimes}
+
+\subsection{Low-Density Potential and Bernstein Certificates (\code{LowDensity.lean})}
+
+To establish exact rational low-density bounds for all finite $n$ without asymptotic terms, we formalize an exact neighborhood-deletion recursion controlled by a potential $H : \Q \to \Q$. Maintain a current subset $W \subseteq V$ of relative size $s = |W|/n \in [1/2, 1]$ (where $n = |V|$ is fixed throughout) and normalized density $h = 2e(G[W])/n^2 \le H(2s - 1)$. A potential $H : \Q \to \Q$ is \emph{admissible} (\lean{Low.Admissible}) if for every $s \in [1/2, 1]$ there exists $M \in [0, s/2]$ such that $H(2s-1) = sM$, $H(2s-1) - H(0) \le (2s-1)M$, and
+\[
+  H(2s-1) - H(2s - 1 - 2d) \le 2\bigl(d^2 + M(M-d)\bigr) \qquad \forall d \in \Q.
+\]
+For each $v \in W$, define $d_v = \deg_W(v)/n$ and $Q_v = \frac{1}{n^2}\sum_{w \in N_W(v)} \deg_W(w)$. Since $\sum_{v \in W} d_v = nh$ and $\sum_{v \in W} Q_v = \sum_{v \in W} d_v^2$, an averaging lemma (\lean{Low.average}, \lean{Low.find\_vertex}) guarantees that whenever $0 < h \le sM$ there exists $v \in W$ with
+\[
+  d_v > 0 \qquad\text{and}\qquad Q_v \ge d_v^2 + M(M - d_v) - \frac{sM - h}{2}.
+\]
+The recursion (\lean{Low.recurse}) proceeds on $|W|$:
+\begin{enumerate}
+  \item If $h \le H(0)$, return the indicator $\mathrm{mark}_W$ directly (total mass $sn \ge n/2$, cost $\frac{1}{2}h n^2 \le \frac{1}{2}H(0)n^2$).
+  \item Otherwise $h > H(0) \ge 0$, so \lean{find\_vertex} supplies $v \in W$ with $d_v > 0$ and the lower bound on $Q_v$ above. Because $G$ is triangle-free, $N_W(v)$ is independent, so deleting fraction $r \in [0,1]$ of $N_W(v)$ removes mass $r d_v n$ and decreases $2\cost_G / n^2$ by exactly $2r Q_v$.
+  \item If $d_v \le s - 1/2$, delete the entire neighborhood $N_W(v)$ (keeping $v$ itself, so $|W \setminus N_W(v)| < |W|$ and $s' = s - d_v \ge 1/2$). By admissibility, the new density $h' = h - 2Q_v$ satisfies $h' \le H(2s' - 1)$, and the recursion continues.
+  \item If $d_v > s - 1/2$, delete only the fraction $r = (s - 1/2)/d_v \in (0, 1]$ of $N_W(v)$ (\lean{Low.partial\_step}), leaving total fractional mass exactly $n/2$ and final normalized density $h - 2r Q_v \le H(0)$.
+\end{enumerate}
+Finally, \lean{Low.of\_admissible} passes the resulting fractional solution to \lean{good\_of\_fractional} (handling $n = 0$ directly via $x \equiv 0$).
+
+We choose the quartic ansatz
+\[
+  H_{c,A,B}(t) = c(1 + 2t + 2t^2) - A t^3 + B t^4, \qquad 0 < B \le A \le c,\quad 16c \le 1,\quad 3A^2 \le 16Bc.
+\]
+Global convexity ($3A^2 \le 16Bc \Rightarrow H''_{c,A,B} \ge 0$) bounds $H_{c,A,B}(t - 2d)$ from below by its tangent line at any $b = b(t) \in \Q$ (\lean{Low.tangent}), and completing the square in $2d$ reduces admissibility to the nonnegativity of the degree-$8$ rational polynomial \lean{Low.certificate}$(c,A,B,t,b)$ on $t \in [0,1]$ (\lean{Low.quartic\_admissible}). Nonnegativity is certified by exact positive-coefficient Bernstein expansions checked by \code{positivity} and \code{ring}:
+\begin{itemize}
+  \item For $1/42$ (\lean{low\_density\_42}): $(c, A, B) = (1/21,\; 1/40,\; 313/21000)$, supporting point $b(t) = t - 2(7/100 + t/8)$, $2$-piece Bernstein certificate on $[0, 1/2]$ and $[1/2, 1]$, covering $\rho \le 0.228$ ($\mu \le 0.114$).
+  \item For $1/50$ (\lean{low\_density\_exact\_50}): $(c, A, B) = (1/25,\; 9/250,\; 1/50)$, supporting point $b(t) = t - 2(7 + 10t)/100$, $4$-piece Bernstein certificate on $[0, 1/4]$, $[1/4, 3/8]$, $[3/8, 1/2]$, and $[1/2, 1]$, covering $\rho \le 0.184$, i.e., $250\,m \le 23\,n^2$ ($\mu \le 0.092$).
+\end{itemize}
+Parameterized bounds are likewise exported for $1/43$ ($\rho \le 0.221$), $23/1000$ ($\rho \le 0.218$), $1/44$ ($\rho \le 0.215$), and $1/45$ ($\rho \le 0.209$).
+
+\subsection{High-Density Independent-Set Expansion (\code{HighDensityIndep.lean})}
+
+Following Razborov's greedy independent-set expansion argument \cite{Razborov2022} (adapted here to exact integer cardinalities with cleared denominators so that no large-$n$ assumption is needed), let $\alpha = \alpha(G)$. If $\alpha \ge \lfloor n/2 \rfloor$, taking a $\lfloor n/2 \rfloor$-subset of a maximum independent set yields zero induced edges immediately. Otherwise $\alpha < \lfloor n/2 \rfloor$; setting $m_0 = \lfloor n/2 \rfloor$ and $b = n/2 - \alpha$, we choose a set $B \subseteq V$ of maximum cardinality among all subsets satisfying $\alpha \le |B| \le m_0$ and $e(G[B]) \le b(|B| - \alpha)$ (\lean{greedy}; nonempty because any maximum independent set satisfies the constraints). If $|B| = m_0$, then $B$ already achieves the required bound. If $s = |B| < m_0$, maximality implies $\deg_B(w) > b$ for every $w \notin B$. The heavy subset $C = \{w \notin B : \deg_B(w) > s/2\}$ is independent by triangle-freeness (\lean{heavy\_independent}), so $|C| \le \alpha$ and $D = (V \setminus B) \setminus C$ has size at least $2(m_0 - s)$ with $b < \deg_B(w) \le s/2$ on $D$. Double-counting degree deficits yields $r = m_0 - s$ vertices in $D$ adding at most $(s/2)r$ edges (\lean{independent\_expansion}), giving an induced half of density at most
+\[
+  \mathrm{expansionBound}(t) = \frac{t}{2}\Bigl(\frac{1}{2} - t\Bigr) + \frac{1}{2}\bigl(\max(0,\, \tfrac{3}{4} - 2t)\bigr)^2, \qquad t = \frac{\alpha(G)}{n}.
+\]
+Because every neighborhood in a triangle-free graph is independent, $\rho(G) \le \Delta(G)/n \le \alpha(G)/n$. Since $\mathrm{expansionBound}(373/1000) = 47387/2000000 = 0.0236935 < 1/42$ and $\mathrm{expansionBound}(2/5) = 1/50$, we obtain \lean{high\_density\_42} ($\rho \ge 0.373$, $\mu \ge 0.1865$) and \lean{high\_density\_50} ($\rho \ge 0.4$, $\mu \ge 0.2$), as well as the cap reductions \lean{indep\_degree\_reduction}.
+
+\subsection{Exact $1/50$ Stability Below $1/5$ (\code{HighDensityExact.lean})}
+
+To establish \lean{high\_density\_exact\_50} at $10000\,m \ge 1999\,n^2$ ($\mu \ge 0.1999$, $\rho \ge 0.3998$) unconditionally for all finite $n$, we first dispose of $\alpha(G) \ge 2n/5$ via \lean{good\_of\_indepNum}. Otherwise $\alpha(G) < 2n/5$ (hence $n > 0$), so every vertex has degree deficit $L(v) = 0.4 - d(v)/n \ge 0$, with average deficit $\le 0.4 - 0.3998 = 1/5000$:
+\begin{enumerate}
+  \item \emph{Pentagon extraction (\lean{pentagon}):} Set $H = \{v : d(v) \ge 0.3975\,n\}$; averaging gives $|V \setminus H|/n \le 0.08$, so $|H| \ge 0.92\,n$. For any $a \in H$, let $B = N_H(a)$ and $C = \{v \in H : N_H(v) \cap B = \varnothing\}$ (note that $B \subseteq C$ since $B$ is independent). Every vertex in $C$ has all its $H$-neighbors inside $H \setminus B$ and has $H$-degree at least $(0.3975 - 0.08)n = 0.3175\,n > |H \setminus B|/2$; hence by triangle-freeness (\lean{heavy\_independent}), $C$ is an independent set, so $|C| \le \alpha(G) < 0.4\,n$. Consequently $|H \setminus C| > 0.52\,n > \alpha(G)$, so $H \setminus C$ contains an edge, whose two endpoints each have a neighbor in $B = N_H(a)$, closing a $5$-cycle $C_5$ in $H$.
+  \item \emph{Core extraction and recovery (\lean{getCore}):} Retaining vertices with \emph{both} $d(v) \ge 0.36\,n$ and two specified nonadjacent neighbors on the $5$-cycle gives five initial independent core classes with initial exceptional mass $\le 5(0.4 - 0.3975) + 0.005 = 0.0175$ and per-core-vertex missing allowed adjacency $\le 0.0575\,n$. Every vertex with $d(v) \ge 0.36\,n$ must exceed $0.0575\,n$ neighbors in two nonadjacent classes and is absorbed into the core, leaving an exceptional set $X$ of relative mass $x \le 0.005$.
+  \item \emph{Exceptional-vertex assignment and charging (\lean{Core.assign}, \lean{Core.compare}):} No two adjacent core classes can both receive $> 0.013\,n$ neighbors from the same vertex $v$ (else the total degree deficit exceeds $2(0.013)(0.013 - 0.005) = 0.000208 > 1/5000$). Consequently (\lean{cover}), every $v \in X$ can be assigned a label $i \in \Z_5$ whose two allowed neighbor classes $i \pm 1$ contain all core classes receiving $> 0.013\,n$ neighbors from $v$; hence each of the three forbidden classes receives $\le 0.013\,n$ neighbors from $v$. Moreover, if an allowed class receives $> 0.06\,n$ neighbors from $v$, each adjacent class receives at most $(1/5000)/(0.06 - 0.005) = 1/275$ of $n$ (\lean{Core.suppress}). For each vertex, let $M$ be its missing allowed core-adjacency proportion and $B$ its forbidden core-adjacency proportion plus $x$. Every bad edge has at least one endpoint with $M \ge 0.095$ (\lean{Core.bad}); charging each bad edge to such an endpoint (paying at least once) while each missing allowed edge has at most one non-core endpoint (counted at most once, \lean{Core.row}, \lean{Core.compare}) verifies $\frac{9}{20}M \ge \frac{12}{5}B$ in all three cases of how many allowed classes exceed $0.06\,n$:
+  \begin{center}
+  \scriptsize
+  \begin{tabular}{@{}c r r r@{}}
+    \toprule
+    Allowed classes $> 0.06$ & $M$ lower bound & $B$ upper bound & $\frac{9}{20}M - \frac{12}{5}B$ lower bound \\
+    \midrule
+    $0$ & $0.270$ & $0.044$ & $159/10000$ \\
+    $1$ & $0.135$ & $2/275 + 0.018$ & $21/220000$ \\
+    $2$ (paying vertex) & $0.095$ & $3/275 + 0.005$ & $201/44000$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \item \emph{Weighted five-half averaging:} Letting $p_i \in [0.195, 0.21]$ be the assigned class proportions and $q_i = p_i + p_{i+2} \le 0.405$, the five fractional halves taking classes $i, i+2$ fully and class $i-1$ with weight $t_i = (1/2 - q_i)/p_{i-1} \in [9/20, 3/5]$ have average template cost $\frac{1}{5}\sum_i p_i(1/2 - q_i) = \frac{1}{50} - \frac{1}{10}\sum_i (q_i - 2/5)^2 \le \frac{1}{50}$. Across the five copies, every missing template edge saves at least $9/20$ (\lean{coeff\_min}) and every bad edge costs at most $2 + (3/5)^2 \le 12/5$ (\lean{coeff\_max}, \lean{Core.budget}). Choosing the best of the five fractional halves and applying \lean{good\_of\_fractional} produces an exact $\lfloor n/2 \rfloor$-vertex subset with $\le n^2/50$ edges.
+\end{enumerate}
+
+\section{The Two-Branch Two-Free-Vertex Fractional Split Inequality}
+
+Exploratory SDP probes on colored order-$5$ and order-$6$ max-cut and optimal-half relaxations plateaued around $0.0260$--$0.0264$. Switching to an uncolored order-$8$ flag algebra equipped with a two-free-vertex rooted split inequality lowered the middle-density band $[0.228, 0.373]$ cleanly below $1/42$: because the inequality uses only two free vertices $u, v$ beyond a root tuple of size $r$, an order-$8$ model directly supports six-vertex roots ($r = 6$, yielding up to $64$ root-neighborhood patterns per root graph) with no independence-number cap.
+
+\begin{theorem}[Two-branch fractional split inequality; \code{Erdos128.Cert.split\_nonneg}]\label{thm:split}
+Let $G = (V, E)$ be any finite simple graph on $n$ vertices (not assumed triangle-free) with $\neg\,\mathrm{FractionalGood}(G, p, q)$ and $2m \le H n^2$. Let $t \in \Q_{>0}$ and let $s : V \to [-1, 1] \cap \Q$ be any vertex weight function. Define
+\[
+  \operatorname{splitTerm}_{p,q}(H, t, e, a, b)
+  \;=\; q\Bigl(e(1+a)(1+b) - H(a+b) + H\Bigl(t + \frac{ab}{t}\Bigr)\Bigr)
+        - 8p\Bigl(1 + ab + t + \frac{ab}{t}\Bigr).
+\]
+Then
+\[
+  \sum_{u \in V} \sum_{v \in V} \operatorname{splitTerm}_{p,q}\bigl(H, t, \ind_{uv}, s(u), s(v)\bigr) \;\ge\; 0.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $\neg\,\mathrm{FractionalGood}(G, p, q)$, the zero function excludes $n = 0$, so $n > 0$. For any $x : V \to \Q$ and $d > 0$ with $0 \le x_v \le 2d$ and $\sum_v x_v = dn$, scaling $g_v = x_v/(2d) \in [0,1]$ yields $2\sum_v g_v = n$ and hence (\lean{half\_test})
+\begin{equation}\label{eq:halftest}
+  q\,\operatorname{pairCost}_G(x, x) \;\ge\; 8p\,n^2 d^2.
+\end{equation}
+Applying \eqref{eq:halftest} to $x \equiv 1$ ($d = 1$) gives $q(2m) \ge 8p\,n^2$; combining with $2m \le H n^2$ gives $qH - 8p \ge 0$.
+
+Set $S = \frac{1}{n}\sum_v s(v) \in [-1, 1]$ and $x_v = 1 + s(v)$. Summing $\operatorname{splitTerm}$ over $u, v \in V$ gives
+\[
+  \Sigma \;=\; q\Bigl(\operatorname{pairCost}_G(x, x) - 2HSn^2 + H\Bigl(t + \frac{S^2}{t}\Bigr)n^2\Bigr)
+             - 8p\Bigl(1 + S^2 + t + \frac{S^2}{t}\Bigr)n^2.
+\]
+For every $u \in \Q$, $t + u^2/t - 2u = (t-u)^2/t \ge 0$, so $(qH - 8p)\frac{(t-u)^2}{t}n^2 \ge 0$.
+
+\emph{Case 1: $S \ge 0$.} Taking $d = 1 + S > 0$ in \eqref{eq:halftest} yields $q\,\operatorname{pairCost}_G(x, x) \ge 8p\,n^2(1+S)^2$. Hence
+\[
+  \Sigma \;=\; \bigl(q\,\operatorname{pairCost}_G(x, x) - 8p\,n^2(1+S)^2\bigr)
+              + (qH - 8p)\frac{(t - S)^2}{t}n^2 \;\ge\; 0.
+\]
+
+\emph{Case 2: $S < 0$.} Define $y_v = 1 + s(v) - 2S$ and $z_v = 1 - s(v)$. Both lie in $[0, 2(1-S)]$ and have sum $(1-S)n$, so \eqref{eq:halftest} at $d = 1 - S > 0$ gives $q\,\operatorname{pairCost}_G(y,y) \ge 8p\,n^2(1-S)^2$ and $q\,\operatorname{pairCost}_G(z,z) \ge 8p\,n^2(1-S)^2$. By the exact pointwise identity
+\[
+  y_u y_v - S\,z_u z_v
+  \;=\; (1 + s_u - 2S)(1 + s_v - 2S) - S(1 - s_u)(1 - s_v)
+  \;\equiv\; (1 - S)\bigl[(1 + s_u)(1 + s_v) - 4S\bigr],
+\]
+multiplying by $\ind_{uv}$, summing over $u, v \in V$, and cancelling $1 - S > 0$ from $q\,\operatorname{pairCost}_G(y,y) + (-S)\,q\,\operatorname{pairCost}_G(z,z) \ge (1-S)\,8p\,n^2(1-S)^2$ yields
+\[
+  q\bigl(\operatorname{pairCost}_G(x, x) - 4S(2m)\bigr) \;\ge\; 8p\,n^2(1 - S)^2.
+\]
+Since $-S > 0$ and $2m \le H n^2$, replacing $-4S(2m)$ by $-4SHn^2$ gives
+\[
+  \Sigma \;\ge\; \bigl(q\,\operatorname{pairCost}_G(x, x) - 4qHSn^2 - 8p\,n^2(1-S)^2\bigr)
+                + (qH - 8p)\frac{(t + S)^2}{t}n^2 \;\ge\; 0. \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+In \lean{Values.lean}, each \lean{Cut} stores natural-number parameters $w \in \N$ and $l, i, j > 0$ together with a packed lookup table for $z(x) \in [-l, l] \cap \Z$ (encoding $s(x) = z(x)/l$, $t = i/j$, and $H = h/1000$). The lemma \lean{Cut.identity} verifies that \lean{Cut.eval} equals $w \cdot 1000\,i\,j\,l^2 \cdot \operatorname{splitTerm}_{1,42}(h/1000, i/j, e, z(x)/l, z(y)/l)$. For any fixed root tuple $u : \mathrm{Fin}\,r \to V$ (including tuples with repeated vertices), defining $s(v)$ from the $r$-bit adjacency vector of $v$ to $u_0, \dots, u_{r-1}$ makes Theorem~\ref{thm:split} hold unconditionally for $u$, and summing over all $u \in V^r$ yields a nonnegative polynomial in order-$(r+2)$ with-replacement subgraph counts.
+\end{remark}
+
+\section{Order-8 Pure-Kernel Flag-Algebra Verification}
+
+To avoid trusting any SDP solver, external graph catalogue, precomputed flag multiplication table, or compiler evaluation (\code{Lean.ofReduceBool}), we verify all three layers of the eight-slice $1/42$ proof directly inside the Lean~4 kernel (\lean{lean/Erdos128/Cert/}). All declarations below live in namespace \lean{Erdos128.Cert} unless stated otherwise.
+
+\subsection{Layer 1: With-Replacement Sampling and Soundness (\code{Sampling.lean}, \code{Values.lean}, \code{Finish.lean})}
+
+To prove \lean{Good G 1 42} on a closed density band $l\,n^2 \le 2000\,m \le h\,n^2$ (\lean{finish}), we argue by contradiction. Assuming $\neg\,\mathrm{Good}(G, 1, 42)$, Proposition~\ref{prop:round} gives $\neg\,\mathrm{FractionalGood}(G, 1, 42)$, forming the hypothesis \lean{Band G l h} (which immediately excludes $n = 0$ via the zero function).
+
+For each root/free split $(r, k) \in \{(0,4), (2,3), (4,2), (6,1)\}$ (with $r + 2k = 8$), a certificate consists of four validated components $C : \mathrm{Four}$ satisfying \lean{Four.Valid} (meaning \lean{Test.ok} holds for each of the four splits, which checks block dimensions, factor bounds, Gram-row consistency, positive cut parameters $l,i,j > 0$, and that linear terms vanish whenever $k \ne 1$). On a tuple $(u, x, y) \in V^r \times V^k \times V^k$, \lean{Test.term} checks whether the induced adjacency code of $u$ matches a registered canonical root graph; mismatches return $0$, while matches call \lean{Block.value} to evaluate the Gram matrix entry $M_{a,b} = \sum_j f_j(a) f_j(b)$ (at flag indices $a, b$ of $x, y$, which may itself be negative when $a \ne b$) plus, for $k = 1$, density rows and Theorem~\ref{thm:split} cuts. Summing over both free tuples $x, y \in V^k$ for each fixed root $u$ reassembles the Gram terms into $\sum_j \bigl(\sum_{x \in V^k} f_j(\mathrm{flag}(u, x))\bigr)^2 \ge 0$ (\lean{value\_sum}); hence under \lean{Band G l h} and \lean{Test.ok}, the full sum of \lean{Test.term} over all with-replacement tuples $V^r \times V^k \times V^k$ is nonnegative (\lean{term\_nonneg}), with no collision correction required because every root tuple is valid for squares, density rows, and Theorem~\ref{thm:split}.
+
+For any $f : \mathrm{Fin}\,8 \to V$, the pullback $\mathrm{SimpleGraph.comap}\,f\,G$ is triangle-free (\lean{pullback\_free}). Precomposition invariance of $\mathrm{Fin}\,8 \to V$ under $S_8$ (\lean{sampling}) converts each of the four nonnegative sums into an orbit sum, and summing the four components
+\[
+  C.\mathrm{value}(l, h, E) = \operatorname{orbit}_{0,4}(E) + \operatorname{orbit}_{2,3}(E) + \operatorname{orbit}_{4,2}(E) + \operatorname{orbit}_{6,1}(E)
+\]
+gives $0 \le \sum_{f : \mathrm{Fin}\,8 \to V} C.\mathrm{value}\bigl(l, h, \mathrm{pull}(\mathrm{board}\,G, f)\bigr)$ (\lean{orbit\_sum\_nonneg}). Since each $\operatorname{orbit}_{r,k}$ is isomorphism-invariant (\lean{orbit\_iso}), proving $C.\mathrm{value}(l, h, \mathrm{board8}(\mathrm{cat8.graph}\,i)) < 0$ for every $i \in \mathrm{Fin}\,410$ makes the sum strictly negative for $n > 0$, yielding the desired contradiction (\lean{finish}).
+
+The single $5$-root cut $[5, 28, 1167, 56]$ appearing in slice $228$ (quantized weight $68$ at $D = 10^6$, with $56/1000 = 7/125$ and multiplicity unit $5{,}712$) is lifted into the $6$-root layer by summing over an extra vertex position across all $38$ six-vertex root graphs. The main theorem verifies the resulting $6$-root cuts directly (so soundness never trusts the exporter), while \lean{Five.transport} independently proves in the kernel that the lifted weighted multiset agrees with the direct $5$-root definition on all $38$ six-vertex root graphs.
+
+\subsection{Layer 2: Inductive $410$-Representative Coverage (\code{Classification.lean}, \code{Reps.lean}, \code{Orbits.lean})}
+
+Enumerating all $4{,}682{,}270$ labelled triangle-free graphs on $8$ vertices in the kernel is unnecessary. Python enumerates and deduplicates canonical triangle-free representatives for orders $0, 1, \dots, 8$ (counts $1, 1, 2, 3, 7, 14, 38, 107, 410$), and Lean proves \emph{coverage} inductively in \lean{Classification.lean}: given that every triangle-free graph on $\mathrm{Fin}\,m$ is isomorphic to a representative in $\mathrm{cat}_m$, any triangle-free graph $H$ on $\mathrm{Fin}(m+1)$ restricts along \lean{Fin.succ} to $\mathrm{Fin}\,m$ (viewing vertex~$0$ as the newly added vertex; equivalently relabelling vertex $m$), so after permuting the old $m$ vertices to $\mathrm{cat}_m(i)$, the neighborhood of the new vertex is an independent subset $S \subseteq \mathrm{Fin}\,m$. A compact witness table in \lean{Reps.lean} supplies, for every $(i, S)$ with $S$ independent in $\mathrm{cat}_m(i)$, a target index $j < |\mathrm{cat}_{m+1}|$ and an explicit permutation $\tau \in S_{m+1}$ mapping the extension to $\mathrm{cat}_{m+1}(j)$. Kernel verification of this table (\lean{cover8}) proves \lean{classify\_comap} (Lean verifies coverage of all triangle-free $8$-vertex pullbacks; pairwise non-isomorphism of the $410$ representatives is not needed for soundness). Separately, \lean{rep8\_free} verifies via \lean{graph\_laws} that all $410$ representatives are themselves triangle-free.
+
+\subsection{Layer 3: Multiplicity-Preserving Orbit Aggregation and Packed Arithmetic}
+
+A direct sum over $410 \times 8! = 16{,}531{,}200$ permutations (per root size) in kernel reduction would be far too slow. We compress the kernel work through three provably equivalent layers:
+\begin{enumerate}
+  \item \emph{Tile, root-automorphism, and parallel lane evaluation (\code{Tiles.lean}, \code{Roots.lean}, \code{Digits.lean}, \code{Lanes.lean}):} For each $(r, k)$, $S_8$ is factored into unordered free-set pairs $(X, Y)$ (restoring $(k!)^2$ and both orientations via \lean{flag\_perm} and \lean{cross\_perm}), canonical root representatives, and root automorphisms $\mathrm{Aut}(g)$. Within each tile, \lean{gather\_at} extracts all eight vertices' root-adjacency masks in parallel $8$-bit lanes and \lean{lanes\_spec} evaluates root automorphisms in carry-free $16$-bit lanes.
+  \item \emph{Multiplicity-preserving weighted aggregation (\code{Trace.lean}, \code{Read.lean}, \code{Connect.lean}):} Across all $410$ host graphs and all four root sizes, the tile-automorphism expansion produces $988{,}416$ raw $32$-bit event records ($14{,}350$ for $r=0$, $229{,}600$ for $r=2$, $536{,}064$ for $r=4$, and $208{,}402$ for $r=6$). Many records in a column share the same $32$-bit word $(i_{\mathrm{block}}, e, f, a, b)$ up to swapping $(a,b)$ with $(e,f)$. The shared layer (\lean{Orbits0}--\lean{Orbits5}) verifies once across all eight slices that every raw event maps to a deduplicated slot $j$ by summing unit shifts $1 \ll (16j)$ in base $2^{16}$. Because the maximum per-column raw event count is $20{,}160 < 65535 = 2^{16} - 1$, \lean{counted} (requiring $< 65536$) and \lean{counted\_mass} (requiring $< 65535$, as used in \lean{replay}) prove that no carry can occur (including into an out-of-bounds error slot), that the weighted sum equals the exact raw sum for every integer evaluator, and that total multiplicity equals $V.\mathrm{counts} \bmod 65535$. This reduces $988{,}416$ raw records to $221{,}790$ weighted items ($4{,}244$ for $r=0$, $65{,}008$ for $r=2$, $132{,}171$ for $r=4$, and $20{,}367$ for $r=6$---a $4.46\times$ reduction from raw tile-automorphism records and a $298\times$ reduction relative to the $4 \times 410 \times 8! = 66{,}124{,}800$ naive permutations across all four root sizes). On our benchmark machine, this cut shared \code{leanchecker \dash\dash fresh} time by $49.4\%$ ($1013.9$\,s $\to$ $512.8$\,s) and cut the sequential numerical replay of Slice~228's nine numerical modules by $3.0\times$ ($100.6$\,s $\to$ $33.4$\,s).
+  \item \emph{Kronecker-packed Gram verification and safe bias accumulation (\code{Packed.lean}, \code{Rows.lean}, \code{Fast.lean}, \code{Accum.lean}):} Each SOS factor vector of length $d$ is packed in base $\mathrm{radix} = 2^{128}$ with $\mathrm{unitBias} = 2^{40}$, and each Gram row uses $\mathrm{bias} = 2^{100}$. Under \lean{factorsOK} (at most $256$ factors, each packed integer $x < 2^{128d}$, and each shifted digit $< 2^{41}$, i.e., signed factor entries in $[-2^{40}, 2^{40}-1]$), \lean{row\_spec} proves that for all valid indices $i, j < d$, extracting digit $j$ of the packed row sum minus $2^{100}$ recovers the exact Gram entry with zero inter-slot carries. The fast natural-number evaluators are connected back to the mathematical definitions by \lean{fastRow\_eq} (\lean{Rows.lean}) and \lean{item6\_eq} (\lean{Fast.lean}), while \lean{estimate\_ge} (\lean{Accum.lean}) proves that clamping shifted $r = 6$ terms via \code{Int.toNat} can only increase the evaluated upper bound, preserving soundness whenever the final integer sum is strictly negative.
+\end{enumerate}
+
+\subsection{Eight-Slice Assembly on $[0.228, 0.373]$ and Order-$8$ Obstruction at $1/43$}
+
+The certificates were discovered using Clarabel in \code{python/erdos128\_sdp/}, reconstructed at $D = 10^{11}$ in exact integer arithmetic (\code{evidence/round2/}), and re-quantized in \lean{export\_lean.py} to $D \in \{10^6, 10^7\}$ (SOS factors scaled by $D$, scalar weights by $D^2$, nearest-even integer rounding). Table~\ref{tab:slices} reports both the Lean data counts (including the $32$ lifted $6$-root cuts replacing the single $5$-root cut in slice $228$, giving $38 - 1 + 32 = 69$ Lean cuts in slice $228$ and $660$ Lean scalar rows overall, versus $629$ pre-lift quantized scalar rows and $684$ original $D = 10^{11}$ scalar rows) and the $12$-digit ceiling upper bounds of the original $D = 10^{11}$ Python integer certificates (note that Lean proves the uniform rational threshold $1/42$ rather than the tighter decimal constant $0.023809356438$).
+
+In \lean{Bound42.lean}, the private lemma \lean{adjacent} stitches the eight closed bands contiguously across $[228/1000, 373/1000]$ to prove \lean{middle\_bound\_42 : MiddleBound 1 42 228 373}. Note that \lean{MiddleBound} also supplies open-interval strictness and the two cap hypotheses $1000\,\alpha(G) < 373\,n$ and $1000\,\Delta(G) < 373\,n$, which \lean{middle\_bound\_42} simply ignores because the eight slices establish the stronger uncapped closed-band result. Combining with \lean{low\_density\_42} and \lean{high\_density\_42} via \lean{middle\_42} (\lean{Middle.lean}) and \lean{rational\_iff} yields Theorem~\ref{thm:main42}.
+
+\begin{table}[!ht]
+\centering
+\caption{The eight closed density slices covering $\rho \in [228/1000, 373/1000]$. Each slice defines $48$ blocks and certifies all $410$ columns strictly negative ($3{,}280$ total columns). ``Active SOS'' counts blocks with nonempty factor lists; ``Lean scalar'' counts density rows plus post-lift Lean cuts (slice $228$ lifts $1$ five-root cut into $32$ six-root cuts, so $38 - 1 + 32 = 69$). File sizes are in KiB ($1024$\,B; total $30{,}086{,}373$\,B). The last column gives $12$-digit \emph{ceiling} upper bounds from the original $D = 10^{11}$ Python certificates (\code{coverage.json}); Lean proves the uniform threshold $1/42 \approx 0.023809523810$.}
+\label{tab:slices}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l c r r r r r r@{}}
+\toprule
+Slice & $\rho \in [\text{lo}, \text{hi}]$ & Lean $D$ & Active SOS & Factors & Lean scalar (d$+$c) & \code{Data*} (KiB) & Orig.\ $D{=}10^{11}$ ceiling \\
+\midrule
+\lean{slice\_228} & $[0.228, 0.280]$ & $10^6$ & $46$ & $362$ & $71$ ($2 + 69$) & $3{,}772.1$ & $0.023799364484$ \\
+\lean{slice\_280} & $[0.280, 0.300]$ & $10^6$ & $46$ & $334$ & $73$ ($5 + 68$) & $3{,}723.3$ & $0.023809356438$ \\
+\lean{slice\_300} & $[0.300, 0.310]$ & $10^7$ & $44$ & $312$ & $92$ ($7 + 85$) & $3{,}707.8$ & $0.023809330801$ \\
+\lean{slice\_310} & $[0.310, 0.320]$ & $10^6$ & $42$ & $308$ & $89$ ($6 + 83$) & $3{,}682.3$ & $0.023808641876$ \\
+\lean{slice\_320} & $[0.320, 0.330]$ & $10^7$ & $42$ & $297$ & $83$ ($13 + 70$) & $3{,}649.5$ & $0.023806857070$ \\
+\lean{slice\_330} & $[0.330, 0.340]$ & $10^6$ & $42$ & $294$ & $68$ ($12 + 56$) & $3{,}659.7$ & $0.023803626252$ \\
+\lean{slice\_340} & $[0.340, 0.350]$ & $10^6$ & $38$ & $270$ & $80$ ($14 + 66$) & $3{,}606.2$ & $0.023801275491$ \\
+\lean{slice\_350} & $[0.350, 0.373]$ & $10^7$ & $36$ & $248$ & $104$ ($14 + 90$) & $3{,}580.5$ & $0.023806534717$ \\
+\midrule
+Total / Max & $[0.228, 0.373]$ & --- & $336$ & $2{,}425$ & $660$ ($73 + 587$) & $29{,}381.2$ & $\le 0.023809356438 < \frac{1}{42}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Exploratory order-$8$ feasibility witness at $1/43$]
+Outside Lean, \lean{python/erdos128\_sdp/replay.py} checks an archived rational primal witness \lean{evidence/round2/obstruction43.json.gz} (density $\rho \approx 0.301282$, total integer weight $10^{16}$ across all $410$ positive entries): all $48$ raw moment matrices are certified strictly positive definite by integer lower Schur complements, and all $76$ density rows on $[0.30, 0.31]$ together with all $1{,}747$ archived split inequalities (a superset of all $329$ distinct cut masks used in the eight $1/42$ certificates) are strictly positive at threshold $1/43$, with exact minimum split ratio $268196757868534109581 / 11528402994328649938400 \approx 0.023264 > 1/43$. This witness is verified only in Python and establishes specifically that the \emph{fixed} relaxation on $[0.30, 0.31]$ with those $48$ raw blocks and $1{,}747$ archived cuts cannot refute $1/43$. Because the split coefficients depend on the interval upper endpoint $H$, this fixed-interval witness does \emph{not} rule out finer density subintervals (indeed, narrowing $[0.300, 0.310]$ to $[0.300, 0.305]$ already violates $2$ density rows and $202$ split rows on this witness), new cut parameters, or higher-order relaxations.
+\end{remark}
+
+\section{Formal Verification, Axiom Audit, and Reproducibility}
+
+The Lean~4 library is built with Lean~\code{v4.35.0} and Mathlib~\code{v4.35.0} (pinned in \lean{lean/lake-manifest.json} at commit \code{56a005855ea17e0b0958f73ec801ae140b0a1679}) \cite{MouraUllrich2021,Mathlib2020}, with \lean{certxiv.json} set to \code{\{"lean": ["lean"]\}}. The project comprises $112$ library modules plus \lean{AuditAxioms.lean}: $32$ hand-written Lean files totaling $5{,}311$ lines ($3{,}101$ in the core/entry/audit files and $2{,}210$ in \lean{Erdos128/Cert/}) and $81$ generated data/check files totaling $39{,}192{,}070$ bytes (largest single file \lean{Data228.lean}, $3{,}862{,}611$ bytes).
+
+\subsection{Frozen Specification and Axiom Audit}
+
+The script \lean{scripts/verify\_all.ps1} enforces the exact LF-normalized SHA-256 digest of the frozen specification \lean{lean/Erdos128/Spec.lean}:
+\[
+  \texttt{fb550b5856c543d1618fce456d52a43cee533425956dd095f823b68715a486ca},
+\]
+scans all $113$ Lean files (\lean{Erdos128.lean}, \lean{Erdos128/**}, and \lean{AuditAxioms.lean}) after stripping line and nested block comments for the forbidden tokens \code{sorry}, \code{admit}, \code{native\_decide}, \code{axiom}, and \code{Lean.ofReduceBool} (zero hits), runs \code{lake build Erdos128}, type-checks \lean{AuditAxioms.lean}, and with \code{\dash FreshReplay} runs \code{lake env leanchecker \dash\dash fresh Erdos128}. Only \lean{Spec.lean}'s digest is enforced by the script; Appendix~\ref{app:inventory} lists the remaining file digests for reference.
+
+In \lean{lean/AuditAxioms.lean}, explicit \code{\#print axioms} commands inspect $118$ selected declarations, and a Lean metaprogram iterates over every theorem declaration (\code{.thmInfo}) defined in all $112$ imported \code{Erdos128} and \code{Erdos128.*} modules---including private lemmas and generated auxiliary theorems---verifying that the axiom dependency set of each of the \textbf{$11{,}088$ theorem declarations} is a subset of \code{\{propext, Classical.choice, Quot.sound\}}. (We distinguish this author-verified standard-axiom audit from independent journal-side certification.) Table~\ref{tab:claims} summarizes the headline declarations.
+
+\begin{table}[!ht]
+\centering
+\caption{Structured inventory of headline Lean~4 declarations audited by \lean{lean/AuditAxioms.lean}. Every entry's axiom dependencies lie inside \code{\{propext, Classical.choice, Quot.sound\}}. The eight slice theorems and \lean{MiddleBound} include a \code{[DecidableRel G.Adj]} typeclass argument; entries summarize the mathematical content rather than verbatim Lean types (see Appendix~\ref{app:verbatim} for verbatim signatures).}
+\label{tab:claims}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{0.31\textwidth} L{0.21\textwidth} Y@{}}
+\toprule
+Qualified Lean Name & Defining Module & Mathematical Summary \\
+\midrule
+\lean{Erdos128.erdos\_128\_constant\_42} & \lean{Erdos128.Bound42} & $\mathrm{Erdos128RationalBound}\ 1\ 42$ (Theorem~\ref{thm:main42}) \\
+\lean{Erdos128.bound\_42} & \lean{Erdos128.Bound42} & $\mathrm{SparseHalfBound}\ 1\ 42$ (all-$n$ sparse-half form) \\
+\lean{Erdos128.middle\_bound\_42} & \lean{Erdos128.Bound42} & $\mathrm{MiddleBound}\ 1\ 42\ 228\ 373$ (8-slice assembly) \\
+\lean{Erdos128.slice\_228} $\dots$ \lean{slice\_350} & \lean{Erdos128.Cert.Slice*} & $\mathrm{Good}\ G\ 1\ 42$ on each closed band in Table~\ref{tab:slices} ($8$ theorems) \\
+\lean{Erdos128.exact\_density\_regimes} & \lean{Erdos128.HighDensityExact} & $250m \le 23n^2 \lor 10000m \ge 1999n^2 \Rightarrow \mathrm{Good}\ G\ 1\ 50$ (Theorem~\ref{thm:exact50}) \\
+\lean{Erdos128.low\_density\_exact\_50} & \lean{Erdos128.LowDensity} & $250m \le 23n^2 \Rightarrow \exists V',\ 2|V'|+1 \ge n \land 50e(G[V']) \le n^2$ \\
+\lean{Erdos128.high\_density\_exact\_50\_raw} & \lean{Erdos128.HighDensityExact} & $10000m \ge 1999n^2 \Rightarrow \exists V',\ 2|V'|+1 \ge n \land 50e(G[V']) \le n^2$ \\
+\lean{Erdos128.blowupC5\_exact} & \lean{Erdos128.Tightness} & $\mathrm{LeastAt}\ (\mathrm{blowupC5}\ k)\ (5k/2)\ (k(k/2))$ for all $k \in \N$ \\
+\lean{Erdos128.blowupPetersen\_exact} & \lean{Erdos128.Tightness} & $\mathrm{LeastAt}\ (\mathrm{blowupPetersen}\ k)\ (5k)\ (2k^2)$ for all $k \in \N$ \\
+\lean{Erdos128.blowupC5\_tight} & \lean{Erdos128.Tightness} & $\mathrm{Tight}\ (\mathrm{blowupC5}\ (2k))\ k$ (Theorem~\ref{thm:tight}) \\
+\lean{Erdos128.blowupPetersen\_tight} & \lean{Erdos128.Tightness} & $\mathrm{Tight}\ (\mathrm{blowupPetersen}\ k)\ k$ (Theorem~\ref{thm:tight}) \\
+\lean{Erdos128.sparseHalf\_constant\_necessary} & \lean{Erdos128.Tightness} & $\mathrm{SparseHalfBound}\ p\ q \Rightarrow q \le 50p$ \\
+\lean{Erdos128.FractionalGood.good} & \lean{Erdos128.Basic} & $\mathrm{FractionalGood}\ G\ p\ q \Rightarrow \mathrm{Good}\ G\ p\ q$ (Proposition~\ref{prop:round}) \\
+\lean{Erdos128.Cert.split\_nonneg} & \lean{Erdos128.Cert.Split} & Two-branch fractional split inequality (Theorem~\ref{thm:split}; programmatic audit) \\
+\lean{Erdos128.Cert.classify\_comap} & \lean{Erdos128.Cert.Orbits} & Every triangle-free $8$-vertex pullback is isomorphic to some $\mathrm{rep}_8(i)$ \\
+\lean{Erdos128.Cert.Five.transport} & \lean{Erdos128.Cert.Five} & Kernel audit of lifting cut $[5, 28, 1167, 56]$ across all $38$ six-vertex roots \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Author-Recorded Verification Benchmarks}
+
+Table~\ref{tab:bench} records local author verification runs on Windows with Lean~\code{v4.35.0} (\lean{LEAN_NUM_THREADS=8}), Python~\code{3.14.7}, NumPy~\code{2.5.4}, and SciPy~\code{1.18.1} at audited Lean revision \lean{5e133960f63ae0df980584077d7fcc8d9abf5818}. Independent journal replay in CI will produce separate measurements. No Lean source file was modified after the fresh replay run. Note the separation of roles in Python: Clarabel was used only during Phase~2 discovery; both \code{export\_lean \dash\dash check} and \code{replay} read the archived integer certificates in \lean{evidence/round2/} without invoking any numerical solver, and the Lean build itself requires no Python runtime at all.
+
+\begin{table}[!ht]
+\centering
+\caption{Author-recorded local verification timings (Windows, Lean~\code{v4.35.0}, Python~\code{3.14.7}).}
+\label{tab:bench}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{0.48\textwidth} r Y@{}}
+\toprule
+Command & Wall (s) & Observed Outcome \\
+\midrule
+\code{lake build Erdos128} (full rebuild, $112$ modules) & $442.3$ & $1{,}422$ Lake jobs, exit $0$ \\
+\code{lake env leanchecker \dash\dash fresh Erdos128} & $780.2$ & Empty-environment kernel replay, exit $0$ \\
+\code{lake env lean AuditAxioms.lean} & $7.5$ & $11{,}088$ theorem declarations in $112$ modules, standard axioms only \\
+\code{verify\_all.ps1 \dash IncludePythonChecks} (cached) & $11.5$ & $5/5$ checks passed ($113$ files, $0$ forbidden tokens, \code{Spec.lean} hash match, $4$ small-graph probes) \\
+\code{python \dash B \dash m python.erdos128\_sdp.export\_lean}\\
+\quad\code{\dash\dash slices all \dash\dash check} & $52.7$ & All $81$ generated Lean files match byte-for-byte \\
+\code{python \dash B \dash m python.erdos128\_sdp.replay} & $12.6$ & $3{,}280/3{,}280$ band columns $+$ $410/410$ fixed density $+$ $1/43$ witness verified \\
+\code{python \dash B \dash m unittest python.erdos128\_sdp.test\_sdp} & $5.8$ & $6/6$ Python unit tests passed (fresh timing; $5.9$\,s in \code{phase33} log) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{AI-assisted workflow disclosure.}
+This work was produced under author direction using a multi-model workflow: mathematical strategy, SDP certificate discovery, and the Lean~4 proof modules were developed with \code{GPT-6.3-Astra} (Codex CLI); frozen specification design, independent mathematical/kernel audit, adversarial review, and manuscript drafting were conducted with \code{Gemini Neon} (Antigravity); and verification harness scaffolding (\lean{scripts/verify\_all.ps1}) and exploratory small-graph probes (\lean{probe\_sparse\_half.py}) were implemented with \code{DeepSeek} (\code{deepseek-v4.1-flash-1214}, Claude Code CLI). All formalized claims in Theorems~\ref{thm:main42}--\ref{thm:tight} rest strictly on the Lean~4 kernel verification of the tracked source files.
+
+\appendix
+
+\section{Principal Declarations (ASCII Transcription) and Axiom Output}\label{app:verbatim}
+
+For direct inspection against \lean{FormalConjectures/ErdosProblems/128.lean} \cite{FormalConjectures128}, we give ASCII transcriptions of the principal Lean~4 statements from \lean{Spec.lean}, \lean{Bound42.lean}, \lean{HighDensityExact.lean}, and \lean{Cert/Split.lean}:
+{\small
+\begin{verbatim}
+def Erdos128RationalBound (num den : Nat) : Prop :=
+  forall (V : Type) [Fintype V] (G : SimpleGraph V),
+    (forall V' : Set V, 2 * V'.ncard + 1 >= Fintype.card V ->
+      den * (G.induce V').edgeSet.ncard > num * Fintype.card V ^ 2) ->
+    not G.CliqueFree 3
+
+def SparseHalfBound (num den : Nat) : Prop :=
+  forall (V : Type) [Fintype V] (G : SimpleGraph V), G.CliqueFree 3 ->
+    exists V' : Set V, 2 * V'.ncard + 1 >= Fintype.card V /\
+      den * (G.induce V').edgeSet.ncard <= num * Fintype.card V ^ 2
+
+theorem Erdos128.erdos_128_constant_42 : Erdos128RationalBound 1 42
+theorem Erdos128.exact_density_regimes (V : Type) [Fintype V]
+    (G : SimpleGraph V) (ht : G.CliqueFree 3)
+    (he : 250 * G.edgeSet.ncard <= 23 * Fintype.card V ^ 2 \/
+      10000 * G.edgeSet.ncard >= 1999 * Fintype.card V ^ 2) : Good G 1 50
+theorem Erdos128.Cert.split_nonneg (bad : not FractionalGood G p q)
+    {H t : Rat}
+    (hi : 2 * (G.edgeSet.ncard : Rat) <= H * (Fintype.card V : Rat)^2)
+    (ht : 0 < t) (s : V -> Rat) (hs : forall v, -1 <= s v /\ s v <= 1) :
+    0 <= sum i, sum j, splitTerm p q H t (arc G i j) (s i) (s j)
+\end{verbatim}
+}
+(Rendered above in ASCII for portable inspection; original Unicode source files carry the LF SHA-256 digests in Appendix~\ref{app:inventory}.) The recorded axiom output from \lean{AuditAxioms.lean} for the headline theorem is:
+{\small
+\begin{verbatim}
+Erdos128.erdos_128_constant_42 : Erdos128.Erdos128RationalBound 1 42
+'Erdos128.erdos_128_constant_42' depends on axioms:
+  [propext, Classical.choice, Quot.sound]
+Checked dependencies of 11088 theorem declarations in 112 Erdos128 modules.
+\end{verbatim}
+}
+
+\section{Module Inventory and Reproduction Commands}\label{app:inventory}
+
+Tables~\ref{tab:modules_core} and~\ref{tab:modules_cert} list all $32$ hand-written Lean~4 files (total $5{,}311$ lines) at audited Lean commit \lean{5e133960f63ae0df980584077d7fcc8d9abf5818}. All $81$ generated files under \lean{lean/Erdos128/Cert/} (\lean{Reps}, \lean{Layout}, \lean{Tables}, \lean{Orbits0}--\lean{Orbits5}, and per-slice \lean{Data*}, \lean{Test*}, \lean{Checks*\_0}--\lean{Checks*\_5}, \lean{Slice*}) are reproduced byte-for-byte from the archived certificates by \lean{python/erdos128\_sdp/export\_lean.py}.
+
+\begin{table}[!ht]
+\centering
+\caption{Core, entry, and audit Lean~4 files ($11$ files, $3{,}101$ lines; LF-normalized SHA-256 prefixes). Only \lean{Spec.lean}'s full SHA-256 is enforced by \lean{verify\_all.ps1}.}
+\label{tab:modules_core}
+\scriptsize
+\begin{tabular}{@{}l r l@{}}
+\toprule
+File (\code{lean/}) & Lines & LF SHA-256 (16-hex prefix) \\
+\midrule
+\lean{Erdos128/Spec.lean} & $72$ & \code{fb550b5856c543d1} \\
+\lean{Erdos128/GraphSums.lean} & $85$ & \code{2d9fa7b36eb126ac} \\
+\lean{Erdos128/Basic.lean} & $429$ & \code{548ecd697057d4db} \\
+\lean{Erdos128/Tightness.lean} & $279$ & \code{51a593d0cfa7b390} \\
+\lean{Erdos128/LowDensity.lean} & $600$ & \code{036f52089c916dfb} \\
+\lean{Erdos128/HighDensityIndep.lean} & $363$ & \code{10d44f1446c4f25b} \\
+\lean{Erdos128/HighDensityExact.lean} & $852$ & \code{88d411f13a661b6a} \\
+\lean{Erdos128/Middle.lean} & $79$ & \code{23cbed929a00faa1} \\
+\lean{Erdos128/Bound42.lean} & $35$ & \code{5e3edbdc5f274408} \\
+\lean{Erdos128.lean} & $4$ & \code{78ca9549e2b557fa} \\
+\lean{AuditAxioms.lean} & $303$ & \code{bf0b3a3d978219c7} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{Hand-written certificate kernel modules under \lean{lean/Erdos128/Cert/} ($21$ files, $2{,}210$ lines; LF-normalized SHA-256 prefixes).}
+\label{tab:modules_cert}
+\scriptsize
+\begin{tabular}{@{}l r l @{\qquad} l r l@{}}
+\toprule
+File (\code{Cert/}) & Lines & LF SHA-256 (prefix) & File (\code{Cert/}) & Lines & LF SHA-256 (prefix) \\
+\midrule
+\lean{Accum.lean} & $75$ & \code{349269d2d555cf32} & \lean{Read.lean} & $143$ & \code{611e5c4139be953f} \\
+\lean{Classification.lean} & $137$ & \code{87a86909d3f3809f} & \lean{Roots.lean} & $142$ & \code{fb5991f86e9fa922} \\
+\lean{Compute.lean} & $35$ & \code{005ce6fc236216ec} & \lean{Rows.lean} & $55$ & \code{d65567653e508df9} \\
+\lean{Connect.lean} & $154$ & \code{dcdce49fdab212a3} & \lean{Sampling.lean} & $146$ & \code{9c8e6d473a8da949} \\
+\lean{Digits.lean} & $159$ & \code{5d5c90b98e6e68ad} & \lean{Shared.lean} & $7$ & \code{8fc4d02cf01d77cc} \\
+\lean{Fast.lean} & $97$ & \code{f0206b0e52121523} & \lean{Sound.lean} & $41$ & \code{30ab9f56418d5d5d} \\
+\lean{Finish.lean} & $99$ & \code{65cd5cc767d350de} & \lean{Split.lean} & $102$ & \code{6e75746dd655e380} \\
+\lean{Five.lean} & $55$ & \code{8a86966ea8666209} & \lean{Tiles.lean} & $164$ & \code{a4681f675f6633ad} \\
+\lean{Lanes.lean} & $136$ & \code{c24adda029a47e4e} & \lean{Trace.lean} & $74$ & \code{b99a528a957a6398} \\
+\lean{Orbits.lean} & $59$ & \code{6d464144ee7361b9} & \lean{Values.lean} & $149$ & \code{8c12abc155bd8b4a} \\
+\lean{Packed.lean} & $181$ & \code{420a77ef7030687e} & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproduction environment and commands.}
+Dependencies are pinned in \lean{lean/lake-manifest.json} (Lean~\code{v4.35.0}, Mathlib~\code{v4.35.0}). The Python cross-checks were verified under Python~\code{3.14.7}, NumPy~\code{2.5.4}, and SciPy~\code{1.18.1}; neither Lean building nor \code{export\_lean \dash\dash check} nor \code{replay} invokes Clarabel. Note that \code{verify\_all.ps1 \dash IncludePythonChecks} runs the four small-graph witness probes (\lean{probe\_sparse\_half.py}), whereas full integer SDP replay and unit tests are invoked separately:
+\begin{verbatim}
+pwsh -File scripts/verify_all.ps1 -FreshReplay -IncludePythonChecks
+python -B -m python.erdos128_sdp.export_lean --slices all --check
+python -B -m python.erdos128_sdp.replay
+python -B -m unittest python.erdos128_sdp.test_sdp
+\end{verbatim}
+On Linux/macOS (or inside \code{lean/} directly without PowerShell):
+\begin{verbatim}
+cd lean && lake build Erdos128 && lake env lean AuditAxioms.lean
+lake env leanchecker --fresh Erdos128
+\end{verbatim}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
