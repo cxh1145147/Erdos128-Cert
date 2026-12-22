@@ -42,10 +42,19 @@ Constants are thresholds `c` in the sparse-half bound `e(G[S]) ≤ c·n²`; lowe
 
 ## Verification
 
+The all-`n` bound at `1/42` is exported as `Erdos128.erdos_128_constant_42` in
+[`Bound42.lean`](lean/Erdos128/Bound42.lean). The eight middle-density certificates
+are checked in Lean. See the [Phase 3.3 report](docs/phase3_bound42_report.md)
+for the proof structure, timings and audit. The conjectured threshold remains `1/50`.
+
 ```powershell
 pwsh -File scripts/verify_all.ps1                         # LF SHA-256, comment-stripped forbidden-token scan, lake build, AuditAxioms
 pwsh -File scripts/verify_all.ps1 -FreshReplay            # additionally runs lake env leanchecker --fresh Erdos128
 pwsh -File scripts/verify_all.ps1 -IncludePythonChecks    # additionally runs python/erdos128_tools/probe_sparse_half.py
+python -B -m python.erdos128_sdp.export_lean --slices all --check  # compare all generated Lean files byte for byte
 ```
 
-The forbidden-token scan covers `lean/Erdos128` recursively and `lean/AuditAxioms.lean`, and strips Lean line and block comments first so words such as `sorry` or `axiom` mentioned in comments do not false-positive. Banned tokens: `sorry`, `admit`, `native_decide`, `axiom`, `Lean.ofReduceBool`.
+The forbidden-token scan covers `lean/Erdos128.lean`, all Lean sources under
+`lean/Erdos128/` and `lean/AuditAxioms.lean`. It ignores line and nested block
+comments. The audit checks the axiom dependencies of every theorem in the
+imported project modules, including private and generated declarations.

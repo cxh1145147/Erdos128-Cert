@@ -249,3 +249,55 @@ import Erdos128
 #print axioms Erdos128.middle_50
 #check Erdos128.middle_50_strict
 #print axioms Erdos128.middle_50_strict
+
+/- All eight closed bands, their assembly and the auxiliary audits. -/
+#check Erdos128.slice_228
+#print axioms Erdos128.slice_228
+#check Erdos128.slice_280
+#print axioms Erdos128.slice_280
+#check Erdos128.slice_300
+#print axioms Erdos128.slice_300
+#check Erdos128.slice_310
+#print axioms Erdos128.slice_310
+#check Erdos128.slice_320
+#print axioms Erdos128.slice_320
+#check Erdos128.slice_330
+#print axioms Erdos128.slice_330
+#check Erdos128.slice_340
+#print axioms Erdos128.slice_340
+#check Erdos128.slice_350
+#print axioms Erdos128.slice_350
+#check Erdos128.middle_bound_42
+#print axioms Erdos128.middle_bound_42
+#check Erdos128.bound_42
+#print axioms Erdos128.bound_42
+#check Erdos128.erdos_128_constant_42
+#print axioms Erdos128.erdos_128_constant_42
+#check Erdos128.Cert.classify_comap
+#print axioms Erdos128.Cert.classify_comap
+#check Erdos128.Cert.rep8_free
+#print axioms Erdos128.Cert.rep8_free
+#check Erdos128.Cert.average
+#print axioms Erdos128.Cert.average
+#check Erdos128.Cert.Five.transport
+#print axioms Erdos128.Cert.Five.transport
+
+/- Select by defining module so private and generated auxiliary theorems
+   are checked as well, even outside the dependency closure of bound_42. -/
+open Lean in
+run_cmd do
+  let hdr := (← getEnv).header
+  let allowed := #[`propext, `Classical.choice, `Quot.sound]
+  let mut count : Nat := 0
+  let mut modules : Nat := 0
+  for mod in hdr.moduleNames, data in hdr.moduleData do
+    if Name.isPrefixOf `Erdos128 mod then
+      modules := modules + 1
+      for decl in data.constants do
+        if let .thmInfo t := decl then
+          for dep in ← collectAxioms t.name do
+            unless allowed.contains dep do
+              throwError "{mod}: {t.name} depends on {dep}"
+          count := count + 1
+  if count == 0 then throwError "No project theorems found"
+  logInfo m!"Checked dependencies of {count} theorem declarations in {modules} Erdos128 modules."

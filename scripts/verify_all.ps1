@@ -4,7 +4,7 @@
     Full verification pipeline for Erdos128-Cert.
 .DESCRIPTION
     1. Verifies the frozen TCB Spec.lean SHA-256 (LF-normalized bytes).
-    2. Scans lean/Erdos128 (recursively) and lean/AuditAxioms.lean for
+    2. Scans lean/Erdos128.lean, lean/Erdos128 (recursively) and lean/AuditAxioms.lean for
        forbidden tokens, after stripping Lean line and block comments.
     3. Builds the Erdos128 Lean library.
     4. Type-checks AuditAxioms.lean against the built library.
@@ -155,18 +155,23 @@ if ($ActualSha -ne $ExpectedSha) {
 }
 Write-Host "      OK ($ActualSha)"
 
-Write-Host "[2/$TotalSteps] Scanning lean/Erdos128 (recursive) and lean/AuditAxioms.lean for forbidden tokens..."
+Write-Host "[2/$TotalSteps] Scanning the Erdos128 entry point, modules and AuditAxioms.lean for forbidden tokens..."
 if (-not (Test-Path -LiteralPath $ErdosDir)) { throw "Missing $ErdosDir" }
 if (-not (Test-Path -LiteralPath $AuditPath)) { throw "Missing $AuditPath" }
 
 $ScanFiles = @()
+$ScanFiles += Get-Item -LiteralPath (Join-Path $LeanDir 'Erdos128.lean')
 $ScanFiles += Get-ChildItem -LiteralPath $ErdosDir -Recurse -File -Filter '*.lean'
 $ScanFiles += Get-Item -LiteralPath $AuditPath
 
 $ForbiddenPattern = '\b(sorry|admit|native_decide|axiom)\b|\bLean\.ofReduceBool\b'
+$CandidatePattern = $ForbiddenPattern.Replace('\b', '')
 $Hits = @()
 foreach ($File in $ScanFiles) {
     $Text = [System.IO.File]::ReadAllText($File.FullName)
+    # Comment removal only replaces characters with whitespace. Avoid
+    # walking megabytes of numeric literals when there is no candidate.
+    if (-not [regex]::IsMatch($Text, $CandidatePattern)) { continue }
     $Clean = Remove-LeanComments -Text $Text
     $Lines = $Clean -split "`r?`n"
     for ($Ln = 0; $Ln -lt $Lines.Length; $Ln++) {
@@ -178,7 +183,7 @@ foreach ($File in $ScanFiles) {
 }
 if ($Hits.Count -gt 0) {
     $Hits | ForEach-Object { Write-Host "      $_" }
-    throw "Forbidden token(s) found in lean/Erdos128 or lean/AuditAxioms.lean"
+    throw "Forbidden token(s) found in the Lean sources"
 }
 Write-Host "      OK ($($ScanFiles.Count) file(s) scanned, none found)"
 
