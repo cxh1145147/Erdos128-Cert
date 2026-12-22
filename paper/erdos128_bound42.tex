@@ -528,8 +528,8 @@ File (\code{Cert/}) & Lines & LF SHA-256 (prefix) & File (\code{Cert/}) & Lines 
 \end{tabular}
 \end{table}
 
-\paragraph{Reproduction environment and commands.}
-Dependencies are pinned in \lean{lean/lake-manifest.json} (Lean~\code{v4.35.0}, Mathlib~\code{v4.35.0}). The Python cross-checks were verified under Python~\code{3.14.7}, NumPy~\code{2.5.4}, and SciPy~\code{1.18.1}; neither Lean building nor \code{export\_lean \dash\dash check} nor \code{replay} invokes Clarabel. Note that \code{verify\_all.ps1 \dash IncludePythonChecks} runs the four small-graph witness probes (\lean{probe\_sparse\_half.py}), whereas full integer SDP replay and unit tests are invoked separately:
+\paragraph{Permanent repository and reproduction commands.}
+The complete source tree, Lean~4 proofs, verification harness, and archived integer certificates are permanently hosted at \url{https://github.com/cxh1145147/Erdos128-Cert} (audited Lean baseline commit \lean{5e133960f63ae0df980584077d7fcc8d9abf5818}). Dependencies are pinned in \lean{lean/lake-manifest.json} (Lean~\code{v4.35.0}, Mathlib~\code{v4.35.0}). The Python cross-checks were verified under Python~\code{3.14.7}, NumPy~\code{2.5.4}, and SciPy~\code{1.18.1}; neither Lean building nor \code{export\_lean \dash\dash check} nor \code{replay} invokes Clarabel. Note that \code{verify\_all.ps1 \dash IncludePythonChecks} runs the four small-graph witness probes (\lean{probe\_sparse\_half.py}), whereas full integer SDP replay and unit tests are invoked separately:
 \begin{verbatim}
 pwsh -File scripts/verify_all.ps1 -FreshReplay -IncludePythonChecks
 python -B -m python.erdos128_sdp.export_lean --slices all --check
