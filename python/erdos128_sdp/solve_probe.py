@@ -125,7 +125,7 @@ def solve(sys, solver='clarabel', eps=5e-9, iterations=100, verbose=False, cente
             mat = (blk.counts @ xx[offset:offset+l.size]).reshape(blk.dim,blk.dim)/l.denom
             eig.append(np.linalg.eigvalsh(mat)[0])
         stats.update(primal=primal,dual=dual,eig=min(eig),min_p=min(xx),
-                     ge=min(sys.ge@xx*gs),eq=max(abs(sys.eq@xx*es)))
+                     ge=min(sys.ge@xx*gs, default=0.),eq=max(abs(sys.eq@xx*es), default=0.))
     return x,y,stats
 
 
