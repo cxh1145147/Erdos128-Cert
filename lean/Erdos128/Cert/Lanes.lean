@@ -5,27 +5,6 @@ open Finset
 set_option maxHeartbeats 1500000
 variable {r k : Nat}
 
-/-- One 16-bit lane per automorphism, in the order certified by Roots.check.
-A table is indexed by the root graph, adjacency mask and internal degree. -/
-abbrev Lanes := Nat → Nat → Nat
-
-def projectMask (r m a : Nat) :=
-  small r fun j => Nat.shiftLeft (Nat.mod (Nat.shiftRight m (at8 a j)) 2) j
-
-def laneKey (r k : Nat) (s : Shape) (m d a : Nat) :=
-  Nat.mod (Nat.shiftRight s.key (Nat.mul 12 (Nat.add (Nat.mul (projectMask r m a) k) d))) 4096
-
-def packLanes (f : Nat → Nat) (L : List Nat) : Nat :=
-  L.foldr (fun a t => Nat.add (f a) (Nat.shiftLeft t 16)) 0
-
-def laneCheck (P : Roots r) (s : Shape) (k : Nat) (A : Lanes) (i : Nat) :=
-  ((P.autos i).all fun a => every r fun j => at8 a j < r) &&
-  every (2^r) fun m => every k fun d =>
-    A i (m*k+d) == packLanes (laneKey r k s m d) (P.autos i)
-
-def LaneSpec (P : Roots r) (s : Shape) (k : Nat) (A : Lanes) : Prop :=
-  ∀ i : Fin s.count, laneCheck P s k A i = true
-
 lemma lane_at (f : Nat → Nat) (hf : ∀ a, f a < 65536) (L : List Nat) (j : Fin L.length) :
     get 16 (packLanes f L) j = f (L.get j) := by
   induction L with
@@ -45,15 +24,6 @@ lemma lane_at (f : Nat → Nat) (hf : ∀ a, f a < 65536) (L : List Nat) (j : Fi
       specialize ih j
       rw [get_div] at ih
       exact ih
-
-def byte (u j : Nat) := Nat.mod (Nat.shiftRight u (Nat.mul 8 j)) 256
-
-/-- Evaluate all automorphisms together. The degrees, like the root masks,
-are gathered for all vertices at once. -/
-def lanes (k g M : Nat) (A : Nat → Nat) (x : Nat → Nat) :=
-  force (gather k g 0 x) fun D =>
-    small k fun j => force (x j) fun v =>
-      A (Nat.add (Nat.mul (byte M v) k) (byte D v))
 
 lemma mask_lt (g : Nat) (u : Nat → Nat) (v : Fin 8) (hr : r ≤ 8) :
     get 8 (gather r g 1 u) v < 2^r := by

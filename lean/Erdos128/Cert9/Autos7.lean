@@ -7,342 +7,127 @@ set_option maxHeartbeats 1000000000
 set_option maxRecDepth 32000
 set_option Elab.async false
 
-theorem auto7_0 : rt7.check sh7 0 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_1 : rt7.check sh7 1 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_2 : rt7.check sh7 2 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_3 : rt7.check sh7 3 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_4 : rt7.check sh7 4 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_5 : rt7.check sh7 5 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_6 : rt7.check sh7 6 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_7 : rt7.check sh7 7 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_8 : rt7.check sh7 8 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_9 : rt7.check sh7 9 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_10 : rt7.check sh7 10 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_11 : rt7.check sh7 11 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_12 : rt7.check sh7 12 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_13 : rt7.check sh7 13 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_14 : rt7.check sh7 14 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_15 : rt7.check sh7 15 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_16 : rt7.check sh7 16 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_17 : rt7.check sh7 17 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_18 : rt7.check sh7 18 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_19 : rt7.check sh7 19 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_20 : rt7.check sh7 20 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_21 : rt7.check sh7 21 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_22 : rt7.check sh7 22 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_23 : rt7.check sh7 23 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_24 : rt7.check sh7 24 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_25 : rt7.check sh7 25 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_26 : rt7.check sh7 26 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_27 : rt7.check sh7 27 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_28 : rt7.check sh7 28 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_29 : rt7.check sh7 29 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_30 : rt7.check sh7 30 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_31 : rt7.check sh7 31 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_32 : rt7.check sh7 32 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_33 : rt7.check sh7 33 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_34 : rt7.check sh7 34 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_35 : rt7.check sh7 35 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_36 : rt7.check sh7 36 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_37 : rt7.check sh7 37 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_38 : rt7.check sh7 38 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_39 : rt7.check sh7 39 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_40 : rt7.check sh7 40 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_41 : rt7.check sh7 41 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_42 : rt7.check sh7 42 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_43 : rt7.check sh7 43 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_44 : rt7.check sh7 44 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_45 : rt7.check sh7 45 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_46 : rt7.check sh7 46 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_47 : rt7.check sh7 47 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_48 : rt7.check sh7 48 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_49 : rt7.check sh7 49 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_50 : rt7.check sh7 50 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_51 : rt7.check sh7 51 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_52 : rt7.check sh7 52 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_53 : rt7.check sh7 53 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_54 : rt7.check sh7 54 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_55 : rt7.check sh7 55 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_56 : rt7.check sh7 56 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_57 : rt7.check sh7 57 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_58 : rt7.check sh7 58 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_59 : rt7.check sh7 59 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_60 : rt7.check sh7 60 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_61 : rt7.check sh7 61 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_62 : rt7.check sh7 62 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_63 : rt7.check sh7 63 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_64 : rt7.check sh7 64 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_65 : rt7.check sh7 65 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_66 : rt7.check sh7 66 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_67 : rt7.check sh7 67 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_68 : rt7.check sh7 68 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_69 : rt7.check sh7 69 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_70 : rt7.check sh7 70 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_71 : rt7.check sh7 71 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_72 : rt7.check sh7 72 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_73 : rt7.check sh7 73 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_74 : rt7.check sh7 74 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_75 : rt7.check sh7 75 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_76 : rt7.check sh7 76 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_77 : rt7.check sh7 77 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_78 : rt7.check sh7 78 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_79 : rt7.check sh7 79 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_80 : rt7.check sh7 80 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_81 : rt7.check sh7 81 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_82 : rt7.check sh7 82 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_83 : rt7.check sh7 83 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_84 : rt7.check sh7 84 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_85 : rt7.check sh7 85 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_86 : rt7.check sh7 86 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_87 : rt7.check sh7 87 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_88 : rt7.check sh7 88 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_89 : rt7.check sh7 89 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_90 : rt7.check sh7 90 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_91 : rt7.check sh7 91 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_92 : rt7.check sh7 92 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_93 : rt7.check sh7 93 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_94 : rt7.check sh7 94 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_95 : rt7.check sh7 95 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_96 : rt7.check sh7 96 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_97 : rt7.check sh7 97 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_98 : rt7.check sh7 98 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_99 : rt7.check sh7 99 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_100 : rt7.check sh7 100 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_101 : rt7.check sh7 101 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_102 : rt7.check sh7 102 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_103 : rt7.check sh7 103 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_104 : rt7.check sh7 104 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_105 : rt7.check sh7 105 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem auto7_106 : rt7.check sh7 106 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem stable7_0 : Segment (fun i => rt7.check sh7 i = true) 0 16 :=
+theorem auto7_0 : checkActions rt7 sh7 0 = true := by decide +kernel
+theorem auto7_1 : checkActions rt7 sh7 1 = true := by decide +kernel
+theorem auto7_2 : checkActions rt7 sh7 2 = true := by decide +kernel
+theorem auto7_3 : checkActions rt7 sh7 3 = true := by decide +kernel
+theorem auto7_4 : checkActions rt7 sh7 4 = true := by decide +kernel
+theorem auto7_5 : checkActions rt7 sh7 5 = true := by decide +kernel
+theorem auto7_6 : checkActions rt7 sh7 6 = true := by decide +kernel
+theorem auto7_7 : checkActions rt7 sh7 7 = true := by decide +kernel
+theorem auto7_8 : checkActions rt7 sh7 8 = true := by decide +kernel
+theorem auto7_9 : checkActions rt7 sh7 9 = true := by decide +kernel
+theorem auto7_10 : checkActions rt7 sh7 10 = true := by decide +kernel
+theorem auto7_11 : checkActions rt7 sh7 11 = true := by decide +kernel
+theorem auto7_12 : checkActions rt7 sh7 12 = true := by decide +kernel
+theorem auto7_13 : checkActions rt7 sh7 13 = true := by decide +kernel
+theorem auto7_14 : checkActions rt7 sh7 14 = true := by decide +kernel
+theorem auto7_15 : checkActions rt7 sh7 15 = true := by decide +kernel
+theorem auto7_16 : checkActions rt7 sh7 16 = true := by decide +kernel
+theorem auto7_17 : checkActions rt7 sh7 17 = true := by decide +kernel
+theorem auto7_18 : checkActions rt7 sh7 18 = true := by decide +kernel
+theorem auto7_19 : checkActions rt7 sh7 19 = true := by decide +kernel
+theorem auto7_20 : checkActions rt7 sh7 20 = true := by decide +kernel
+theorem auto7_21 : checkActions rt7 sh7 21 = true := by decide +kernel
+theorem auto7_22 : checkActions rt7 sh7 22 = true := by decide +kernel
+theorem auto7_23 : checkActions rt7 sh7 23 = true := by decide +kernel
+theorem auto7_24 : checkActions rt7 sh7 24 = true := by decide +kernel
+theorem auto7_25 : checkActions rt7 sh7 25 = true := by decide +kernel
+theorem auto7_26 : checkActions rt7 sh7 26 = true := by decide +kernel
+theorem auto7_27 : checkActions rt7 sh7 27 = true := by decide +kernel
+theorem auto7_28 : checkActions rt7 sh7 28 = true := by decide +kernel
+theorem auto7_29 : checkActions rt7 sh7 29 = true := by decide +kernel
+theorem auto7_30 : checkActions rt7 sh7 30 = true := by decide +kernel
+theorem auto7_31 : checkActions rt7 sh7 31 = true := by decide +kernel
+theorem auto7_32 : checkActions rt7 sh7 32 = true := by decide +kernel
+theorem auto7_33 : checkActions rt7 sh7 33 = true := by decide +kernel
+theorem auto7_34 : checkActions rt7 sh7 34 = true := by decide +kernel
+theorem auto7_35 : checkActions rt7 sh7 35 = true := by decide +kernel
+theorem auto7_36 : checkActions rt7 sh7 36 = true := by decide +kernel
+theorem auto7_37 : checkActions rt7 sh7 37 = true := by decide +kernel
+theorem auto7_38 : checkActions rt7 sh7 38 = true := by decide +kernel
+theorem auto7_39 : checkActions rt7 sh7 39 = true := by decide +kernel
+theorem auto7_40 : checkActions rt7 sh7 40 = true := by decide +kernel
+theorem auto7_41 : checkActions rt7 sh7 41 = true := by decide +kernel
+theorem auto7_42 : checkActions rt7 sh7 42 = true := by decide +kernel
+theorem auto7_43 : checkActions rt7 sh7 43 = true := by decide +kernel
+theorem auto7_44 : checkActions rt7 sh7 44 = true := by decide +kernel
+theorem auto7_45 : checkActions rt7 sh7 45 = true := by decide +kernel
+theorem auto7_46 : checkActions rt7 sh7 46 = true := by decide +kernel
+theorem auto7_47 : checkActions rt7 sh7 47 = true := by decide +kernel
+theorem auto7_48 : checkActions rt7 sh7 48 = true := by decide +kernel
+theorem auto7_49 : checkActions rt7 sh7 49 = true := by decide +kernel
+theorem auto7_50 : checkActions rt7 sh7 50 = true := by decide +kernel
+theorem auto7_51 : checkActions rt7 sh7 51 = true := by decide +kernel
+theorem auto7_52 : checkActions rt7 sh7 52 = true := by decide +kernel
+theorem auto7_53 : checkActions rt7 sh7 53 = true := by decide +kernel
+theorem auto7_54 : checkActions rt7 sh7 54 = true := by decide +kernel
+theorem auto7_55 : checkActions rt7 sh7 55 = true := by decide +kernel
+theorem auto7_56 : checkActions rt7 sh7 56 = true := by decide +kernel
+theorem auto7_57 : checkActions rt7 sh7 57 = true := by decide +kernel
+theorem auto7_58 : checkActions rt7 sh7 58 = true := by decide +kernel
+theorem auto7_59 : checkActions rt7 sh7 59 = true := by decide +kernel
+theorem auto7_60 : checkActions rt7 sh7 60 = true := by decide +kernel
+theorem auto7_61 : checkActions rt7 sh7 61 = true := by decide +kernel
+theorem auto7_62 : checkActions rt7 sh7 62 = true := by decide +kernel
+theorem auto7_63 : checkActions rt7 sh7 63 = true := by decide +kernel
+theorem auto7_64 : checkActions rt7 sh7 64 = true := by decide +kernel
+theorem auto7_65 : checkActions rt7 sh7 65 = true := by decide +kernel
+theorem auto7_66 : checkActions rt7 sh7 66 = true := by decide +kernel
+theorem auto7_67 : checkActions rt7 sh7 67 = true := by decide +kernel
+theorem auto7_68 : checkActions rt7 sh7 68 = true := by decide +kernel
+theorem auto7_69 : checkActions rt7 sh7 69 = true := by decide +kernel
+theorem auto7_70 : checkActions rt7 sh7 70 = true := by decide +kernel
+theorem auto7_71 : checkActions rt7 sh7 71 = true := by decide +kernel
+theorem auto7_72 : checkActions rt7 sh7 72 = true := by decide +kernel
+theorem auto7_73 : checkActions rt7 sh7 73 = true := by decide +kernel
+theorem auto7_74 : checkActions rt7 sh7 74 = true := by decide +kernel
+theorem auto7_75 : checkActions rt7 sh7 75 = true := by decide +kernel
+theorem auto7_76 : checkActions rt7 sh7 76 = true := by decide +kernel
+theorem auto7_77 : checkActions rt7 sh7 77 = true := by decide +kernel
+theorem auto7_78 : checkActions rt7 sh7 78 = true := by decide +kernel
+theorem auto7_79 : checkActions rt7 sh7 79 = true := by decide +kernel
+theorem auto7_80 : checkActions rt7 sh7 80 = true := by decide +kernel
+theorem auto7_81 : checkActions rt7 sh7 81 = true := by decide +kernel
+theorem auto7_82 : checkActions rt7 sh7 82 = true := by decide +kernel
+theorem auto7_83 : checkActions rt7 sh7 83 = true := by decide +kernel
+theorem auto7_84 : checkActions rt7 sh7 84 = true := by decide +kernel
+theorem auto7_85 : checkActions rt7 sh7 85 = true := by decide +kernel
+theorem auto7_86 : checkActions rt7 sh7 86 = true := by decide +kernel
+theorem auto7_87 : checkActions rt7 sh7 87 = true := by decide +kernel
+theorem auto7_88 : checkActions rt7 sh7 88 = true := by decide +kernel
+theorem auto7_89 : checkActions rt7 sh7 89 = true := by decide +kernel
+theorem auto7_90 : checkActions rt7 sh7 90 = true := by decide +kernel
+theorem auto7_91 : checkActions rt7 sh7 91 = true := by decide +kernel
+theorem auto7_92 : checkActions rt7 sh7 92 = true := by decide +kernel
+theorem auto7_93 : checkActions rt7 sh7 93 = true := by decide +kernel
+theorem auto7_94 : checkActions rt7 sh7 94 = true := by decide +kernel
+theorem auto7_95 : checkActions rt7 sh7 95 = true := by decide +kernel
+theorem auto7_96 : checkActions rt7 sh7 96 = true := by decide +kernel
+theorem auto7_97 : checkActions rt7 sh7 97 = true := by decide +kernel
+theorem auto7_98 : checkActions rt7 sh7 98 = true := by decide +kernel
+theorem auto7_99 : checkActions rt7 sh7 99 = true := by decide +kernel
+theorem auto7_100 : checkActions rt7 sh7 100 = true := by decide +kernel
+theorem auto7_101 : checkActions rt7 sh7 101 = true := by decide +kernel
+theorem auto7_102 : checkActions rt7 sh7 102 = true := by decide +kernel
+theorem auto7_103 : checkActions rt7 sh7 103 = true := by decide +kernel
+theorem auto7_104 : checkActions rt7 sh7 104 = true := by decide +kernel
+theorem auto7_105 : checkActions rt7 sh7 105 = true := by decide +kernel
+theorem auto7_106 : checkActions rt7 sh7 106 = true := by decide +kernel
+theorem stable7_0 : Segment (fun i => checkActions rt7 sh7 i = true) 0 16 :=
   (join (join (join (join (single auto7_0) (single auto7_1)) (join (single auto7_2) (single auto7_3))) (join (join (single auto7_4) (single auto7_5)) (join (single auto7_6) (single auto7_7)))) (join (join (join (single auto7_8) (single auto7_9)) (join (single auto7_10) (single auto7_11))) (join (join (single auto7_12) (single auto7_13)) (join (single auto7_14) (single auto7_15)))))
-theorem stable7_16 : Segment (fun i => rt7.check sh7 i = true) 16 32 :=
+theorem stable7_16 : Segment (fun i => checkActions rt7 sh7 i = true) 16 32 :=
   (join (join (join (join (single auto7_16) (single auto7_17)) (join (single auto7_18) (single auto7_19))) (join (join (single auto7_20) (single auto7_21)) (join (single auto7_22) (single auto7_23)))) (join (join (join (single auto7_24) (single auto7_25)) (join (single auto7_26) (single auto7_27))) (join (join (single auto7_28) (single auto7_29)) (join (single auto7_30) (single auto7_31)))))
-theorem stable7_32 : Segment (fun i => rt7.check sh7 i = true) 32 48 :=
+theorem stable7_32 : Segment (fun i => checkActions rt7 sh7 i = true) 32 48 :=
   (join (join (join (join (single auto7_32) (single auto7_33)) (join (single auto7_34) (single auto7_35))) (join (join (single auto7_36) (single auto7_37)) (join (single auto7_38) (single auto7_39)))) (join (join (join (single auto7_40) (single auto7_41)) (join (single auto7_42) (single auto7_43))) (join (join (single auto7_44) (single auto7_45)) (join (single auto7_46) (single auto7_47)))))
-theorem stable7_48 : Segment (fun i => rt7.check sh7 i = true) 48 64 :=
+theorem stable7_48 : Segment (fun i => checkActions rt7 sh7 i = true) 48 64 :=
   (join (join (join (join (single auto7_48) (single auto7_49)) (join (single auto7_50) (single auto7_51))) (join (join (single auto7_52) (single auto7_53)) (join (single auto7_54) (single auto7_55)))) (join (join (join (single auto7_56) (single auto7_57)) (join (single auto7_58) (single auto7_59))) (join (join (single auto7_60) (single auto7_61)) (join (single auto7_62) (single auto7_63)))))
-theorem stable7_64 : Segment (fun i => rt7.check sh7 i = true) 64 80 :=
+theorem stable7_64 : Segment (fun i => checkActions rt7 sh7 i = true) 64 80 :=
   (join (join (join (join (single auto7_64) (single auto7_65)) (join (single auto7_66) (single auto7_67))) (join (join (single auto7_68) (single auto7_69)) (join (single auto7_70) (single auto7_71)))) (join (join (join (single auto7_72) (single auto7_73)) (join (single auto7_74) (single auto7_75))) (join (join (single auto7_76) (single auto7_77)) (join (single auto7_78) (single auto7_79)))))
-theorem stable7_80 : Segment (fun i => rt7.check sh7 i = true) 80 96 :=
+theorem stable7_80 : Segment (fun i => checkActions rt7 sh7 i = true) 80 96 :=
   (join (join (join (join (single auto7_80) (single auto7_81)) (join (single auto7_82) (single auto7_83))) (join (join (single auto7_84) (single auto7_85)) (join (single auto7_86) (single auto7_87)))) (join (join (join (single auto7_88) (single auto7_89)) (join (single auto7_90) (single auto7_91))) (join (join (single auto7_92) (single auto7_93)) (join (single auto7_94) (single auto7_95)))))
-theorem stable7_96 : Segment (fun i => rt7.check sh7 i = true) 96 107 :=
+theorem stable7_96 : Segment (fun i => checkActions rt7 sh7 i = true) 96 107 :=
   (join (join (join (single auto7_96) (single auto7_97)) (join (single auto7_98) (join (single auto7_99) (single auto7_100)))) (join (join (single auto7_101) (join (single auto7_102) (single auto7_103))) (join (single auto7_104) (join (single auto7_105) (single auto7_106)))))
-theorem stable7 : Segment (fun i => rt7.check sh7 i = true) 0 107 :=
+theorem stable7 : Segment (fun i => checkActions rt7 sh7 i = true) 0 107 :=
   (join (join stable7_0 (join stable7_16 stable7_32)) (join (join stable7_48 stable7_64) (join stable7_80 stable7_96)))
-theorem actions7 : acts rt7 sh7 := fun i => stable7 i (Nat.zero_le _) i.isLt
 end Erdos128.Cert9

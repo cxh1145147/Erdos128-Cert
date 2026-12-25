@@ -6,27 +6,15 @@ set_option maxHeartbeats 2000000
 
 variable {r k m : Nat}
 
-/-- A transversal for permutations of the roots, permutations within each
-half, and interchange of the halves. The witness order on the roots can
-be changed separately for each host. -/
-structure Tiles (r k : Nat) where
-  size : Nat
-  word : Nat → Nat
+theorem fact_eq (n : Nat) : fact n = n.factorial := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [fact, Nat.factorial_succ, ih]
 
 def slot (r k : Nat) : Pos r k → Nat :=
   Sum.elim Fin.val (Sum.elim (fun i => r+i.val) (fun i => r+k+i.val))
 
 def line (p : Nat) (i : Nat) : Fin 8 := ⟨at8 p i, Nat.mod_lt _ (by decide)⟩
-
-def tag (k p a : Nat) := total k fun i => 1 <<< at8 p (a+i)
-def sortKey (r k p : Nat) := 256 * tag k p r + tag k p (r+k)
-
-def Tiles.valid (t : Tiles r k) : Bool :=
-  (r+k+k == 8) && (t.size * r.factorial * 2 * k.factorial * k.factorial == 40320) &&
-  every t.size fun i =>
-    let p := t.word i
-    permOK 8 p && (tag k p r < tag k p (r+k)) &&
-      ((i == 0) || (sortKey r k (t.word (i-1)) < sortKey r k p))
 
 lemma Tiles.info {t : Tiles r k} (ok : t.valid = true) (i : Fin t.size) :
     permOK 8 (t.word i) = true ∧ tag k (t.word i) r < tag k (t.word i) (r+k) ∧
@@ -36,7 +24,7 @@ lemma Tiles.info {t : Tiles r k} (ok : t.valid = true) (i : Fin t.size) :
 
 lemma Tiles.count {t : Tiles r k} (ok : t.valid = true) :
     r+k+k = 8 ∧ t.size * r.factorial * 2 * k.factorial * k.factorial = 40320 := by
-  simpa only [Bool.and_eq_true, beq_iff_eq] using (Bool.and_eq_true_iff.mp ok).1
+  simpa only [Bool.and_eq_true, beq_iff_eq, fact_eq] using (Bool.and_eq_true_iff.mp ok).1
 
 lemma Tiles.unique {t : Tiles r k} (ok : t.valid = true) :
     Function.Injective (fun i : Fin t.size => sortKey r k (t.word i)) := by

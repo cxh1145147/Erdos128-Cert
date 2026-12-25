@@ -24,23 +24,6 @@ def unpack : (Pos r k → A) ≃ (Fin r → A) × (Fin k → A) × (Fin k → A)
   left_inv f := by funext a; rcases a with i|i|i <;> rfl
   right_inv _ := rfl
 
-/-- The key of a free tuple is a sum of vertex contributions. Collisions
-would just identify two flags. No completeness assumption on the keys. -/
-structure Shape where
-  count : Nat
-  codes : Nat
-  key : Nat
-  modulus : Nat
-  table : Nat
-  denom : Nat
-
-def Shape.mask (s : Shape) (i : Nat) := get 64 s.codes i
-def Shape.select (s : Shape) (a : Nat) := get 8 s.table (a % s.denom) % s.count
-
-def total : Nat → (Nat → Nat) → Nat
-  | 0, _ => 0
-  | n+1, f => total n f + f n
-
 lemma total_eq (n) (f : Nat → Nat) : total n f = ∑ i : Fin n, f i.val := by
   rw [Fin.sum_univ_eq_sum_range]
   induction n with
@@ -71,13 +54,6 @@ lemma cross_perm (E : Board A) (x y : Fin k → A) (a b : Perm (Fin k)) :
     crossEdge E (x ∘ a) (y ∘ b) = crossEdge E x y := by
   unfold crossEdge
   exact Fintype.sum_equiv a _ _ fun _ => Fintype.sum_equiv b _ _ fun _ => rfl
-
-structure Test (r k : Nat) where
-  shape : Shape
-  blocks : Nat → Block
-
-def Test.ok (t : Test r k) := (0 < t.shape.count) &&
-  every t.shape.count (fun i => (t.blocks i).ok k)
 
 def Test.term (t : Test r k) (num den l h : Nat) (E : Board A) (u : Fin r → A)
     (x y : Fin k → A) : Int :=

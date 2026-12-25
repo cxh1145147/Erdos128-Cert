@@ -6,54 +6,6 @@ open scoped Classical
 namespace Erdos128.Cert
 set_option maxHeartbeats 2000000
 
-/-- Signed weights in [-l,l] encoded by translating the interval to start at zero. -/
-structure Cut where
-  weight : Nat
-  l : Nat
-  i : Nat
-  j : Nat
-  pattern : Nat
-
-def Cut.z (c : Cut) (x : Nat) : Int :=
-  ↑(get 5 c.pattern x % (2*c.l+1)) - (c.l : Int)
-
-def Cut.eval (c : Cut) (num den h e x y : Nat) : Int :=
-  let a := c.z x
-  let b := c.z y
-  let l : Int := c.l
-  let i : Int := c.i
-  let j : Int := c.j
-  let t := i*j
-  let u := i*i*l*l+j*j*a*b
-  c.weight * ((den : Int) * (1000*t*e*(a+l)*(b+l) + h*(u-t*l*(a+b))) -
-    8000 * (num : Int) * (t*(l*l+a*b)+u))
-
-structure Block where
-  dim : Nat
-  index : Nat
-  factors : List Nat
-  mat : Nat → Nat
-  lower : Nat
-  upper : Nat
-  cuts : List Cut
-
-def Block.ix (b : Block) (x : Nat) := get 8 b.index x % b.dim
-
-def Block.lin (b : Block) (num den l h e x y : Nat) : Int :=
-  (b.lower : Int) * (1000*(e:Int)-l) + (b.upper : Int)*(h-1000*(e:Int)) +
-    (b.cuts.map fun c => c.eval num den h e x y).sum
-
-def Block.ok (b : Block) (k : Nat) : Bool :=
-  (0 < b.dim) && factorsOK b.dim b.factors &&
-  every b.dim (fun i => b.mat i == row b.dim b.factors i) &&
-  (b.cuts.all fun c => (0 < c.l) && (0 < c.i) && (0 < c.j)) &&
-  ((k == 1) || (b.lower == 0 && b.upper == 0 && b.cuts.isEmpty))
-
-def Block.value (b : Block) (num den l h e a d : Nat) : Int :=
-  let x := b.ix a
-  let y := b.ix d
-  (get 128 (b.mat x) y : Int) - bias + b.lin num den l h e x y
-
 lemma Cut.identity (c : Cut) (hl : 0 < c.l) (hi : 0 < c.i) (hj : 0 < c.j)
     (num den h e x y : Nat) :
     (c.eval num den h e x y : ℚ) = (c.weight : ℚ) * (1000*c.i*c.j*(c.l:ℚ)^2) *

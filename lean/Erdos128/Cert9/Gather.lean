@@ -1,3 +1,4 @@
+import Erdos128.Cert9.StreamChecks
 import Erdos128.Cert9.Boards
 import Erdos128.Cert.Lanes
 
@@ -9,12 +10,6 @@ variable {r k : Nat}
 def cell9 (r k g : Nat) (s : Shape) (u x : Nat → Nat) :=
   (total k fun i => get 12 s.key ((total r fun j => (edge9 g (x i) (u j)).toNat <<< j)*k +
     total k fun j => (edge9 g (x i) (x j)).toNat)) % s.modulus
-
-def byte9 (u j : Nat) := Nat.mod (Nat.shiftRight u (Nat.mul 9 j)) 512
-
-/-- Gather a column into one bit of each of the nine rows. -/
-def column_9 (g x j : Nat) :=
-  Nat.shiftLeft (Nat.land (Nat.shiftRight g x) 4731607904558235517441) j
 
 lemma column_at_9 (g x : Nat) (v j : Fin 9) :
     get 9 (column_9 g x j) v = (edge9 g v x).toNat <<< j.val := by
@@ -45,10 +40,6 @@ lemma column_at_9 (g x : Nat) (v j : Fin 9) :
       Bool.false_and,Nat.testBit_mul_two_pow,Nat.testBit_bool_toNat]
     simp [show b-j.val ≠ 0 by omega]
 
-/-- With scale 1 we concatenate adjacency bits, with scale 0 we add degrees. -/
-def gather_9 (n g scale : Nat) (x : Nat → Nat) :=
-  small n fun j => column_9 g (x j) (Nat.mul scale j)
-
 lemma gather_at_9 (n g scale : Nat) (x : Nat → Nat) (v : Fin 9)
     (hn : n ≤ 9) (hs : scale ≤ 1) :
     get 9 (gather_9 n g scale x) v =
@@ -75,7 +66,6 @@ lemma gather_at_9 (n g scale : Nat) (x : Nat → Nat) (v : Fin 9)
       exact lt_of_le_of_lt (sum_le_sum_of_subset (range_mono hn))
         (show ∑ i ∈ range 9, 2^i < (2:Nat)^9 by decide)
 
-
 lemma mask_at_9 (g : Nat) (u : Nat → Nat) (v : Fin 9) (hr : r ≤ 9) (i : Fin r) :
     get 1 (get 9 (gather_9 r g 1 u) v) i = (edge9 g v (u i)).toNat := by
   rw [gather_at_9 _ _ _ _ _ hr le_rfl]
@@ -92,13 +82,6 @@ lemma mask_at_9 (g : Nat) (u : Nat → Nat) (v : Fin 9) (hr : r ≤ 9) (i : Fin 
   change ∑ j : Fin r, get 1 ((edge9 g v (u j)).toNat <<< (1*j.val)) y.val < _
   simp only [eq,Fin.val_inj,sum_ite_eq',mem_univ,ite_true]
   exact (Bool.toNat_le _).trans_lt (by decide)
-
-/-- Evaluate all automorphisms together. The degrees, like the root masks,
-are gathered for all vertices at once. -/
-def lanes_9 (k g M : Nat) (A : Nat → Nat) (x : Nat → Nat) :=
-  force (gather_9 k g 0 x) fun D =>
-    small k fun j => force (x j) fun v =>
-      A (Nat.add (Nat.mul (byte9 M v) k) (byte9 D v))
 
 lemma mask_lt_9 (g : Nat) (u : Nat → Nat) (v : Fin 9) (hr : r ≤ 9) :
     get 9 (gather_9 r g 1 u) v < 2^r := by

@@ -6,21 +6,6 @@ open Finset
 set_option maxHeartbeats 1800000
 variable {r k : Nat}
 
-def item {r k} (T : Test r k) (c : Nat) : Nat :=
-  force (Nat.mod (Nat.shiftRight c 26) T.shape.count) fun i =>
-    let B := T.blocks i
-    let x := Nat.mod (Nat.mod (Nat.shiftRight B.index (Nat.mul 8 (aOf c))) 256) B.dim
-    let y := Nat.mod (Nat.mod (Nat.shiftRight B.index (Nat.mul 8 (bOf c))) 256) B.dim
-    force x fun z => Nat.mod (Nat.shiftRight (B.mat z) (Nat.mul 128 y)) 340282366920938463463374607431768211456
-
-def accum (f : Nat → Nat) (V : Stream) :=
-  total V.size fun j => Nat.mul (Nat.mod (Nat.shiftRight V.counts (Nat.mul 16 j)) 65536)
-    (force (Nat.mod (Nat.shiftRight V.words (Nat.mul 32 j)) 4294967296) f)
-
-def estimate (T : Test r k) (num den l h : Nat) (V : Stream) : Int :=
-  if k == 1 then (accum (item6 T num den l h) V : Int) - 2 * bias * mass V
-  else 2 * ((accum (item T) V : Int) - bias * mass V)
-
 lemma accum_sum (f : Nat → Nat) (V : Stream) :
     (accum f V : Int) = ∑ j ∈ range V.size, (get 16 V.counts j : Int) * f (get 32 V.words j) := by
   rw [accum,total_eq,← Fin.sum_univ_eq_sum_range,Nat.cast_sum]

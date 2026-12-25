@@ -1,3 +1,4 @@
+import Erdos128.Cert9.Projection
 import Erdos128.Cert9.Even343
 import Erdos128.Cert9.Shared7
 import Erdos128.Cert9.Cache343R7
@@ -9,21 +10,6 @@ set_option maxHeartbeats 1000000000
 set_option maxRecDepth 32000
 set_option Elab.async false
 
-noncomputable def F343 (E : Board (Fin 9)) :=
-  orbit9 (family343_7.trial 343 347) E
 noncomputable def inspect343 (i : Nat) :=
   decide (2 * score9 dict7 m343_7 (streams7 i) tl7.size + projected bound343 i < 0)
-theorem negative343 {i : Nat} (hi : i < 1897)
-    (hn : inspect343 i = true) :
-    F343 (board9 (graphs i)) + (projected bound343 i : ℚ) < 0 := by
-  have e7 := scan_eq (t := family343_7) order7 actions7 tile7 table7
-    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*347) valid343_7 cached343_7 (verifiedAll7 i (Nat.zero_le _) hi)
-  rw [F343,e7]
-  unfold inspect343 at hn
-  have lt := (Int.cast_lt (R:=ℚ)).mpr (of_decide_eq_true hn)
-  norm_num [Nat.factorial] at lt ⊢
-  linarith only [lt]
-theorem columns343 {a b : Nat} (hb : b ≤ 1897)
-    (ok : every (b-a) (fun j => inspect343 (a+j)) = true) : Segment (fun i => F343 (board9 (graphs i)) + (projected bound343 i : ℚ) < 0) a b :=
-  fun i ha hi => negative343 (hi.trans_le hb) (interval (f := inspect343) ok i ha hi)
 end Erdos128.Cert9

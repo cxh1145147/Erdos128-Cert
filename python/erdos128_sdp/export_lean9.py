@@ -94,12 +94,11 @@ class Lookups:
         self.compact = compact
         self.defs = []
 
-    def select(self, values, var="i", typ="Nat", *, noncomputable=False, named=False):
+    def select(self, values, var="i", typ="Nat", *, named=False):
         def bind(body):
             name = f"{self.prefix}_{len(self.defs)}"
-            modifier = "noncomputable " if noncomputable else ""
             require(body.count("bif ") < 8, f"oversized lookup {name}")
-            self.defs.append(f"{modifier}def {name} ({var} : Nat) : {typ} := {body}\n")
+            self.defs.append(f"noncomputable def {name} ({var} : Nat) : {typ} := {body}\n")
             return name
 
         def build(lo, hi, depth):
@@ -169,12 +168,12 @@ def catalogue(write, nine):
                 if m not in ext[i]:
                     ext[i][m] = perm9([z.index(t) for t in range(9)]) + (host << 72)
         deletions.append(row)
-    out = header("Boards")
-    out += f"def graphs : Nat → Nat := {table(masks, 81)}\n"
-    out += f"def dropped : Nat → Nat := {table([pack(row,84) for row in deletions], 756, 32)}\n"
-    out += "def delIdx (i v : Nat) := get 84 (dropped i) v >>> 72\n"
+    out = header("BoardChecks")
+    out += f"noncomputable def graphs : Nat → Nat := {table(masks, 81)}\n"
+    out += f"noncomputable def dropped : Nat → Nat := {table([pack(row,84) for row in deletions], 756, 32)}\n"
+    out += "noncomputable def delIdx (i v : Nat) := get 84 (dropped i) v >>> 72\n"
     write("Catalogue", out)
-    out = "import Erdos128.Cert.Finish\n" + header("Catalogue")
+    out = header("Catalogue")
     pred = "fun i => ∃ w : Nat, every 256 (fun s => extension graphs i s (get 84 w s)) = true"
     for i, g in enumerate(graphs(8)):
         require(ext[i].keys() == set(independent(g, 8)), "incomplete extension atlas")
@@ -183,8 +182,8 @@ def catalogue(write, nine):
                 f"(get 84 w s)) = true := ⟨{literal(w)}, by decide +kernel⟩\n")
     out += segments("grown", pred, [f"grow{i}" for i in range(410)])
     write("Extensions", out)
-    out = "import Erdos128.Cert.Finish\n" + header("Catalogue")
-    out += "def drops (i : Nat) := every 9 (fun j => deletion (graphs i) j (get 84 (dropped i) j)) = true\n"
+    out = header("Catalogue")
+    out += "noncomputable def drops (i : Nat) := every 9 (fun j => deletion (graphs i) j (get 84 (dropped i) j)) = true\n"
     for i in range(1897):
         out += f"theorem drop{i} : drops {i} := by unfold drops; decide +kernel\n"
     out += segments("deleted", "drops", [f"drop{i}" for i in range(1897)])
@@ -227,8 +226,8 @@ def layout(write, r):
     denom = next(n for n in range(1, 100000) if len({m % n for m in masks}) == len(masks))
     look = sum(i << (8*(m % denom)) for i, m in enumerate(masks))
     key, mod = KEYS[r]
-    out = "import Erdos128.Cert.Finish\n" + header("Actions")
-    out += (f"def sh{r} : Shape := ⟨{len(masks)}, {literal(pack(masks,64))}, "
+    out = header("LayoutChecks")
+    out += (f"noncomputable def sh{r} : Shape := ⟨{len(masks)}, {literal(pack(masks,64))}, "
             f"{literal(pack(key,12))}, {mod}, {literal(look)}, {denom}⟩\n")
     perms = list(map(perm, plist(r)))
     lookup = Lookups(f"layout{r}")
@@ -249,30 +248,26 @@ def layout(write, r):
     auto = lookup.select(autos, typ="List Nat")
     lane = lookup.select(lanes, typ="Nat → Nat")
     out += lookup.emit()
-    out += f"def rt{r} : Roots {r} := ⟨{words}, fun {var} => {auto}⟩\n"
-    out += f"def lanes{r} : Lanes := fun {var} => {lane}\n"
+    out += f"noncomputable def rt{r} : Roots {r} := ⟨{words}, fun {var} => {auto}⟩\n"
+    out += f"noncomputable def lanes{r} : Lanes := fun {var} => {lane}\n"
     out += f"theorem order{r} : rt{r}.ok = true := by decide +kernel\n"
     write(f"Layout{r}",out)
     out = header(f"Layout{r}")
     for i in range(len(masks)):
-        out += (f"theorem auto{r}_{i} : rt{r}.check sh{r} {i} = true := by\n"
-                f"  rw [← checkActions_eq _ _ _ (by decide)]\n  decide +kernel\n")
-    out += segments(f"stable{r}",f"fun i => rt{r}.check sh{r} i = true",
+        out += f"theorem auto{r}_{i} : checkActions rt{r} sh{r} {i} = true := by decide +kernel\n"
+    out += segments(f"stable{r}",f"fun i => checkActions rt{r} sh{r} i = true",
                     [f"auto{r}_{i}" for i in range(len(masks))])
-    out += f"theorem actions{r} : acts rt{r} sh{r} := fun i => stable{r} i (Nat.zero_le _) i.isLt\n"
     write(f"Autos{r}",out)
     out = header(f"Layout{r}")
-    proof = "by decide +kernel"
     if r == 7:
-        out = header("Layout7", "Basis")
         out += "theorem key7 : ∀ j : Fin 128, get 12 sh7.key j = j.val := by decide +kernel\n"
-        proof = "laneCheck_of_basis key7 (by decide +kernel)"
+        check = "basisCheck rt7 lanes7"
+    else:
+        check = f"laneCheck rt{r} sh{r} {k} lanes{r}"
     for i in range(len(masks)):
-        out += f"theorem lane{r}_{i} : laneCheck rt{r} sh{r} {k} lanes{r} {i} = true := {proof}\n"
-    out += segments(f"laneAll{r}",f"fun i => laneCheck rt{r} sh{r} {k} lanes{r} i = true",
+        out += f"theorem lane{r}_{i} : {check} {i} = true := by decide +kernel\n"
+    out += segments(f"laneAll{r}",f"fun i => {check} i = true",
                     [f"lane{r}_{i}" for i in range(len(masks))])
-    out += (f"theorem table{r} : LaneSpec rt{r} sh{r} {k} lanes{r} := "
-            f"fun i => laneAll{r} i (Nat.zero_le _) i.isLt\n")
     write(f"Lanes{r}",out)
 
 
@@ -352,8 +347,8 @@ class Atlas:
 
     def dictionary(self, write):
         r, k = self.r, (9-self.r)//2
-        out = header("Trace", f"Layout{r}")
-        out += f"def tl{r} : Tiles9 {r} {k} := ⟨{len(tiles(r))}, {table(list(map(perm9,tiles(r))),72)}⟩\n"
+        out = header("StreamChecks", f"Layout{r}")
+        out += f"noncomputable def tl{r} : Tiles9 {r} {k} := ⟨{len(tiles(r))}, {table(list(map(perm9,tiles(r))),72)}⟩\n"
         out += f"theorem tile{r} : tl{r}.valid = true := by decide +kernel\n"
         vec = []
         lookup = Lookups(f"dictPage{r}")
@@ -440,10 +435,10 @@ class Atlas:
         shared = header(f"Autos{r}",f"Lanes{r}",*(f"Orbits{r}_{j}" for j in range(shards)))
         lookup = Lookups(f"streamPage{r}")
         indexed = lookup.select([f"stream{r}_{j}" for j in range(len(streams))],
-                                typ="Stream9", noncomputable=True)
+                                typ="Stream9")
         shared += lookup.emit()
         shared += f"noncomputable def streams{r} (i : Nat) : Stream9 := {indexed}\n"
-        shared += (f"def verifiedAt{r} (i : Nat) := ∃ w u, verify9 tl{r} rt{r} sh{r} "
+        shared += (f"noncomputable def verifiedAt{r} (i : Nat) := ∃ w u, verify9 tl{r} rt{r} sh{r} "
                    f"lanes{r} dict{r} (graphs i) w u (streams{r} i) = true\n")
         leaves = [f"(show verifiedAt{r} {j} from verified{r}_{j}h)" for j in range(len(streams))]
         shared += segments(f"verifiedAll{r}", f"verifiedAt{r}", leaves)
@@ -620,7 +615,7 @@ def vector(rows, shift):
 
 
 def numeric8(write, l, h, blocks):
-    out = "import Erdos128.Cert.Finish\nimport Erdos128.Cert.Rows\n"+header()
+    out = "import Erdos128.Cert.Four\n"+header()
     for r in (0,2,4,6):
         names = []
         for i,g in enumerate(graphs(r)):
@@ -638,10 +633,10 @@ def numeric8(write, l, h, blocks):
         var = 'i' if r else '_'
         out += (f"noncomputable def test{l}_{r} : Test {r} {(8-r)//2} := "
                 f"⟨sh{r},fun {var} => {tree(names,boolean=True)}⟩\n"
-                f"theorem ok{l}_{r} : test{l}_{r}.ok = true := test{l}_{r}.ok_of_fast (by decide +kernel)\n")
+                f"theorem ok{l}_{r} : test{l}_{r}.fastOK = true := by decide +kernel\n")
     out += (f"noncomputable def even{l} : Four := ⟨" +
             ", ".join(f"test{l}_{r}.blocks" for r in (0,2,4,6))+"⟩\n"
-            f"theorem valid{l}_8 : even{l}.Valid := ⟨" +
+            f"theorem valid{l}_8 : even{l}.FastValid := ⟨" +
             ", ".join(f"ok{l}_{r}" for r in (0,2,4,6))+"⟩\n")
     write(f"O8Data{l}" if tier(l) == "order8" else f"Data{l}Even", out)
 
@@ -649,7 +644,7 @@ def numeric8(write, l, h, blocks):
 def numeric9(write, atlas, l, h, blocks):
     r, k = atlas.r, (9-atlas.r)//2
     names, mats = [], []
-    out = header("Matrix",f"Layout{r}")
+    out = header("MatrixChecks",f"Layout{r}")
     lookup = Lookups(f"row{l}r{r}", compact=True)
     body = ""
     for i,g in enumerate(graphs(r)):
@@ -683,7 +678,7 @@ def numeric9(write, atlas, l, h, blocks):
     var = '_' if r == 1 else 'i'
     family = f"family{l}_{r}"
     families = Lookups(f"blocks{l}r{r}", compact=True)
-    blocks_at = families.select(names, typ="Block9", noncomputable=True)
+    blocks_at = families.select(names, typ="Block9")
     out += lookup.emit() + body + families.emit()
     out += (f"noncomputable def {family} : Family {r} {k} := "
             f"⟨sh{r},fun {var} => {blocks_at}⟩\n")
@@ -714,7 +709,7 @@ def numeric9(write, atlas, l, h, blocks):
 
 
 def cache_table(write, l, r, slot, widths):
-    out = header("Scan",f"Dictionary{r}",f"Data{l}R{r}")
+    out = header("ScanChecks",f"Dictionary{r}",f"Data{l}R{r}")
     m = f"m{l}_{r}"
     f = f"slotOK rt{r} family{l}_{r} dict{r} {m}"
     lookup = Lookups(f"{m}page")
@@ -750,7 +745,7 @@ def cache_table(write, l, r, slot, widths):
 def streams8():
     """Read the old dictionaries directly, without constructing new witnesses."""
     result = {}
-    pattern = re.compile(r"^def entries(\d+)_(\d) : Stream := ⟨(\d+), (\w+), (\w+)⟩$", re.M)
+    pattern = re.compile(r"^noncomputable def entries(\d+)_(\d) : Stream := ⟨(\d+), (\w+), (\w+)⟩$", re.M)
     for shard in range(6):
         path = DEST.parent / "Cert" / f"Orbits{shard}.lean"
         for host,r,n,w,c in pattern.findall(path.read_text(encoding="utf-8")):
@@ -787,74 +782,75 @@ def crosscheck8(blocks, l, h, expected):
         require(value == target, f"{l}: wrong eight-board score {j}")
 
 
+def hosts8(write):
+    """Share the four verified streams per host across all 39 slices."""
+    out = "import Erdos128.Cert.Shared\nimport Erdos128.Cert.Four\n" + header()
+    for r in (0, 2, 4, 6):
+        lookup = Lookups(f"hostPage{r}")
+        values = [f"entries{i}_{r}" for i in range(410)]
+        tree8 = lookup.select(values, typ="Stream")
+        out += lookup.emit() + f"noncomputable def host{r} (i : Nat) : Stream := {tree8}\n"
+        pred = (f"fun i => ∃ w u, verify tl{r} rt{r} sh{r} lanes{r} "
+                f"(cat8.graph i) w u (host{r} i) = true")
+        out += f"def recorded{r} : Nat → Prop := {pred}\n"
+        pred = f"recorded{r}"
+        leaves = [f"(show {pred} {i} from verified{i}_{r})" for i in range(410)]
+        out += segments(f"hosts{r}", pred, leaves)
+    out += """
+theorem checkColumns8 (test : Nat → Stream → Stream → Stream → Stream → Bool)
+    (ok : Segment (fun i => test i (host0 i) (host2 i) (host4 i) (host6 i) = true) 0 410) :
+    Segment (Checked8 test) 0 410 :=
+  fun i ha hi => ⟨_, _, _, _, hosts0 i ha hi, hosts2 i ha hi,
+    hosts4 i ha hi, hosts6 i ha hi, ok i ha hi⟩
+"""
+    write("Hosts8", out)
+
+
+def intervals(name, f, count):
+    pred = f"fun i => {f} i = true"
+    out, leaves = "", []
+    for j in range(0, count, 16):
+        leaf = f"{name}_{j}"
+        leaves.append(leaf)
+        out += (f"theorem {leaf} : Segment ({pred}) {j} {min(j+16,count)} :=\n"
+                f"  interval (f := {f}) (by decide +kernel)\n")
+    return out + f"theorem {name} : Segment ({pred}) 0 {count} :=\n  {balance(leaves)}\n"
+
+
+def columns8(l, test):
+    out = (f"noncomputable def inspect8_{l} (i : Nat) :=\n"
+           f"  ({test}) i (host0 i) (host2 i) (host4 i) (host6 i)\n")
+    out += intervals(f"columns8_{l}", f"inspect8_{l}", 410)
+    return out + (f"theorem checked8_{l} : Segment (Checked8 ({test})) 0 410 :=\n"
+                  f"  checkColumns8 _ columns8_{l}\n")
+
+
 def checks8(write, l, h):
-    out = "import Erdos128.Cert.Shared\n" + header(f"O8Data{l}")
-    pred = f"Negative even{l} 1 43 {l} {h}"
-    leaves = []
-    for j in range(410):
-        name = f"col{l}_{j}"
-        leaves.append(name)
-        out += (f"theorem {name} : {pred} {j} :=\n  negative valid{l}_8 "
-                + " ".join(f"verified{j}_{r}" for r in (0,2,4,6)) + " (by decide +kernel)\n")
-    out += segments(f"checked{l}", pred, leaves)
+    out = header("Hosts8", f"O8Data{l}")
+    out += columns8(l, f"fun _ : Nat => inspect even{l} 1 43 {l} {h}")
     write(f"O8Checks{l}", out)
 
 
 def even_checks(write, l, h, expected):
-    out = "import Erdos128.Cert.Shared\n"+header("Marginal",f"Data{l}Even")
+    out = header("Hosts8", f"Data{l}Even")
     require(all(abs(v) < SHIFT for v in expected), f"{l}: marginal overflow")
     packed = table([int(v)+SHIFT for v in expected],128,64)
     out += (f"noncomputable def bound{l} (i : Nat) : Int := "
             f"(({packed}) i : Int) - {SHIFT}\n")
-    pred = (f"fun i => even{l}.value 1 43 {l} {h} (board8 (cat8.graph i)) "
-            f"≤ (bound{l} i : ℚ)")
-    leaves = []
-    for j in range(410):
-        name = f"evenCol{l}_{j}"
-        leaves.append(name)
-        out += (f"theorem {name} : even{l}.value 1 43 {l} {h} (board8 (cat8.graph {j})) "
-                f"≤ (bound{l} {j} : ℚ) :=\n  upper8 valid{l}_8 "
-                + " ".join(f"verified{j}_{r}" for r in (0,2,4,6)) + " (by decide +kernel)\n")
-    out += segments(f"upper{l}",pred,leaves)
-    out += f"theorem evenOK{l} : EvenOK even{l} {l} {h} bound{l} := upper{l}\n"
+    out += columns8(l, f"fun i a b c d => check8 even{l} 1 43 {l} {h} a b c d (bound{l} i)")
     write(f"Even{l}",out)
 
 
 def checks(write, l, h, roots):
     imports = [f"Even{l}"] + [f"Shared{r}" for r in roots] + [f"Cache{l}R{r}" for r in roots]
-    out = header(*imports)
-    def orbit(r):
-        return f"orbit9 (family{l}_{r}.trial {l} {h})"
+    out = header("Projection", *imports)
     def summand(r):
         return f"{2*factorial((9-r)//2)**2} * score9 dict{r} m{l}_{r} (streams{r} i) tl{r}.size"
-    out += (f"noncomputable def F{l} (E : Board (Fin 9)) :=\n  " +
-            " +\n  ".join(orbit(r)+" E" for r in roots) + "\n")
     out += (f"noncomputable def inspect{l} (i : Nat) :=\n"
             f"  decide (" + " +\n    ".join(summand(r) for r in roots)
             + f" + projected bound{l} i < 0)\n")
-    out += f"theorem negative{l} {{i : Nat}} (hi : i < 1897)\n"
-    out += (f"    (hn : inspect{l} i = true) :\n"
-            f"    F{l} (board9 (graphs i)) + (projected bound{l} i : ℚ) < 0 := by\n")
-    for r in roots:
-        out += (f"  have e{r} := scan_eq (t := family{l}_{r}) order{r} actions{r} tile{r} table{r}\n"
-                f"    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*{h}) "
-                f"valid{l}_{r} cached{l}_{r} (verifiedAll{r} i (Nat.zero_le _) hi)\n")
-    out += (f"  rw [F{l}," + ",".join(f"e{r}" for r in roots)+"]\n"
-            f"  unfold inspect{l} at hn\n  have lt := (Int.cast_lt (R:=ℚ)).mpr (of_decide_eq_true hn)\n"
-            "  norm_num [Nat.factorial] at lt ⊢\n  linarith only [lt]\n")
-    pred = f"fun i => F{l} (board9 (graphs i)) + (projected bound{l} i : ℚ) < 0"
-    out += (f"theorem columns{l} {{a b : Nat}} (hb : b ≤ 1897)\n"
-            f"    (ok : every (b-a) (fun j => inspect{l} (a+j)) = true) : Segment ({pred}) a b :=\n"
-            f"  fun i ha hi => negative{l} (hi.trans_le hb) (interval (f := inspect{l}) ok i ha hi)\n")
     write(f"Combine{l}",out)
-    out = header(f"Combine{l}")
-    leaves = []
-    for j in range(0,1897,16):
-        name = f"columns{l}_{j}"
-        leaves.append(name)
-        out += (f"theorem {name} : Segment ({pred}) {j} {min(j+16,1897)} :=\n"
-                f"  columns{l} (by decide) (by decide +kernel)\n")
-    out += f"theorem checked{l} : Segment ({pred}) 0 1897 :=\n  {balance(leaves)}\n"
+    out = header(f"Combine{l}") + intervals(f"checked{l}", f"inspect{l}", 1897)
     write(f"Checks{l}",out)
 
 
@@ -873,7 +869,9 @@ def slice_imports(slices):
 def slice_proof(write, l, h):
     roots = ROOTS[tier(l)]
     module = f"Checks{l}" if roots else f"O8Checks{l}"
-    out = f"""import Erdos128.Cert9.{module}
+    bridge = "Cert9.Bridge" if roots else "Cert.Finish"
+    out = f"""import Erdos128.{bridge}
+import Erdos128.Cert9.{module}
 
 /- Generated by python.erdos128_sdp.export_lean9. -/
 namespace Erdos128
@@ -886,18 +884,18 @@ theorem {slice_name(l,h)} (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableR
     Erdos128.Good G 1 43 := by
 """
     if not roots:
-        out += f"  exact finish valid{l}_8 (fun i => checked{l} i (Nat.zero_le _) i.isLt) V G ht hlo hhi\n"
+        out += f"  exact finishChecked8 valid{l}_8 checked8_{l} V G ht hlo hhi\n"
     else:
-        out += f"""  apply finish9 valid{l}_8 evenOK{l} F{l} (fun E p => by simp only [F{l},orbit9_iso])
-    checked{l} V G ht hlo hhi
-  intro H
-"""
-        if roots == (7,):
-            out += f"  exact family_sum G H valid{l}_7\n"
-        else:
-            out += (f"  simp only [F{l},sum_add_distrib]\n"
-                    f"  exact add_nonneg (add_nonneg (add_nonneg (family_sum G H valid{l}_1)\n"
-                    f"    (family_sum G H valid{l}_3)) (family_sum G H valid{l}_5)) (family_sum G H valid{l}_7)\n")
+        parts = []
+        for r in roots:
+            lanes = "basisTable key7 laneAll7" if r == 7 else f"fun i => laneAll{r} i (Nat.zero_le _) i.isLt"
+            parts.append(f"(contribution (t := family{l}_{r}) (v := streams{r})\n      order{r} stable{r} tile{r} ({lanes}) (by decide) (by decide)\n"
+                         f"      (by decide) (by decide) valid{l}_{r} cached{l}_{r} verifiedAll{r})")
+        proof = parts[0]
+        for part in parts[1:]:
+            proof = f"(Contributes.add {proof}\n    {part})"
+        out += (f"  exact finishChecked9 valid{l}_8 (m := bound{l}) checked8_{l}\n"
+                f"    {proof}\n    checked{l} V G ht hlo hhi\n")
     write(slice_module(l), out+"\nend Erdos128\n", close=False)
 
 
@@ -1016,6 +1014,7 @@ def generate(check=False, *, full=False):
         require(name not in files, f"duplicate module {name}")
         files[name] = emit(name, text, check=check, close=close)
 
+    hosts8(write)
     replay = Replay()
     for block in replay.band8.raw:
         require(list(flag_types(*block.root[:2]).values()) == list(block.keys),

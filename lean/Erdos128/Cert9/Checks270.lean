@@ -7,244 +7,244 @@ set_option maxHeartbeats 1000000000
 set_option maxRecDepth 32000
 set_option Elab.async false
 
-theorem columns270_0 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 0 16 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_16 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 16 32 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_32 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 32 48 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_48 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 48 64 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_64 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 64 80 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_80 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 80 96 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_96 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 96 112 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_112 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 112 128 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_128 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 128 144 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_144 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 144 160 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_160 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 160 176 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_176 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 176 192 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_192 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 192 208 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_208 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 208 224 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_224 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 224 240 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_240 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 240 256 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_256 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 256 272 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_272 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 272 288 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_288 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 288 304 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_304 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 304 320 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_320 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 320 336 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_336 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 336 352 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_352 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 352 368 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_368 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 368 384 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_384 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 384 400 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_400 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 400 416 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_416 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 416 432 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_432 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 432 448 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_448 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 448 464 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_464 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 464 480 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_480 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 480 496 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_496 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 496 512 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_512 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 512 528 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_528 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 528 544 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_544 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 544 560 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_560 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 560 576 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_576 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 576 592 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_592 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 592 608 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_608 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 608 624 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_624 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 624 640 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_640 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 640 656 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_656 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 656 672 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_672 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 672 688 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_688 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 688 704 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_704 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 704 720 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_720 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 720 736 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_736 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 736 752 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_752 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 752 768 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_768 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 768 784 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_784 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 784 800 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_800 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 800 816 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_816 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 816 832 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_832 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 832 848 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_848 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 848 864 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_864 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 864 880 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_880 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 880 896 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_896 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 896 912 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_912 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 912 928 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_928 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 928 944 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_944 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 944 960 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_960 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 960 976 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_976 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 976 992 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_992 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 992 1008 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1008 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1008 1024 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1024 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1024 1040 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1040 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1040 1056 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1056 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1056 1072 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1072 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1072 1088 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1088 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1088 1104 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1104 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1104 1120 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1120 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1120 1136 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1136 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1136 1152 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1152 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1152 1168 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1168 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1168 1184 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1184 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1184 1200 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1200 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1200 1216 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1216 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1216 1232 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1232 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1232 1248 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1248 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1248 1264 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1264 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1264 1280 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1280 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1280 1296 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1296 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1296 1312 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1312 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1312 1328 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1328 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1328 1344 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1344 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1344 1360 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1360 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1360 1376 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1376 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1376 1392 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1392 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1392 1408 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1408 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1408 1424 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1424 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1424 1440 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1440 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1440 1456 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1456 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1456 1472 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1472 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1472 1488 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1488 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1488 1504 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1504 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1504 1520 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1520 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1520 1536 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1536 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1536 1552 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1552 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1552 1568 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1568 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1568 1584 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1584 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1584 1600 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1600 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1600 1616 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1616 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1616 1632 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1632 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1632 1648 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1648 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1648 1664 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1664 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1664 1680 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1680 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1680 1696 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1696 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1696 1712 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1712 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1712 1728 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1728 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1728 1744 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1744 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1744 1760 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1760 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1760 1776 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1776 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1776 1792 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1792 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1792 1808 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1808 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1808 1824 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1824 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1824 1840 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1840 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1840 1856 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1856 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1856 1872 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1872 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1872 1888 :=
-  columns270 (by decide) (by decide +kernel)
-theorem columns270_1888 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 1888 1897 :=
-  columns270 (by decide) (by decide +kernel)
-theorem checked270 : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) 0 1897 :=
-  (join (join (join (join (join (join columns270_0 (join columns270_16 columns270_32)) (join (join columns270_48 columns270_64) (join columns270_80 columns270_96))) (join (join columns270_112 (join columns270_128 columns270_144)) (join (join columns270_160 columns270_176) (join columns270_192 columns270_208)))) (join (join (join columns270_224 (join columns270_240 columns270_256)) (join (join columns270_272 columns270_288) (join columns270_304 columns270_320))) (join (join (join columns270_336 columns270_352) (join columns270_368 columns270_384)) (join (join columns270_400 columns270_416) (join columns270_432 columns270_448))))) (join (join (join (join columns270_464 (join columns270_480 columns270_496)) (join (join columns270_512 columns270_528) (join columns270_544 columns270_560))) (join (join (join columns270_576 columns270_592) (join columns270_608 columns270_624)) (join (join columns270_640 columns270_656) (join columns270_672 columns270_688)))) (join (join (join columns270_704 (join columns270_720 columns270_736)) (join (join columns270_752 columns270_768) (join columns270_784 columns270_800))) (join (join (join columns270_816 columns270_832) (join columns270_848 columns270_864)) (join (join columns270_880 columns270_896) (join columns270_912 columns270_928)))))) (join (join (join (join (join columns270_944 (join columns270_960 columns270_976)) (join (join columns270_992 columns270_1008) (join columns270_1024 columns270_1040))) (join (join (join columns270_1056 columns270_1072) (join columns270_1088 columns270_1104)) (join (join columns270_1120 columns270_1136) (join columns270_1152 columns270_1168)))) (join (join (join columns270_1184 (join columns270_1200 columns270_1216)) (join (join columns270_1232 columns270_1248) (join columns270_1264 columns270_1280))) (join (join (join columns270_1296 columns270_1312) (join columns270_1328 columns270_1344)) (join (join columns270_1360 columns270_1376) (join columns270_1392 columns270_1408))))) (join (join (join (join columns270_1424 (join columns270_1440 columns270_1456)) (join (join columns270_1472 columns270_1488) (join columns270_1504 columns270_1520))) (join (join (join columns270_1536 columns270_1552) (join columns270_1568 columns270_1584)) (join (join columns270_1600 columns270_1616) (join columns270_1632 columns270_1648)))) (join (join (join columns270_1664 (join columns270_1680 columns270_1696)) (join (join columns270_1712 columns270_1728) (join columns270_1744 columns270_1760))) (join (join (join columns270_1776 columns270_1792) (join columns270_1808 columns270_1824)) (join (join columns270_1840 columns270_1856) (join columns270_1872 columns270_1888)))))))
+theorem checked270_0 : Segment (fun i => inspect270 i = true) 0 16 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_16 : Segment (fun i => inspect270 i = true) 16 32 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_32 : Segment (fun i => inspect270 i = true) 32 48 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_48 : Segment (fun i => inspect270 i = true) 48 64 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_64 : Segment (fun i => inspect270 i = true) 64 80 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_80 : Segment (fun i => inspect270 i = true) 80 96 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_96 : Segment (fun i => inspect270 i = true) 96 112 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_112 : Segment (fun i => inspect270 i = true) 112 128 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_128 : Segment (fun i => inspect270 i = true) 128 144 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_144 : Segment (fun i => inspect270 i = true) 144 160 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_160 : Segment (fun i => inspect270 i = true) 160 176 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_176 : Segment (fun i => inspect270 i = true) 176 192 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_192 : Segment (fun i => inspect270 i = true) 192 208 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_208 : Segment (fun i => inspect270 i = true) 208 224 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_224 : Segment (fun i => inspect270 i = true) 224 240 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_240 : Segment (fun i => inspect270 i = true) 240 256 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_256 : Segment (fun i => inspect270 i = true) 256 272 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_272 : Segment (fun i => inspect270 i = true) 272 288 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_288 : Segment (fun i => inspect270 i = true) 288 304 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_304 : Segment (fun i => inspect270 i = true) 304 320 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_320 : Segment (fun i => inspect270 i = true) 320 336 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_336 : Segment (fun i => inspect270 i = true) 336 352 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_352 : Segment (fun i => inspect270 i = true) 352 368 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_368 : Segment (fun i => inspect270 i = true) 368 384 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_384 : Segment (fun i => inspect270 i = true) 384 400 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_400 : Segment (fun i => inspect270 i = true) 400 416 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_416 : Segment (fun i => inspect270 i = true) 416 432 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_432 : Segment (fun i => inspect270 i = true) 432 448 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_448 : Segment (fun i => inspect270 i = true) 448 464 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_464 : Segment (fun i => inspect270 i = true) 464 480 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_480 : Segment (fun i => inspect270 i = true) 480 496 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_496 : Segment (fun i => inspect270 i = true) 496 512 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_512 : Segment (fun i => inspect270 i = true) 512 528 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_528 : Segment (fun i => inspect270 i = true) 528 544 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_544 : Segment (fun i => inspect270 i = true) 544 560 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_560 : Segment (fun i => inspect270 i = true) 560 576 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_576 : Segment (fun i => inspect270 i = true) 576 592 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_592 : Segment (fun i => inspect270 i = true) 592 608 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_608 : Segment (fun i => inspect270 i = true) 608 624 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_624 : Segment (fun i => inspect270 i = true) 624 640 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_640 : Segment (fun i => inspect270 i = true) 640 656 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_656 : Segment (fun i => inspect270 i = true) 656 672 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_672 : Segment (fun i => inspect270 i = true) 672 688 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_688 : Segment (fun i => inspect270 i = true) 688 704 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_704 : Segment (fun i => inspect270 i = true) 704 720 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_720 : Segment (fun i => inspect270 i = true) 720 736 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_736 : Segment (fun i => inspect270 i = true) 736 752 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_752 : Segment (fun i => inspect270 i = true) 752 768 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_768 : Segment (fun i => inspect270 i = true) 768 784 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_784 : Segment (fun i => inspect270 i = true) 784 800 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_800 : Segment (fun i => inspect270 i = true) 800 816 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_816 : Segment (fun i => inspect270 i = true) 816 832 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_832 : Segment (fun i => inspect270 i = true) 832 848 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_848 : Segment (fun i => inspect270 i = true) 848 864 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_864 : Segment (fun i => inspect270 i = true) 864 880 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_880 : Segment (fun i => inspect270 i = true) 880 896 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_896 : Segment (fun i => inspect270 i = true) 896 912 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_912 : Segment (fun i => inspect270 i = true) 912 928 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_928 : Segment (fun i => inspect270 i = true) 928 944 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_944 : Segment (fun i => inspect270 i = true) 944 960 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_960 : Segment (fun i => inspect270 i = true) 960 976 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_976 : Segment (fun i => inspect270 i = true) 976 992 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_992 : Segment (fun i => inspect270 i = true) 992 1008 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1008 : Segment (fun i => inspect270 i = true) 1008 1024 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1024 : Segment (fun i => inspect270 i = true) 1024 1040 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1040 : Segment (fun i => inspect270 i = true) 1040 1056 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1056 : Segment (fun i => inspect270 i = true) 1056 1072 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1072 : Segment (fun i => inspect270 i = true) 1072 1088 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1088 : Segment (fun i => inspect270 i = true) 1088 1104 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1104 : Segment (fun i => inspect270 i = true) 1104 1120 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1120 : Segment (fun i => inspect270 i = true) 1120 1136 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1136 : Segment (fun i => inspect270 i = true) 1136 1152 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1152 : Segment (fun i => inspect270 i = true) 1152 1168 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1168 : Segment (fun i => inspect270 i = true) 1168 1184 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1184 : Segment (fun i => inspect270 i = true) 1184 1200 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1200 : Segment (fun i => inspect270 i = true) 1200 1216 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1216 : Segment (fun i => inspect270 i = true) 1216 1232 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1232 : Segment (fun i => inspect270 i = true) 1232 1248 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1248 : Segment (fun i => inspect270 i = true) 1248 1264 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1264 : Segment (fun i => inspect270 i = true) 1264 1280 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1280 : Segment (fun i => inspect270 i = true) 1280 1296 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1296 : Segment (fun i => inspect270 i = true) 1296 1312 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1312 : Segment (fun i => inspect270 i = true) 1312 1328 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1328 : Segment (fun i => inspect270 i = true) 1328 1344 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1344 : Segment (fun i => inspect270 i = true) 1344 1360 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1360 : Segment (fun i => inspect270 i = true) 1360 1376 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1376 : Segment (fun i => inspect270 i = true) 1376 1392 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1392 : Segment (fun i => inspect270 i = true) 1392 1408 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1408 : Segment (fun i => inspect270 i = true) 1408 1424 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1424 : Segment (fun i => inspect270 i = true) 1424 1440 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1440 : Segment (fun i => inspect270 i = true) 1440 1456 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1456 : Segment (fun i => inspect270 i = true) 1456 1472 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1472 : Segment (fun i => inspect270 i = true) 1472 1488 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1488 : Segment (fun i => inspect270 i = true) 1488 1504 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1504 : Segment (fun i => inspect270 i = true) 1504 1520 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1520 : Segment (fun i => inspect270 i = true) 1520 1536 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1536 : Segment (fun i => inspect270 i = true) 1536 1552 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1552 : Segment (fun i => inspect270 i = true) 1552 1568 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1568 : Segment (fun i => inspect270 i = true) 1568 1584 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1584 : Segment (fun i => inspect270 i = true) 1584 1600 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1600 : Segment (fun i => inspect270 i = true) 1600 1616 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1616 : Segment (fun i => inspect270 i = true) 1616 1632 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1632 : Segment (fun i => inspect270 i = true) 1632 1648 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1648 : Segment (fun i => inspect270 i = true) 1648 1664 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1664 : Segment (fun i => inspect270 i = true) 1664 1680 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1680 : Segment (fun i => inspect270 i = true) 1680 1696 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1696 : Segment (fun i => inspect270 i = true) 1696 1712 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1712 : Segment (fun i => inspect270 i = true) 1712 1728 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1728 : Segment (fun i => inspect270 i = true) 1728 1744 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1744 : Segment (fun i => inspect270 i = true) 1744 1760 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1760 : Segment (fun i => inspect270 i = true) 1760 1776 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1776 : Segment (fun i => inspect270 i = true) 1776 1792 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1792 : Segment (fun i => inspect270 i = true) 1792 1808 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1808 : Segment (fun i => inspect270 i = true) 1808 1824 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1824 : Segment (fun i => inspect270 i = true) 1824 1840 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1840 : Segment (fun i => inspect270 i = true) 1840 1856 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1856 : Segment (fun i => inspect270 i = true) 1856 1872 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1872 : Segment (fun i => inspect270 i = true) 1872 1888 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270_1888 : Segment (fun i => inspect270 i = true) 1888 1897 :=
+  interval (f := inspect270) (by decide +kernel)
+theorem checked270 : Segment (fun i => inspect270 i = true) 0 1897 :=
+  (join (join (join (join (join (join checked270_0 (join checked270_16 checked270_32)) (join (join checked270_48 checked270_64) (join checked270_80 checked270_96))) (join (join checked270_112 (join checked270_128 checked270_144)) (join (join checked270_160 checked270_176) (join checked270_192 checked270_208)))) (join (join (join checked270_224 (join checked270_240 checked270_256)) (join (join checked270_272 checked270_288) (join checked270_304 checked270_320))) (join (join (join checked270_336 checked270_352) (join checked270_368 checked270_384)) (join (join checked270_400 checked270_416) (join checked270_432 checked270_448))))) (join (join (join (join checked270_464 (join checked270_480 checked270_496)) (join (join checked270_512 checked270_528) (join checked270_544 checked270_560))) (join (join (join checked270_576 checked270_592) (join checked270_608 checked270_624)) (join (join checked270_640 checked270_656) (join checked270_672 checked270_688)))) (join (join (join checked270_704 (join checked270_720 checked270_736)) (join (join checked270_752 checked270_768) (join checked270_784 checked270_800))) (join (join (join checked270_816 checked270_832) (join checked270_848 checked270_864)) (join (join checked270_880 checked270_896) (join checked270_912 checked270_928)))))) (join (join (join (join (join checked270_944 (join checked270_960 checked270_976)) (join (join checked270_992 checked270_1008) (join checked270_1024 checked270_1040))) (join (join (join checked270_1056 checked270_1072) (join checked270_1088 checked270_1104)) (join (join checked270_1120 checked270_1136) (join checked270_1152 checked270_1168)))) (join (join (join checked270_1184 (join checked270_1200 checked270_1216)) (join (join checked270_1232 checked270_1248) (join checked270_1264 checked270_1280))) (join (join (join checked270_1296 checked270_1312) (join checked270_1328 checked270_1344)) (join (join checked270_1360 checked270_1376) (join checked270_1392 checked270_1408))))) (join (join (join (join checked270_1424 (join checked270_1440 checked270_1456)) (join (join checked270_1472 checked270_1488) (join checked270_1504 checked270_1520))) (join (join (join checked270_1536 checked270_1552) (join checked270_1568 checked270_1584)) (join (join checked270_1600 checked270_1616) (join checked270_1632 checked270_1648)))) (join (join (join checked270_1664 (join checked270_1680 checked270_1696)) (join (join checked270_1712 checked270_1728) (join checked270_1744 checked270_1760))) (join (join (join checked270_1776 checked270_1792) (join checked270_1808 checked270_1824)) (join (join checked270_1840 checked270_1856) (join checked270_1872 checked270_1888)))))))
 end Erdos128.Cert9

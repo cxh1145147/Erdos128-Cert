@@ -7,9 +7,6 @@ open scoped Classical
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 4096
 
-def Block9.ix (b : Block9) (a : Nat) :=
-  Nat.mod (Nat.mod (Nat.shiftRight b.index (Nat.mul 10 a)) 1024) b.dim
-
 def Block9.ideal (b : Block9) (l h e a d : Nat) : Int :=
   gramW b.factors (b.ix a) (b.ix d) + b.base.lin 1 43 l h e (b.ix a) (b.ix d)
 
@@ -23,25 +20,6 @@ lemma Block9.sym (b : Block9) (l h e a d : Nat) :
     intro c _
     unfold Cut.eval
     ring
-
-def Block9.mat (b : Block9) (e x : Nat) :=
-  if Nat.beq e 0 then b.mat0 x else b.mat1 x
-
-def combined (b : Block9) (l h e x : Nat) :=
-  Nat.sub (Nat.add (fastWide b.dim b.factors x)
-    (plus b h e x (ones b.dim) SplitRow.levels))
-    (minus b l h e x (ones b.dim) SplitRow.levels)
-
-def rowOK (b : Block9) (l h e x : Nat) :=
-  (plus b h e x 1 (fun _ => 32) < 2^110) &&
-  (minus b l h e x 1 (fun _ => 32) < 2^110) &&
-  (b.mat e x == combined b l h e x)
-
-def Block9.ok (b : Block9) (k l h : Nat) :=
-  (0 < b.dim) && factorsOKW b.dim b.factors &&
-  (b.cuts.all (fun a => a.ok b.dim)) &&
-  (if k == 1 then every 2 fun e => every b.dim fun x => rowOK b l h e x
-   else b.lower == 0 && b.upper == 0 && b.cuts.isEmpty)
 
 lemma digitOfSeries {d n : Nat} {f : Nat → Int}
     (hb : ∀ j, j < d → 0 ≤ f j ∧ f j < radix)
@@ -91,13 +69,6 @@ lemma combined_spec {b : Block9} {l h e x y : Nat} (hh : 8000 ≤ 43*h)
   rw [digitOfSeries bound eq y hy,parts b l h e x y hh]
   unfold f
   omega
-
-/-- Only the two bridge matrices are stored. Other roots use entire
-packed Gram rows evaluated directly from the short list of factors. -/
-def Block9.lookup (b : Block9) (k e a d : Nat) :=
-  force (b.ix a) fun x =>
-    let row := if k == 1 then b.mat e x else fastWide b.dim b.factors x
-    Nat.mod (Nat.shiftRight row (Nat.mul 128 (b.ix d))) 340282366920938463463374607431768211456
 
 lemma lookup_spec {b : Block9} {k l h : Nat} (hh : 8000 ≤ 43*h)
     (ok : b.ok k l h = true) (e a d : Nat) (he : e < 2) :
@@ -158,17 +129,8 @@ lemma ideal_sum (H : Band G 1 43 l h) {b : Block9} (ok : b.ok k l h = true)
       simp only [hk,beq_iff_eq,ite_false,Bool.and_eq_true,List.isEmpty_iff] at ht
       simp [Block.lin,Block9.base,ht.1.1,ht.1.2,ht.2]
 
-structure Family (r k : Nat) where
-  shape : Shape
-  blocks : Nat → Block9
-
-def Family.block (t : Family r k) (i : Nat) := t.blocks (Nat.mod i t.shape.count)
-
 def Family.trial (t : Family r k) (l h : Nat) : Trial r k :=
   ⟨t.shape,fun i => (t.block i).ideal l h,fun i => (t.block i).sym l h⟩
-
-def Family.Valid (t : Family r k) (l h : Nat) :=
-  0 < t.shape.count ∧ ∀ i : Fin t.shape.count, (t.blocks i).ok k l h = true
 
 theorem family_sum (H : Band G 1 43 l h) {t : Family r k} (ok : t.Valid l h) :
     0 ≤ ∑ f : Fin 9 → V, orbit9 (t.trial l h) (restrict (board G) f) := by

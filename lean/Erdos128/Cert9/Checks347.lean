@@ -7,244 +7,244 @@ set_option maxHeartbeats 1000000000
 set_option maxRecDepth 32000
 set_option Elab.async false
 
-theorem columns347_0 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 0 16 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_16 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 16 32 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_32 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 32 48 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_48 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 48 64 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_64 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 64 80 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_80 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 80 96 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_96 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 96 112 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_112 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 112 128 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_128 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 128 144 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_144 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 144 160 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_160 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 160 176 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_176 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 176 192 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_192 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 192 208 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_208 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 208 224 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_224 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 224 240 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_240 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 240 256 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_256 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 256 272 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_272 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 272 288 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_288 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 288 304 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_304 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 304 320 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_320 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 320 336 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_336 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 336 352 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_352 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 352 368 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_368 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 368 384 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_384 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 384 400 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_400 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 400 416 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_416 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 416 432 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_432 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 432 448 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_448 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 448 464 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_464 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 464 480 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_480 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 480 496 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_496 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 496 512 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_512 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 512 528 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_528 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 528 544 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_544 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 544 560 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_560 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 560 576 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_576 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 576 592 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_592 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 592 608 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_608 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 608 624 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_624 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 624 640 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_640 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 640 656 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_656 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 656 672 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_672 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 672 688 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_688 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 688 704 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_704 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 704 720 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_720 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 720 736 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_736 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 736 752 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_752 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 752 768 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_768 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 768 784 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_784 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 784 800 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_800 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 800 816 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_816 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 816 832 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_832 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 832 848 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_848 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 848 864 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_864 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 864 880 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_880 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 880 896 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_896 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 896 912 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_912 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 912 928 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_928 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 928 944 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_944 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 944 960 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_960 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 960 976 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_976 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 976 992 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_992 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 992 1008 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1008 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1008 1024 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1024 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1024 1040 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1040 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1040 1056 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1056 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1056 1072 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1072 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1072 1088 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1088 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1088 1104 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1104 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1104 1120 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1120 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1120 1136 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1136 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1136 1152 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1152 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1152 1168 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1168 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1168 1184 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1184 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1184 1200 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1200 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1200 1216 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1216 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1216 1232 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1232 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1232 1248 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1248 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1248 1264 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1264 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1264 1280 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1280 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1280 1296 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1296 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1296 1312 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1312 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1312 1328 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1328 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1328 1344 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1344 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1344 1360 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1360 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1360 1376 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1376 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1376 1392 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1392 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1392 1408 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1408 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1408 1424 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1424 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1424 1440 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1440 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1440 1456 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1456 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1456 1472 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1472 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1472 1488 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1488 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1488 1504 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1504 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1504 1520 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1520 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1520 1536 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1536 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1536 1552 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1552 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1552 1568 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1568 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1568 1584 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1584 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1584 1600 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1600 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1600 1616 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1616 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1616 1632 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1632 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1632 1648 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1648 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1648 1664 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1664 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1664 1680 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1680 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1680 1696 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1696 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1696 1712 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1712 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1712 1728 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1728 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1728 1744 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1744 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1744 1760 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1760 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1760 1776 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1776 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1776 1792 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1792 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1792 1808 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1808 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1808 1824 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1824 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1824 1840 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1840 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1840 1856 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1856 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1856 1872 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1872 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1872 1888 :=
-  columns347 (by decide) (by decide +kernel)
-theorem columns347_1888 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 1888 1897 :=
-  columns347 (by decide) (by decide +kernel)
-theorem checked347 : Segment (fun i => F347 (board9 (graphs i)) + (projected bound347 i : ℚ) < 0) 0 1897 :=
-  (join (join (join (join (join (join columns347_0 (join columns347_16 columns347_32)) (join (join columns347_48 columns347_64) (join columns347_80 columns347_96))) (join (join columns347_112 (join columns347_128 columns347_144)) (join (join columns347_160 columns347_176) (join columns347_192 columns347_208)))) (join (join (join columns347_224 (join columns347_240 columns347_256)) (join (join columns347_272 columns347_288) (join columns347_304 columns347_320))) (join (join (join columns347_336 columns347_352) (join columns347_368 columns347_384)) (join (join columns347_400 columns347_416) (join columns347_432 columns347_448))))) (join (join (join (join columns347_464 (join columns347_480 columns347_496)) (join (join columns347_512 columns347_528) (join columns347_544 columns347_560))) (join (join (join columns347_576 columns347_592) (join columns347_608 columns347_624)) (join (join columns347_640 columns347_656) (join columns347_672 columns347_688)))) (join (join (join columns347_704 (join columns347_720 columns347_736)) (join (join columns347_752 columns347_768) (join columns347_784 columns347_800))) (join (join (join columns347_816 columns347_832) (join columns347_848 columns347_864)) (join (join columns347_880 columns347_896) (join columns347_912 columns347_928)))))) (join (join (join (join (join columns347_944 (join columns347_960 columns347_976)) (join (join columns347_992 columns347_1008) (join columns347_1024 columns347_1040))) (join (join (join columns347_1056 columns347_1072) (join columns347_1088 columns347_1104)) (join (join columns347_1120 columns347_1136) (join columns347_1152 columns347_1168)))) (join (join (join columns347_1184 (join columns347_1200 columns347_1216)) (join (join columns347_1232 columns347_1248) (join columns347_1264 columns347_1280))) (join (join (join columns347_1296 columns347_1312) (join columns347_1328 columns347_1344)) (join (join columns347_1360 columns347_1376) (join columns347_1392 columns347_1408))))) (join (join (join (join columns347_1424 (join columns347_1440 columns347_1456)) (join (join columns347_1472 columns347_1488) (join columns347_1504 columns347_1520))) (join (join (join columns347_1536 columns347_1552) (join columns347_1568 columns347_1584)) (join (join columns347_1600 columns347_1616) (join columns347_1632 columns347_1648)))) (join (join (join columns347_1664 (join columns347_1680 columns347_1696)) (join (join columns347_1712 columns347_1728) (join columns347_1744 columns347_1760))) (join (join (join columns347_1776 columns347_1792) (join columns347_1808 columns347_1824)) (join (join columns347_1840 columns347_1856) (join columns347_1872 columns347_1888)))))))
+theorem checked347_0 : Segment (fun i => inspect347 i = true) 0 16 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_16 : Segment (fun i => inspect347 i = true) 16 32 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_32 : Segment (fun i => inspect347 i = true) 32 48 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_48 : Segment (fun i => inspect347 i = true) 48 64 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_64 : Segment (fun i => inspect347 i = true) 64 80 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_80 : Segment (fun i => inspect347 i = true) 80 96 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_96 : Segment (fun i => inspect347 i = true) 96 112 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_112 : Segment (fun i => inspect347 i = true) 112 128 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_128 : Segment (fun i => inspect347 i = true) 128 144 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_144 : Segment (fun i => inspect347 i = true) 144 160 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_160 : Segment (fun i => inspect347 i = true) 160 176 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_176 : Segment (fun i => inspect347 i = true) 176 192 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_192 : Segment (fun i => inspect347 i = true) 192 208 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_208 : Segment (fun i => inspect347 i = true) 208 224 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_224 : Segment (fun i => inspect347 i = true) 224 240 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_240 : Segment (fun i => inspect347 i = true) 240 256 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_256 : Segment (fun i => inspect347 i = true) 256 272 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_272 : Segment (fun i => inspect347 i = true) 272 288 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_288 : Segment (fun i => inspect347 i = true) 288 304 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_304 : Segment (fun i => inspect347 i = true) 304 320 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_320 : Segment (fun i => inspect347 i = true) 320 336 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_336 : Segment (fun i => inspect347 i = true) 336 352 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_352 : Segment (fun i => inspect347 i = true) 352 368 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_368 : Segment (fun i => inspect347 i = true) 368 384 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_384 : Segment (fun i => inspect347 i = true) 384 400 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_400 : Segment (fun i => inspect347 i = true) 400 416 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_416 : Segment (fun i => inspect347 i = true) 416 432 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_432 : Segment (fun i => inspect347 i = true) 432 448 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_448 : Segment (fun i => inspect347 i = true) 448 464 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_464 : Segment (fun i => inspect347 i = true) 464 480 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_480 : Segment (fun i => inspect347 i = true) 480 496 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_496 : Segment (fun i => inspect347 i = true) 496 512 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_512 : Segment (fun i => inspect347 i = true) 512 528 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_528 : Segment (fun i => inspect347 i = true) 528 544 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_544 : Segment (fun i => inspect347 i = true) 544 560 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_560 : Segment (fun i => inspect347 i = true) 560 576 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_576 : Segment (fun i => inspect347 i = true) 576 592 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_592 : Segment (fun i => inspect347 i = true) 592 608 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_608 : Segment (fun i => inspect347 i = true) 608 624 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_624 : Segment (fun i => inspect347 i = true) 624 640 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_640 : Segment (fun i => inspect347 i = true) 640 656 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_656 : Segment (fun i => inspect347 i = true) 656 672 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_672 : Segment (fun i => inspect347 i = true) 672 688 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_688 : Segment (fun i => inspect347 i = true) 688 704 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_704 : Segment (fun i => inspect347 i = true) 704 720 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_720 : Segment (fun i => inspect347 i = true) 720 736 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_736 : Segment (fun i => inspect347 i = true) 736 752 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_752 : Segment (fun i => inspect347 i = true) 752 768 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_768 : Segment (fun i => inspect347 i = true) 768 784 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_784 : Segment (fun i => inspect347 i = true) 784 800 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_800 : Segment (fun i => inspect347 i = true) 800 816 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_816 : Segment (fun i => inspect347 i = true) 816 832 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_832 : Segment (fun i => inspect347 i = true) 832 848 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_848 : Segment (fun i => inspect347 i = true) 848 864 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_864 : Segment (fun i => inspect347 i = true) 864 880 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_880 : Segment (fun i => inspect347 i = true) 880 896 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_896 : Segment (fun i => inspect347 i = true) 896 912 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_912 : Segment (fun i => inspect347 i = true) 912 928 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_928 : Segment (fun i => inspect347 i = true) 928 944 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_944 : Segment (fun i => inspect347 i = true) 944 960 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_960 : Segment (fun i => inspect347 i = true) 960 976 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_976 : Segment (fun i => inspect347 i = true) 976 992 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_992 : Segment (fun i => inspect347 i = true) 992 1008 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1008 : Segment (fun i => inspect347 i = true) 1008 1024 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1024 : Segment (fun i => inspect347 i = true) 1024 1040 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1040 : Segment (fun i => inspect347 i = true) 1040 1056 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1056 : Segment (fun i => inspect347 i = true) 1056 1072 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1072 : Segment (fun i => inspect347 i = true) 1072 1088 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1088 : Segment (fun i => inspect347 i = true) 1088 1104 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1104 : Segment (fun i => inspect347 i = true) 1104 1120 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1120 : Segment (fun i => inspect347 i = true) 1120 1136 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1136 : Segment (fun i => inspect347 i = true) 1136 1152 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1152 : Segment (fun i => inspect347 i = true) 1152 1168 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1168 : Segment (fun i => inspect347 i = true) 1168 1184 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1184 : Segment (fun i => inspect347 i = true) 1184 1200 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1200 : Segment (fun i => inspect347 i = true) 1200 1216 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1216 : Segment (fun i => inspect347 i = true) 1216 1232 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1232 : Segment (fun i => inspect347 i = true) 1232 1248 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1248 : Segment (fun i => inspect347 i = true) 1248 1264 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1264 : Segment (fun i => inspect347 i = true) 1264 1280 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1280 : Segment (fun i => inspect347 i = true) 1280 1296 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1296 : Segment (fun i => inspect347 i = true) 1296 1312 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1312 : Segment (fun i => inspect347 i = true) 1312 1328 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1328 : Segment (fun i => inspect347 i = true) 1328 1344 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1344 : Segment (fun i => inspect347 i = true) 1344 1360 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1360 : Segment (fun i => inspect347 i = true) 1360 1376 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1376 : Segment (fun i => inspect347 i = true) 1376 1392 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1392 : Segment (fun i => inspect347 i = true) 1392 1408 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1408 : Segment (fun i => inspect347 i = true) 1408 1424 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1424 : Segment (fun i => inspect347 i = true) 1424 1440 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1440 : Segment (fun i => inspect347 i = true) 1440 1456 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1456 : Segment (fun i => inspect347 i = true) 1456 1472 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1472 : Segment (fun i => inspect347 i = true) 1472 1488 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1488 : Segment (fun i => inspect347 i = true) 1488 1504 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1504 : Segment (fun i => inspect347 i = true) 1504 1520 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1520 : Segment (fun i => inspect347 i = true) 1520 1536 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1536 : Segment (fun i => inspect347 i = true) 1536 1552 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1552 : Segment (fun i => inspect347 i = true) 1552 1568 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1568 : Segment (fun i => inspect347 i = true) 1568 1584 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1584 : Segment (fun i => inspect347 i = true) 1584 1600 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1600 : Segment (fun i => inspect347 i = true) 1600 1616 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1616 : Segment (fun i => inspect347 i = true) 1616 1632 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1632 : Segment (fun i => inspect347 i = true) 1632 1648 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1648 : Segment (fun i => inspect347 i = true) 1648 1664 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1664 : Segment (fun i => inspect347 i = true) 1664 1680 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1680 : Segment (fun i => inspect347 i = true) 1680 1696 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1696 : Segment (fun i => inspect347 i = true) 1696 1712 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1712 : Segment (fun i => inspect347 i = true) 1712 1728 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1728 : Segment (fun i => inspect347 i = true) 1728 1744 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1744 : Segment (fun i => inspect347 i = true) 1744 1760 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1760 : Segment (fun i => inspect347 i = true) 1760 1776 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1776 : Segment (fun i => inspect347 i = true) 1776 1792 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1792 : Segment (fun i => inspect347 i = true) 1792 1808 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1808 : Segment (fun i => inspect347 i = true) 1808 1824 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1824 : Segment (fun i => inspect347 i = true) 1824 1840 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1840 : Segment (fun i => inspect347 i = true) 1840 1856 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1856 : Segment (fun i => inspect347 i = true) 1856 1872 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1872 : Segment (fun i => inspect347 i = true) 1872 1888 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347_1888 : Segment (fun i => inspect347 i = true) 1888 1897 :=
+  interval (f := inspect347) (by decide +kernel)
+theorem checked347 : Segment (fun i => inspect347 i = true) 0 1897 :=
+  (join (join (join (join (join (join checked347_0 (join checked347_16 checked347_32)) (join (join checked347_48 checked347_64) (join checked347_80 checked347_96))) (join (join checked347_112 (join checked347_128 checked347_144)) (join (join checked347_160 checked347_176) (join checked347_192 checked347_208)))) (join (join (join checked347_224 (join checked347_240 checked347_256)) (join (join checked347_272 checked347_288) (join checked347_304 checked347_320))) (join (join (join checked347_336 checked347_352) (join checked347_368 checked347_384)) (join (join checked347_400 checked347_416) (join checked347_432 checked347_448))))) (join (join (join (join checked347_464 (join checked347_480 checked347_496)) (join (join checked347_512 checked347_528) (join checked347_544 checked347_560))) (join (join (join checked347_576 checked347_592) (join checked347_608 checked347_624)) (join (join checked347_640 checked347_656) (join checked347_672 checked347_688)))) (join (join (join checked347_704 (join checked347_720 checked347_736)) (join (join checked347_752 checked347_768) (join checked347_784 checked347_800))) (join (join (join checked347_816 checked347_832) (join checked347_848 checked347_864)) (join (join checked347_880 checked347_896) (join checked347_912 checked347_928)))))) (join (join (join (join (join checked347_944 (join checked347_960 checked347_976)) (join (join checked347_992 checked347_1008) (join checked347_1024 checked347_1040))) (join (join (join checked347_1056 checked347_1072) (join checked347_1088 checked347_1104)) (join (join checked347_1120 checked347_1136) (join checked347_1152 checked347_1168)))) (join (join (join checked347_1184 (join checked347_1200 checked347_1216)) (join (join checked347_1232 checked347_1248) (join checked347_1264 checked347_1280))) (join (join (join checked347_1296 checked347_1312) (join checked347_1328 checked347_1344)) (join (join checked347_1360 checked347_1376) (join checked347_1392 checked347_1408))))) (join (join (join (join checked347_1424 (join checked347_1440 checked347_1456)) (join (join checked347_1472 checked347_1488) (join checked347_1504 checked347_1520))) (join (join (join checked347_1536 checked347_1552) (join checked347_1568 checked347_1584)) (join (join checked347_1600 checked347_1616) (join checked347_1632 checked347_1648)))) (join (join (join checked347_1664 (join checked347_1680 checked347_1696)) (join (join checked347_1712 checked347_1728) (join checked347_1744 checked347_1760))) (join (join (join checked347_1776 checked347_1792) (join checked347_1808 checked347_1824)) (join (join checked347_1840 checked347_1856) (join checked347_1872 checked347_1888)))))))
 end Erdos128.Cert9

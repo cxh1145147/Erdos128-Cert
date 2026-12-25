@@ -1,3 +1,4 @@
+import Erdos128.Cert9.Projection
 import Erdos128.Cert9.Even293
 import Erdos128.Cert9.Shared1
 import Erdos128.Cert9.Shared3
@@ -15,33 +16,9 @@ set_option maxHeartbeats 1000000000
 set_option maxRecDepth 32000
 set_option Elab.async false
 
-noncomputable def F293 (E : Board (Fin 9)) :=
-  orbit9 (family293_1.trial 293 295) E +
-  orbit9 (family293_3.trial 293 295) E +
-  orbit9 (family293_5.trial 293 295) E +
-  orbit9 (family293_7.trial 293 295) E
 noncomputable def inspect293 (i : Nat) :=
   decide (1152 * score9 dict1 m293_1 (streams1 i) tl1.size +
     72 * score9 dict3 m293_3 (streams3 i) tl3.size +
     8 * score9 dict5 m293_5 (streams5 i) tl5.size +
     2 * score9 dict7 m293_7 (streams7 i) tl7.size + projected bound293 i < 0)
-theorem negative293 {i : Nat} (hi : i < 1897)
-    (hn : inspect293 i = true) :
-    F293 (board9 (graphs i)) + (projected bound293 i : ℚ) < 0 := by
-  have e1 := scan_eq (t := family293_1) order1 actions1 tile1 table1
-    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*295) valid293_1 cached293_1 (verifiedAll1 i (Nat.zero_le _) hi)
-  have e3 := scan_eq (t := family293_3) order3 actions3 tile3 table3
-    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*295) valid293_3 cached293_3 (verifiedAll3 i (Nat.zero_le _) hi)
-  have e5 := scan_eq (t := family293_5) order5 actions5 tile5 table5
-    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*295) valid293_5 cached293_5 (verifiedAll5 i (Nat.zero_le _) hi)
-  have e7 := scan_eq (t := family293_7) order7 actions7 tile7 table7
-    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*295) valid293_7 cached293_7 (verifiedAll7 i (Nat.zero_le _) hi)
-  rw [F293,e1,e3,e5,e7]
-  unfold inspect293 at hn
-  have lt := (Int.cast_lt (R:=ℚ)).mpr (of_decide_eq_true hn)
-  norm_num [Nat.factorial] at lt ⊢
-  linarith only [lt]
-theorem columns293 {a b : Nat} (hb : b ≤ 1897)
-    (ok : every (b-a) (fun j => inspect293 (a+j)) = true) : Segment (fun i => F293 (board9 (graphs i)) + (projected bound293 i : ℚ) < 0) a b :=
-  fun i ha hi => negative293 (hi.trans_le hb) (interval (f := inspect293) ok i ha hi)
 end Erdos128.Cert9

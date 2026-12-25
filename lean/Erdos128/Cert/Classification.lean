@@ -1,3 +1,4 @@
+import Erdos128.Cert.Core
 import Erdos128.Basic
 import Mathlib.Data.Fintype.Perm
 
@@ -5,17 +6,6 @@ namespace Erdos128.Cert
 open SimpleGraph Finset
 open scoped Classical
 set_option maxHeartbeats 2000000
-
-def get (w x i : Nat) := (x >>> (w*i)) % (1 <<< w)
-def adj (g i j : Nat) := decide (Nat.mod (Nat.shiftRight g (Nat.add (Nat.mul 8 i) j)) 2 = 1)
-def at8 (p i : Nat) := Nat.mod (Nat.shiftRight p (Nat.mul 3 i)) 8
-def every (n : Nat) (f : Nat → Bool) := (List.range n).all f
-
-lemma all_at {n f} (h : every n f = true) (i : Fin n) : f i = true :=
-  List.all_eq_true.mp h _ (List.mem_range.mpr i.isLt)
-
-def permOK (n p : Nat) := every n fun i =>
-  (at8 p i < n) && (at8 (p >>> 24) (at8 p i) == i)
 
 noncomputable def toPerm {n p : Nat} (ok : permOK n p = true) : Equiv.Perm (Fin n) :=
   let f : Fin n → Fin n := fun i => ⟨at8 p i, of_decide_eq_true
@@ -48,32 +38,10 @@ lemma packBits_lt {n} (f : Fin n → Bool) : packBits f < 2^n := by
     rw [packBits, Nat.bit_val, pow_succ]
     cases h : f 0 <;> simp <;> omega
 
-/-- All masks in a catalogue use 8-bit rows, including at smaller orders. -/
-structure Catalogue where
-  size : Nat
-  graph : Nat → Nat
-
 def Covers (n : Nat) (c : Catalogue) : Prop :=
   ∀ G : SimpleGraph (Fin n), G.CliqueFree 3 →
     ∃ i : Fin c.size, ∃ e : Equiv.Perm (Fin n),
       ∀ a b, G.Adj (e a) (e b) ↔ adj (c.graph i) a b = true
-
-def independent (n g s : Nat) := every n fun i =>
-  !(s.testBit i) || (get 8 g i &&& s == 0)
-
-def extend (g s : Nat) : Nat → Nat → Bool
-  | 0, 0 => false
-  | i+1, 0 => s.testBit i
-  | 0, j+1 => s.testBit j
-  | i+1, j+1 => adj g i j
-
-def checkExt (n : Nat) (c d : Catalogue) (w : Nat → Nat → Nat) (i s : Nat) : Bool :=
-  let g := c.graph i
-  let p := w i s
-  let j := p >>> 48
-  !(independent n g s) || ((j < d.size) && permOK (n+1) p &&
-    every (n+1) fun a => every (n+1) fun b =>
-      extend g s (at8 p a) (at8 p b) == adj (d.graph j) a b)
 
 lemma row_bit (g i : Nat) (j : Fin 8) : (get 8 g i).testBit j = adj g i j := by
   rw [get, Nat.shiftLeft_eq, one_mul, Nat.testBit_mod_two_pow, Nat.testBit_shiftRight]

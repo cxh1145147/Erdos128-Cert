@@ -7,12 +7,9 @@ set_option maxHeartbeats 1000000000
 set_option maxRecDepth 32000
 set_option Elab.async false
 
-theorem auto1_0 : rt1.check sh1 0 = true := by
-  rw [← checkActions_eq _ _ _ (by decide)]
-  decide +kernel
-theorem stable1_0 : Segment (fun i => rt1.check sh1 i = true) 0 1 :=
+theorem auto1_0 : checkActions rt1 sh1 0 = true := by decide +kernel
+theorem stable1_0 : Segment (fun i => checkActions rt1 sh1 i = true) 0 1 :=
   (single auto1_0)
-theorem stable1 : Segment (fun i => rt1.check sh1 i = true) 0 1 :=
+theorem stable1 : Segment (fun i => checkActions rt1 sh1 i = true) 0 1 :=
   stable1_0
-theorem actions1 : acts rt1 sh1 := fun i => stable1 i (Nat.zero_le _) i.isLt
 end Erdos128.Cert9

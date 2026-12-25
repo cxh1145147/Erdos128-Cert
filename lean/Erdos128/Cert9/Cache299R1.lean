@@ -1,4 +1,4 @@
-import Erdos128.Cert9.Scan
+import Erdos128.Cert9.ScanChecks
 import Erdos128.Cert9.Dictionary1
 import Erdos128.Cert9.Data299R1
 

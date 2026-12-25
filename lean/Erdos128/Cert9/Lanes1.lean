@@ -12,5 +12,4 @@ theorem laneAll1_0 : Segment (fun i => laneCheck rt1 sh1 4 lanes1 i = true) 0 1 
   (single lane1_0)
 theorem laneAll1 : Segment (fun i => laneCheck rt1 sh1 4 lanes1 i = true) 0 1 :=
   laneAll1_0
-theorem table1 : LaneSpec rt1 sh1 4 lanes1 := fun i => laneAll1 i (Nat.zero_le _) i.isLt
 end Erdos128.Cert9

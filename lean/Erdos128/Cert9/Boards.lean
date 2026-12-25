@@ -1,4 +1,5 @@
-import Erdos128.Cert.Reps
+import Erdos128.Cert9.BoardChecks
+import Erdos128.Cert.Coverage
 import Erdos128.Cert.Digits
 
 namespace Erdos128.Cert9
@@ -6,15 +7,8 @@ open Cert SimpleGraph Finset Equiv
 open scoped Classical
 set_option maxHeartbeats 2000000
 
-def bit (g i j : Nat) := Nat.mod (Nat.shiftRight g (Nat.add (Nat.mul 9 i) j)) 2
-def edge9 (g i j : Nat) := decide (bit g i j = 1)
 def board9 (g : Nat) : Board (Fin 9) := fun i j => edge9 g i j
 def restrict (E : Board A) (f : Fin 9 → A) : Board (Fin 9) := fun i j => E (f i) (f j)
-
-def at9 (p i : Nat) := Nat.mod (Nat.mod (Nat.shiftRight p (Nat.mul 4 i)) 16) 9
-
-def perm9OK (n p : Nat) := every n fun i =>
-  (at9 p i < n) && (at9 (p >>> 36) (at9 p i) == i)
 
 noncomputable def perm9 {n p : Nat} (ok : perm9OK n p = true) : Equiv.Perm (Fin n) :=
   let f : Fin n → Fin n := fun i => ⟨at9 p i, of_decide_eq_true
@@ -26,14 +20,7 @@ noncomputable def perm9 {n p : Nat} (ok : perm9OK n p = true) : Equiv.Perm (Fin 
     exact Fin.ext ((inv i).symm.trans ((congrArg (fun x : Fin n => at9 (p >>> 36) x) h).trans
       (inv j))), rfl⟩
 
-
 /-- The front vertex is the new vertex. The other positions use cover8. -/
-def extension (graphs : Nat → Nat) (i s w : Nat) : Bool :=
-  let j := w >>> 72
-  !(independent 8 (cat8.graph i) s) || ((j < 1897) && perm9OK 9 w &&
-    every 9 fun a => every 9 fun b =>
-      extend (cat8.graph i) s (at9 w a) (at9 w b) == edge9 (graphs j) a b)
-
 theorem classify_comap9 {graphs : Nat → Nat}
     (hw : ∀ i : Fin 410, ∃ w : Nat, every 256 (fun s => extension graphs i s (get 84 w s)) = true)
     {V : Type} (G : SimpleGraph V) (ht : G.CliqueFree 3) (f₀ : Fin 9 → V) :
@@ -88,11 +75,6 @@ theorem classify_comap9 {graphs : Nat → Nat}
   funext a b
   exact Bool.eq_iff_iff.mpr (decide_eq_true_iff.trans ((h (t a) (t b)).trans
     (iff_of_eq (congrArg (· = true) (eq_of_beq (all_at (all_at hX.2 a) b))))))
-
-def deletion (g j w : Nat) :=
-  (w >>> 72 < 410) && perm9OK 9 w && (at9 w 0 == j) &&
-    every 8 fun a => every 8 fun b =>
-      edge9 g (at9 w (a+1)) (at9 w (b+1)) == adj (cat8.graph (w >>> 72)) a b
 
 def erase (E : Board (Fin 9)) (j : Fin 9) := pull E (fun i => swap 0 j i.succ)
 

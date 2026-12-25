@@ -1,3 +1,4 @@
+import Erdos128.Cert.Lookup
 import Erdos128.Cert.Roots
 namespace Erdos128.Cert
 
@@ -9,11 +10,8 @@ def normalize (P : Roots r) (_s : Shape) (p w : Nat) (j : Nat) :=
 def goodOrder (P : Roots r) (s : Shape) (g p w : Nat) :=
   let i := w >>> 10
   let u := normalize P s p w
-  (w%1024 < r.factorial) && (i < s.count) && every r fun a => every r fun b =>
+  (w%1024 < (fact r)) && (i < s.count) && every r fun a => every r fun b =>
     adj g (u a) (u b) == adj (s.mask i) a b
-
-def left (r p i : Nat) := at8 p (r+i)
-def right (r k p i : Nat) := at8 p (r+k+i)
 
 def half (P : Roots r) (T : Test r k) (num den l h g p w : Nat) (x y : Nat → Nat) : Int :=
   let i := w >>> 10

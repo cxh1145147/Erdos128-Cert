@@ -1,13 +1,12 @@
+import Erdos128.Cert.Finish
+import Erdos128.Cert9.Boards
+import Erdos128.Cert9.Projection
 import Erdos128.Cert9.Deletions
 import Erdos128.Cert9.Extensions
 
 namespace Erdos128.Cert9
 open Cert SimpleGraph Finset Equiv
 set_option maxHeartbeats 2500000
-
-def check8 (C : Four) (num den l h : Nat) (v0 v2 v4 v6 : Stream) (z : Int) :=
-  decide (576*estimate C.t0 num den l h v0 + 36*estimate C.t2 num den l h v2 +
-    4*estimate C.t4 num den l h v4 + estimate C.t6 num den l h v6 ≤ z)
 
 theorem upper8 {C : Four} (hc : C.Valid) {num den l h i : Nat}
     {v0 v2 v4 v6 : Stream}
@@ -41,15 +40,11 @@ theorem upper8 {C : Four} (hc : C.Valid) {num den l h i : Nat}
   linarith only [lt',aux _ hc.1 v0 m0,aux _ hc.2.1 v2 m2,
     aux _ hc.2.2.1 v4 m4,aux _ hc.2.2.2 v6 m6]
 
-
 def EvenOK (C : Four) (l h : Nat) (m : Nat → Int) :=
   Segment (fun i => C.value 1 43 l h (board8 (cat8.graph i)) ≤ (m i : ℚ)) 0 410
 
 noncomputable def marginal (C : Four) (l h : Nat) (E : Board (Fin 9)) :=
   ∑ j : Fin 9, C.value 1 43 l h (erase E j)
-
-def projected (m : Nat → Int) (i : Nat) :=
-  ((List.range 9).map fun j => m (delIdx i j)).sum
 
 theorem marginal_le {C : Four} {l h : Nat} {m : Nat → Int} (hm : EvenOK C l h m)
     (i : Fin 1897) :

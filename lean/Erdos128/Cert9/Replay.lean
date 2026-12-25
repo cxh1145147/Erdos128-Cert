@@ -29,7 +29,7 @@ theorem sumRoots {P : Roots r} (ok : P.ok = true) {T : Trial r k}
     (cell9 r k g T.shape (u ∘ at8 p) x) (cell9 r k g T.shape (u ∘ at8 p) y)
   let funP (p : Nat) := if D p == T.shape.mask (T.shape.select (D p))
     then F (T.shape.select (D p)) p else 0
-  have H (z : Fin r.factorial) :
+  have H (z : Fin (fact r)) :
       T.term (board9 g) (a ∘ Roots.order ok z) b c = funP (P.word z) := by
     have hd : stamp (board9 g) (a ∘ Roots.order ok z) = D (P.word z) := by
       unfold Witness9 at hW
@@ -43,10 +43,10 @@ theorem sumRoots {P : Roots r} (ok : P.ok = true) {T : Trial r k}
   rw [← Equiv.sum_comp (Equiv.ofBijective _ (Roots.complete ok))]
   change (∑ z, T.term (board9 g) (a ∘ Roots.order ok z) b c) = _
   simp only [H]
-  rw [← sum_range_list r.factorial (fun j => funP (P.word j))]
+  rw [← sum_range_list (fact r) (fun j => funP (P.word j))]
   have HC := actsOk i
   simp only [Roots.check,Bool.and_eq_true,beq_iff_eq,List.all_eq_true] at HC
-  let L := (List.range r.factorial).map P.word
+  let L := (List.range (fact r)).map P.word
   have aux (l' : List Nat) : (l'.map funP).sum =
       ((l'.filter (fun p => D p == T.shape.mask (T.shape.select (D p)))).map
         fun p => F (T.shape.select (D p)) p).sum := by
@@ -65,7 +65,6 @@ theorem sumRoots {P : Roots r} (ok : P.ok = true) {T : Trial r k}
   have := HC.2 p hp
   change T.shape.select (D p) = _ at this
   rw [this]
-
 
 lemma link_eq {x y : Nat → Nat} (g : Nat) (a b : Fin k → Fin 9)
     (hx : ∀ i, x (i : Fin k) = a i) (hy : ∀ i, y (i : Fin k) = b i) :
@@ -106,7 +105,7 @@ lemma tile_hit {P : Roots r} (ok : P.ok = true) {T : Trial r k}
     (ha : acts P T.shape) {t : Tiles9 r k} (ht : t.valid = true)
     {A : Lanes} (table : LaneSpec P T.shape k A) (hr : r ≤ 8) (hk : k ≤ 4)
     (D : Dict) (g : Nat) (hl : every 9 (fun v => !(edge9 g v v)) = true)
-    (j : Fin t.size) (w c : Nat) (hw : w < r.factorial)
+    (j : Fin t.size) (w c : Nat) (hw : w < (fact r))
     (h : accepts T.shape A D r k g (t.word j) (P.word w) c = true) :
     let a := Tiles9.label ht j
     2 * entry9 P T D c = ∑ z : Perm (Fin r),

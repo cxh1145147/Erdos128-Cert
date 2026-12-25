@@ -1,3 +1,4 @@
+import Erdos128.Cert9.StreamChecks
 import Erdos128.Cert9.Boards
 namespace Erdos128.Cert9
 open Cert Equiv SimpleGraph Finset
@@ -34,24 +35,7 @@ theorem sampling9 [Fintype V] (G : SimpleGraph V) (t : Trial r k) :
   refine sum_congr rfl fun p _ => ?_
   exact Fintype.sum_equiv (p.symm.arrowCongr (Equiv.refl V)) _ _ fun _ => rfl
 
-/-- A transversal for permutations of the roots, permutations within each
-half, and interchange of the halves. The witness order on the roots can
-be changed separately for each host. -/
-structure Tiles9 (r k : Nat) where
-  size : Nat
-  word : Nat → Nat
-
 def line_9 (p : Nat) (i : Nat) : Fin 9 := ⟨at9 p i, Nat.mod_lt _ (by decide)⟩
-
-def tag_9 (k p a : Nat) := total k fun i => 1 <<< at9 p (a+i)
-def sortKey_9 (r k p : Nat) := 512 * tag_9 k p r + tag_9 k p (r+k)
-
-def Tiles9.valid (t : Tiles9 r k) : Bool :=
-  (r+k+k == 9) && (t.size * r.factorial * 2 * k.factorial * k.factorial == 362880) &&
-  every t.size fun i =>
-    let p := t.word i
-    perm9OK 9 p && (tag_9 k p r < tag_9 k p (r+k)) &&
-      ((i == 0) || (sortKey_9 r k (t.word (i-1)) < sortKey_9 r k p))
 
 lemma Tiles9.info {t : Tiles9 r k} (ok : t.valid = true) (i : Fin t.size) :
     perm9OK 9 (t.word i) = true ∧ tag_9 k (t.word i) r < tag_9 k (t.word i) (r+k) ∧
@@ -61,7 +45,7 @@ lemma Tiles9.info {t : Tiles9 r k} (ok : t.valid = true) (i : Fin t.size) :
 
 lemma Tiles9.count {t : Tiles9 r k} (ok : t.valid = true) :
     r+k+k = 9 ∧ t.size * r.factorial * 2 * k.factorial * k.factorial = 362880 := by
-  simpa only [Bool.and_eq_true, beq_iff_eq] using (Bool.and_eq_true_iff.mp ok).1
+  simpa only [Bool.and_eq_true, beq_iff_eq, fact_eq] using (Bool.and_eq_true_iff.mp ok).1
 
 lemma Tiles9.unique {t : Tiles9 r k} (ok : t.valid = true) :
     Function.Injective (fun i : Fin t.size => sortKey_9 r k (t.word i)) := by
@@ -101,7 +85,6 @@ noncomputable def Tiles9.label {t : Tiles9 r k} (ok : t.valid = true)
 def arrange_9 (a : Labels9 r k) (u : Perm (Fin r)) (b : Bool)
     (p q : Perm (Fin k)) : Labels9 r k :=
   (sumCongr u (orient b p q)).trans a
-
 
 noncomputable def deal_9 {t : Tiles9 r k} (ok : t.valid = true) (s : Picks r k t.size) :=
   arrange_9 (Tiles9.label ok s.1) s.2.1 s.2.2.1 s.2.2.2.1 s.2.2.2.2

@@ -1,4 +1,4 @@
-import Erdos128.Cert.Reps
+import Erdos128.Cert.Coverage
 import Erdos128.Cert.Sampling
 
 /-! Public graph interfaces for the bit-matrix and unnormalized sum theorems.
@@ -9,7 +9,7 @@ open SimpleGraph Equiv Finset
 set_option maxHeartbeats 30000000
 set_option maxRecDepth 8192
 
-def repEdge (i : Fin 410) (x y : Fin 8) := adj (cat8.graph i) x y
+noncomputable def repEdge (i : Fin 410) (x y : Fin 8) := adj (cat8.graph i) x y
 
 private theorem graph_laws : ∀ (i : Fin 410) (x y : Fin 8), repEdge i x y = true →
     x ≠ y ∧ repEdge i y x = true ∧

@@ -1,3 +1,4 @@
+import Erdos128.Cert9.Projection
 import Erdos128.Cert9.Even270
 import Erdos128.Cert9.Shared7
 import Erdos128.Cert9.Cache270R7
@@ -9,21 +10,6 @@ set_option maxHeartbeats 1000000000
 set_option maxRecDepth 32000
 set_option Elab.async false
 
-noncomputable def F270 (E : Board (Fin 9)) :=
-  orbit9 (family270_7.trial 270 272) E
 noncomputable def inspect270 (i : Nat) :=
   decide (2 * score9 dict7 m270_7 (streams7 i) tl7.size + projected bound270 i < 0)
-theorem negative270 {i : Nat} (hi : i < 1897)
-    (hn : inspect270 i = true) :
-    F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0 := by
-  have e7 := scan_eq (t := family270_7) order7 actions7 tile7 table7
-    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*272) valid270_7 cached270_7 (verifiedAll7 i (Nat.zero_le _) hi)
-  rw [F270,e7]
-  unfold inspect270 at hn
-  have lt := (Int.cast_lt (R:=ℚ)).mpr (of_decide_eq_true hn)
-  norm_num [Nat.factorial] at lt ⊢
-  linarith only [lt]
-theorem columns270 {a b : Nat} (hb : b ≤ 1897)
-    (ok : every (b-a) (fun j => inspect270 (a+j)) = true) : Segment (fun i => F270 (board9 (graphs i)) + (projected bound270 i : ℚ) < 0) a b :=
-  fun i ha hi => negative270 (hi.trans_le hb) (interval (f := inspect270) ok i ha hi)
 end Erdos128.Cert9

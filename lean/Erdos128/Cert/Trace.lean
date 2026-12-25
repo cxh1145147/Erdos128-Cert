@@ -1,4 +1,4 @@
-import Erdos128.Cert.Lanes
+import Erdos128.Cert.Lookup
 
 namespace Erdos128.Cert
 variable {r k : Nat}
@@ -26,7 +26,7 @@ def rootMask (r g p d : Nat) :=
 def validFast (t : Tiles r k) (P : Roots r) (s : Shape) (g W : Nat) :=
   every t.size fun j => force (t.word j) fun p => force (get 16 W j) fun w =>
     force (P.word (Nat.mod w 1024)) fun d => force (Nat.shiftRight w 10) fun i =>
-      (w%1024 < r.factorial) && (i < s.count) &&
+      (w%1024 < fact r) && (i < s.count) &&
       force (rootMask r g p d) fun M =>
         every r fun a => byte M (at8 p (at8 d a)) == byte (s.mask i) a
 

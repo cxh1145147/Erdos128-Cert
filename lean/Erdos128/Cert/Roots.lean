@@ -5,27 +5,17 @@ open Equiv Finset
 set_option maxHeartbeats 2000000
 variable {r k : Nat}
 
-/-- All root permutations in increasing order of the low 24 bits. -/
-structure Roots (r : Nat) where
-  word : Nat → Nat
-  autos : Nat → List Nat
-
-def Roots.ok (P : Roots r) := (r ≤ 8) && every r.factorial fun i =>
-  permOK r (P.word i) &&
-  ((i == 0) || (P.word (i-1) % 16777216 < P.word i % 16777216)) &&
-  (P.word i % 16777216 == total r fun a => at8 (P.word i) a <<< (3*a))
-
-noncomputable def Roots.order {P : Roots r} (ok : P.ok = true) (i : Fin r.factorial) :=
+noncomputable def Roots.order {P : Roots r} (ok : P.ok = true) (i : Fin (fact r)) :=
   toPerm (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp
     (all_at (Bool.and_eq_true_iff.mp ok).2 i)).1).1
 
 theorem Roots.complete {P : Roots r} (ok : P.ok = true) :
     Function.Bijective (Roots.order ok) := by
   apply (Fintype.bijective_iff_injective_and_card _).mpr
-  refine ⟨?_, by rw [Fintype.card_perm,Fintype.card_fin,Fintype.card_fin]⟩
-  let f (i : Fin r.factorial) := P.word i % 16777216
+  refine ⟨?_, by rw [Fintype.card_perm,Fintype.card_fin,Fintype.card_fin, fact_eq]⟩
+  let f (i : Fin (fact r)) := P.word i % 16777216
   have hs : StrictMono f := by
-    obtain ⟨n,h⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.factorial_pos r).ne'
+    obtain ⟨n,h⟩ := Nat.exists_eq_succ_of_ne_zero (show 0 < fact r by rw [fact_eq]; exact Nat.factorial_pos r).ne'
     have lift : StrictMono (fun i : Fin (n+1) => f (Fin.cast h.symm i)) := by
       apply Fin.strictMono_iff_lt_succ.mpr
       intro i
@@ -36,28 +26,12 @@ theorem Roots.complete {P : Roots r} (ok : P.ok = true) :
     exact lift (a := Fin.cast h i) (b := Fin.cast h j) hij
   intro i j e
   apply hs.injective
-  have eq (a : Fin r.factorial) : f a =
+  have eq (a : Fin (fact r)) : f a =
       ∑ x : Fin r, ((Roots.order ok a x).val <<< (3*x.val)) := by
     have H := eq_of_beq (Bool.and_eq_true_iff.mp (all_at (Bool.and_eq_true_iff.mp ok).2 a)).2
     rw [total_eq] at H
     exact H
   rw [eq,eq,e]
-
-def imageMask (r g p : Nat) :=
-  total r fun i => total r fun j =>
-    (adj g (at8 p i) (at8 p j)).toNat <<< (8*i+j)
-
-def Roots.active (P : Roots r) (s : Shape) (i : Nat) :=
-  ((List.range r.factorial).map P.word).filter fun p =>
-    let a := imageMask r (s.mask i) p
-    a == s.mask (s.select a)
-
-def Roots.check (P : Roots r) (s : Shape) (i : Nat) :=
-  (P.active s i == P.autos i) && (P.autos i).all fun p =>
-    s.select (imageMask r (s.mask i) p) == i
-
-def acts (P : Roots r) (s : Shape) :=
-  ∀ i : Fin s.count, P.check s i = true
 
 /-- Evaluate on a canonical ordering of the root set. The block index and
 the allowed permutations depend only on this small graph. -/
@@ -72,7 +46,6 @@ def bridge (k g : Nat) (x y : Nat → Nat) :=
   total k fun i => total k fun j => (adj g (x i) (y j)).toNat
 
 def board8 (g : Nat) : Board (Fin 8) := fun a b => adj g a b
-
 
 lemma cell_eq {u x : Nat → Nat} (g : Nat) (s : Shape) (a : Fin r → Fin 8) (b : Fin k → Fin 8)
     (hu : ∀ i, u (i : Fin r) = a i) (hx : ∀ i, x (i : Fin k) = b i) :
@@ -102,7 +75,7 @@ theorem sum_roots {P : Roots r} (ok : P.ok = true) {T : Test r k}
     (cell r k g T.shape (u ∘ at8 p) x) (cell r k g T.shape (u ∘ at8 p) y)
   let funP (p : Nat) := if D p == T.shape.mask (T.shape.select (D p))
     then F (T.shape.select (D p)) p else 0
-  have H (z : Fin r.factorial) :
+  have H (z : Fin (fact r)) :
       T.term num den l h (board8 g) (a ∘ Roots.order ok z) b c = funP (P.word z) := by
     have hd : stamp (board8 g) (a ∘ Roots.order ok z) = D (P.word z) := by
       unfold Witness at hW
@@ -116,10 +89,10 @@ theorem sum_roots {P : Roots r} (ok : P.ok = true) {T : Test r k}
   rw [← Equiv.sum_comp (Equiv.ofBijective _ (Roots.complete ok))]
   change (∑ z, T.term num den l h (board8 g) (a ∘ Roots.order ok z) b c) = _
   simp only [H]
-  rw [← sum_range_list r.factorial (fun j => funP (P.word j))]
+  rw [← sum_range_list (fact r) (fun j => funP (P.word j))]
   have HC := actsOk i
   simp only [Roots.check,Bool.and_eq_true,beq_iff_eq,List.all_eq_true] at HC
-  let L := (List.range r.factorial).map P.word
+  let L := (List.range (fact r)).map P.word
   have aux (l' : List Nat) : (l'.map funP).sum =
       ((l'.filter (fun p => D p == T.shape.mask (T.shape.select (D p)))).map
         fun p => F (T.shape.select (D p)) p).sum := by

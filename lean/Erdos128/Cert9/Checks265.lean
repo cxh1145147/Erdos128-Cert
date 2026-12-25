@@ -7,244 +7,244 @@ set_option maxHeartbeats 1000000000
 set_option maxRecDepth 32000
 set_option Elab.async false
 
-theorem columns265_0 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 0 16 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_16 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 16 32 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_32 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 32 48 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_48 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 48 64 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_64 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 64 80 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_80 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 80 96 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_96 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 96 112 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_112 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 112 128 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_128 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 128 144 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_144 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 144 160 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_160 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 160 176 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_176 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 176 192 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_192 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 192 208 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_208 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 208 224 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_224 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 224 240 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_240 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 240 256 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_256 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 256 272 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_272 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 272 288 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_288 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 288 304 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_304 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 304 320 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_320 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 320 336 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_336 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 336 352 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_352 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 352 368 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_368 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 368 384 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_384 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 384 400 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_400 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 400 416 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_416 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 416 432 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_432 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 432 448 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_448 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 448 464 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_464 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 464 480 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_480 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 480 496 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_496 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 496 512 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_512 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 512 528 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_528 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 528 544 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_544 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 544 560 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_560 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 560 576 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_576 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 576 592 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_592 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 592 608 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_608 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 608 624 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_624 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 624 640 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_640 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 640 656 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_656 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 656 672 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_672 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 672 688 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_688 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 688 704 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_704 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 704 720 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_720 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 720 736 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_736 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 736 752 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_752 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 752 768 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_768 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 768 784 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_784 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 784 800 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_800 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 800 816 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_816 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 816 832 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_832 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 832 848 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_848 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 848 864 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_864 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 864 880 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_880 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 880 896 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_896 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 896 912 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_912 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 912 928 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_928 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 928 944 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_944 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 944 960 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_960 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 960 976 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_976 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 976 992 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_992 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 992 1008 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1008 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1008 1024 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1024 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1024 1040 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1040 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1040 1056 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1056 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1056 1072 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1072 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1072 1088 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1088 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1088 1104 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1104 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1104 1120 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1120 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1120 1136 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1136 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1136 1152 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1152 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1152 1168 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1168 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1168 1184 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1184 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1184 1200 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1200 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1200 1216 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1216 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1216 1232 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1232 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1232 1248 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1248 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1248 1264 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1264 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1264 1280 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1280 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1280 1296 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1296 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1296 1312 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1312 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1312 1328 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1328 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1328 1344 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1344 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1344 1360 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1360 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1360 1376 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1376 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1376 1392 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1392 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1392 1408 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1408 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1408 1424 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1424 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1424 1440 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1440 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1440 1456 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1456 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1456 1472 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1472 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1472 1488 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1488 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1488 1504 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1504 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1504 1520 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1520 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1520 1536 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1536 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1536 1552 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1552 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1552 1568 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1568 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1568 1584 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1584 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1584 1600 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1600 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1600 1616 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1616 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1616 1632 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1632 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1632 1648 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1648 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1648 1664 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1664 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1664 1680 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1680 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1680 1696 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1696 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1696 1712 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1712 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1712 1728 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1728 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1728 1744 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1744 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1744 1760 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1760 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1760 1776 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1776 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1776 1792 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1792 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1792 1808 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1808 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1808 1824 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1824 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1824 1840 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1840 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1840 1856 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1856 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1856 1872 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1872 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1872 1888 :=
-  columns265 (by decide) (by decide +kernel)
-theorem columns265_1888 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 1888 1897 :=
-  columns265 (by decide) (by decide +kernel)
-theorem checked265 : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) 0 1897 :=
-  (join (join (join (join (join (join columns265_0 (join columns265_16 columns265_32)) (join (join columns265_48 columns265_64) (join columns265_80 columns265_96))) (join (join columns265_112 (join columns265_128 columns265_144)) (join (join columns265_160 columns265_176) (join columns265_192 columns265_208)))) (join (join (join columns265_224 (join columns265_240 columns265_256)) (join (join columns265_272 columns265_288) (join columns265_304 columns265_320))) (join (join (join columns265_336 columns265_352) (join columns265_368 columns265_384)) (join (join columns265_400 columns265_416) (join columns265_432 columns265_448))))) (join (join (join (join columns265_464 (join columns265_480 columns265_496)) (join (join columns265_512 columns265_528) (join columns265_544 columns265_560))) (join (join (join columns265_576 columns265_592) (join columns265_608 columns265_624)) (join (join columns265_640 columns265_656) (join columns265_672 columns265_688)))) (join (join (join columns265_704 (join columns265_720 columns265_736)) (join (join columns265_752 columns265_768) (join columns265_784 columns265_800))) (join (join (join columns265_816 columns265_832) (join columns265_848 columns265_864)) (join (join columns265_880 columns265_896) (join columns265_912 columns265_928)))))) (join (join (join (join (join columns265_944 (join columns265_960 columns265_976)) (join (join columns265_992 columns265_1008) (join columns265_1024 columns265_1040))) (join (join (join columns265_1056 columns265_1072) (join columns265_1088 columns265_1104)) (join (join columns265_1120 columns265_1136) (join columns265_1152 columns265_1168)))) (join (join (join columns265_1184 (join columns265_1200 columns265_1216)) (join (join columns265_1232 columns265_1248) (join columns265_1264 columns265_1280))) (join (join (join columns265_1296 columns265_1312) (join columns265_1328 columns265_1344)) (join (join columns265_1360 columns265_1376) (join columns265_1392 columns265_1408))))) (join (join (join (join columns265_1424 (join columns265_1440 columns265_1456)) (join (join columns265_1472 columns265_1488) (join columns265_1504 columns265_1520))) (join (join (join columns265_1536 columns265_1552) (join columns265_1568 columns265_1584)) (join (join columns265_1600 columns265_1616) (join columns265_1632 columns265_1648)))) (join (join (join columns265_1664 (join columns265_1680 columns265_1696)) (join (join columns265_1712 columns265_1728) (join columns265_1744 columns265_1760))) (join (join (join columns265_1776 columns265_1792) (join columns265_1808 columns265_1824)) (join (join columns265_1840 columns265_1856) (join columns265_1872 columns265_1888)))))))
+theorem checked265_0 : Segment (fun i => inspect265 i = true) 0 16 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_16 : Segment (fun i => inspect265 i = true) 16 32 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_32 : Segment (fun i => inspect265 i = true) 32 48 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_48 : Segment (fun i => inspect265 i = true) 48 64 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_64 : Segment (fun i => inspect265 i = true) 64 80 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_80 : Segment (fun i => inspect265 i = true) 80 96 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_96 : Segment (fun i => inspect265 i = true) 96 112 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_112 : Segment (fun i => inspect265 i = true) 112 128 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_128 : Segment (fun i => inspect265 i = true) 128 144 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_144 : Segment (fun i => inspect265 i = true) 144 160 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_160 : Segment (fun i => inspect265 i = true) 160 176 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_176 : Segment (fun i => inspect265 i = true) 176 192 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_192 : Segment (fun i => inspect265 i = true) 192 208 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_208 : Segment (fun i => inspect265 i = true) 208 224 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_224 : Segment (fun i => inspect265 i = true) 224 240 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_240 : Segment (fun i => inspect265 i = true) 240 256 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_256 : Segment (fun i => inspect265 i = true) 256 272 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_272 : Segment (fun i => inspect265 i = true) 272 288 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_288 : Segment (fun i => inspect265 i = true) 288 304 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_304 : Segment (fun i => inspect265 i = true) 304 320 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_320 : Segment (fun i => inspect265 i = true) 320 336 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_336 : Segment (fun i => inspect265 i = true) 336 352 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_352 : Segment (fun i => inspect265 i = true) 352 368 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_368 : Segment (fun i => inspect265 i = true) 368 384 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_384 : Segment (fun i => inspect265 i = true) 384 400 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_400 : Segment (fun i => inspect265 i = true) 400 416 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_416 : Segment (fun i => inspect265 i = true) 416 432 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_432 : Segment (fun i => inspect265 i = true) 432 448 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_448 : Segment (fun i => inspect265 i = true) 448 464 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_464 : Segment (fun i => inspect265 i = true) 464 480 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_480 : Segment (fun i => inspect265 i = true) 480 496 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_496 : Segment (fun i => inspect265 i = true) 496 512 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_512 : Segment (fun i => inspect265 i = true) 512 528 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_528 : Segment (fun i => inspect265 i = true) 528 544 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_544 : Segment (fun i => inspect265 i = true) 544 560 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_560 : Segment (fun i => inspect265 i = true) 560 576 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_576 : Segment (fun i => inspect265 i = true) 576 592 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_592 : Segment (fun i => inspect265 i = true) 592 608 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_608 : Segment (fun i => inspect265 i = true) 608 624 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_624 : Segment (fun i => inspect265 i = true) 624 640 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_640 : Segment (fun i => inspect265 i = true) 640 656 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_656 : Segment (fun i => inspect265 i = true) 656 672 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_672 : Segment (fun i => inspect265 i = true) 672 688 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_688 : Segment (fun i => inspect265 i = true) 688 704 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_704 : Segment (fun i => inspect265 i = true) 704 720 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_720 : Segment (fun i => inspect265 i = true) 720 736 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_736 : Segment (fun i => inspect265 i = true) 736 752 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_752 : Segment (fun i => inspect265 i = true) 752 768 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_768 : Segment (fun i => inspect265 i = true) 768 784 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_784 : Segment (fun i => inspect265 i = true) 784 800 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_800 : Segment (fun i => inspect265 i = true) 800 816 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_816 : Segment (fun i => inspect265 i = true) 816 832 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_832 : Segment (fun i => inspect265 i = true) 832 848 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_848 : Segment (fun i => inspect265 i = true) 848 864 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_864 : Segment (fun i => inspect265 i = true) 864 880 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_880 : Segment (fun i => inspect265 i = true) 880 896 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_896 : Segment (fun i => inspect265 i = true) 896 912 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_912 : Segment (fun i => inspect265 i = true) 912 928 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_928 : Segment (fun i => inspect265 i = true) 928 944 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_944 : Segment (fun i => inspect265 i = true) 944 960 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_960 : Segment (fun i => inspect265 i = true) 960 976 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_976 : Segment (fun i => inspect265 i = true) 976 992 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_992 : Segment (fun i => inspect265 i = true) 992 1008 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1008 : Segment (fun i => inspect265 i = true) 1008 1024 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1024 : Segment (fun i => inspect265 i = true) 1024 1040 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1040 : Segment (fun i => inspect265 i = true) 1040 1056 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1056 : Segment (fun i => inspect265 i = true) 1056 1072 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1072 : Segment (fun i => inspect265 i = true) 1072 1088 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1088 : Segment (fun i => inspect265 i = true) 1088 1104 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1104 : Segment (fun i => inspect265 i = true) 1104 1120 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1120 : Segment (fun i => inspect265 i = true) 1120 1136 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1136 : Segment (fun i => inspect265 i = true) 1136 1152 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1152 : Segment (fun i => inspect265 i = true) 1152 1168 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1168 : Segment (fun i => inspect265 i = true) 1168 1184 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1184 : Segment (fun i => inspect265 i = true) 1184 1200 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1200 : Segment (fun i => inspect265 i = true) 1200 1216 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1216 : Segment (fun i => inspect265 i = true) 1216 1232 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1232 : Segment (fun i => inspect265 i = true) 1232 1248 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1248 : Segment (fun i => inspect265 i = true) 1248 1264 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1264 : Segment (fun i => inspect265 i = true) 1264 1280 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1280 : Segment (fun i => inspect265 i = true) 1280 1296 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1296 : Segment (fun i => inspect265 i = true) 1296 1312 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1312 : Segment (fun i => inspect265 i = true) 1312 1328 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1328 : Segment (fun i => inspect265 i = true) 1328 1344 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1344 : Segment (fun i => inspect265 i = true) 1344 1360 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1360 : Segment (fun i => inspect265 i = true) 1360 1376 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1376 : Segment (fun i => inspect265 i = true) 1376 1392 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1392 : Segment (fun i => inspect265 i = true) 1392 1408 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1408 : Segment (fun i => inspect265 i = true) 1408 1424 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1424 : Segment (fun i => inspect265 i = true) 1424 1440 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1440 : Segment (fun i => inspect265 i = true) 1440 1456 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1456 : Segment (fun i => inspect265 i = true) 1456 1472 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1472 : Segment (fun i => inspect265 i = true) 1472 1488 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1488 : Segment (fun i => inspect265 i = true) 1488 1504 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1504 : Segment (fun i => inspect265 i = true) 1504 1520 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1520 : Segment (fun i => inspect265 i = true) 1520 1536 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1536 : Segment (fun i => inspect265 i = true) 1536 1552 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1552 : Segment (fun i => inspect265 i = true) 1552 1568 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1568 : Segment (fun i => inspect265 i = true) 1568 1584 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1584 : Segment (fun i => inspect265 i = true) 1584 1600 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1600 : Segment (fun i => inspect265 i = true) 1600 1616 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1616 : Segment (fun i => inspect265 i = true) 1616 1632 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1632 : Segment (fun i => inspect265 i = true) 1632 1648 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1648 : Segment (fun i => inspect265 i = true) 1648 1664 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1664 : Segment (fun i => inspect265 i = true) 1664 1680 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1680 : Segment (fun i => inspect265 i = true) 1680 1696 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1696 : Segment (fun i => inspect265 i = true) 1696 1712 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1712 : Segment (fun i => inspect265 i = true) 1712 1728 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1728 : Segment (fun i => inspect265 i = true) 1728 1744 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1744 : Segment (fun i => inspect265 i = true) 1744 1760 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1760 : Segment (fun i => inspect265 i = true) 1760 1776 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1776 : Segment (fun i => inspect265 i = true) 1776 1792 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1792 : Segment (fun i => inspect265 i = true) 1792 1808 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1808 : Segment (fun i => inspect265 i = true) 1808 1824 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1824 : Segment (fun i => inspect265 i = true) 1824 1840 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1840 : Segment (fun i => inspect265 i = true) 1840 1856 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1856 : Segment (fun i => inspect265 i = true) 1856 1872 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1872 : Segment (fun i => inspect265 i = true) 1872 1888 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265_1888 : Segment (fun i => inspect265 i = true) 1888 1897 :=
+  interval (f := inspect265) (by decide +kernel)
+theorem checked265 : Segment (fun i => inspect265 i = true) 0 1897 :=
+  (join (join (join (join (join (join checked265_0 (join checked265_16 checked265_32)) (join (join checked265_48 checked265_64) (join checked265_80 checked265_96))) (join (join checked265_112 (join checked265_128 checked265_144)) (join (join checked265_160 checked265_176) (join checked265_192 checked265_208)))) (join (join (join checked265_224 (join checked265_240 checked265_256)) (join (join checked265_272 checked265_288) (join checked265_304 checked265_320))) (join (join (join checked265_336 checked265_352) (join checked265_368 checked265_384)) (join (join checked265_400 checked265_416) (join checked265_432 checked265_448))))) (join (join (join (join checked265_464 (join checked265_480 checked265_496)) (join (join checked265_512 checked265_528) (join checked265_544 checked265_560))) (join (join (join checked265_576 checked265_592) (join checked265_608 checked265_624)) (join (join checked265_640 checked265_656) (join checked265_672 checked265_688)))) (join (join (join checked265_704 (join checked265_720 checked265_736)) (join (join checked265_752 checked265_768) (join checked265_784 checked265_800))) (join (join (join checked265_816 checked265_832) (join checked265_848 checked265_864)) (join (join checked265_880 checked265_896) (join checked265_912 checked265_928)))))) (join (join (join (join (join checked265_944 (join checked265_960 checked265_976)) (join (join checked265_992 checked265_1008) (join checked265_1024 checked265_1040))) (join (join (join checked265_1056 checked265_1072) (join checked265_1088 checked265_1104)) (join (join checked265_1120 checked265_1136) (join checked265_1152 checked265_1168)))) (join (join (join checked265_1184 (join checked265_1200 checked265_1216)) (join (join checked265_1232 checked265_1248) (join checked265_1264 checked265_1280))) (join (join (join checked265_1296 checked265_1312) (join checked265_1328 checked265_1344)) (join (join checked265_1360 checked265_1376) (join checked265_1392 checked265_1408))))) (join (join (join (join checked265_1424 (join checked265_1440 checked265_1456)) (join (join checked265_1472 checked265_1488) (join checked265_1504 checked265_1520))) (join (join (join checked265_1536 checked265_1552) (join checked265_1568 checked265_1584)) (join (join checked265_1600 checked265_1616) (join checked265_1632 checked265_1648)))) (join (join (join checked265_1664 (join checked265_1680 checked265_1696)) (join (join checked265_1712 checked265_1728) (join checked265_1744 checked265_1760))) (join (join (join checked265_1776 checked265_1792) (join checked265_1808 checked265_1824)) (join (join checked265_1840 checked265_1856) (join checked265_1872 checked265_1888)))))))
 end Erdos128.Cert9

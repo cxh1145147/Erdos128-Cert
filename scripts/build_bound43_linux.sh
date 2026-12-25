@@ -80,6 +80,7 @@ batches eight-orbits Erdos128.Cert.Orbits{0..5}
 batches eight-shared Erdos128.Cert.Shared
 batches nine-base Erdos128.Cert9.{Scan,Extensions,Deletions}
 batches layouts Erdos128.Cert9.{Marginal,Layout7,Layout5,Layout3,Layout1}
+batches bridge Erdos128.Cert9.Bridge
 batches roots Erdos128.Cert9.{Autos7,Lanes7,Dictionary7}
 for r in 1 3 5; do
     batches "roots-$r" Erdos128.Cert9.{Autos,Lanes,Dictionary}"$r"
@@ -89,8 +90,35 @@ batches nine-shared Erdos128.Cert9.Shared{1,3,5,7}
 
 batches data "${data[@]}"
 batches checks "${checks[@]}"
-# Each nine-board Slice target now has just Combine, Checks and its
-# own short proof left. The three modules form a dependency chain.
+# Check the union of the numerical imports before loading any slice proofs.
+batches numerical Erdos128.Cert9.Checks291
+stage numerical-imports lake env lean --stdin <<'LEAN'
+import Lean.Elab.Command
+import Erdos128.Cert9.Data291R7
+import Erdos128.Cert9.Cache291R7
+import Erdos128.Cert9.Checks291
+import Erdos128.Cert9.Combine291
+import Erdos128.Cert9.Even291
+import Erdos128.Cert9.Orbits7_0
+import Erdos128.Cert9.Orbits5_0
+import Erdos128.Cert9.Lanes7
+import Erdos128.Cert9.Autos7
+import Erdos128.Cert9.Dictionary7
+import Erdos128.Cert9.Layout7
+import Erdos128.Cert9.Extensions
+import Erdos128.Cert9.Deletions
+import Erdos128.Cert9.O8Data221
+import Erdos128.Cert9.O8Checks221
+
+open Lean in
+run_cmd do
+  let mods := (← getEnv).header.moduleNames
+  let bad := mods.filter (Name.isPrefixOf `Mathlib)
+  unless bad.isEmpty do throwError "Unexpected Mathlib imports: {bad}"
+  let project := mods.filter (Name.isPrefixOf `Erdos128)
+  logInfo m!"Checked {project.size} Erdos128 modules. No Mathlib imports."
+LEAN
+
 batches slices "${slices[@]}"
 stage bound lake build Erdos128.Bound43
 stage replay lake env leanchecker --fresh Erdos128.Bound43

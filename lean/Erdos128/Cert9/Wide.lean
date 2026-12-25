@@ -1,13 +1,9 @@
+import Erdos128.Cert9.MatrixChecks
 import Erdos128.Cert.Rows
 
 namespace Erdos128.Cert9
 open Cert
 set_option maxHeartbeats 2000000
-
-/- The same radix as the certified eight-board rows, with 48 rather
-than 40 magnitude bits. The Gram bound is at most 2^104. -/
-def center : Int := 2^48
-def pad : Int := 2^112
 
 lemma seriesBounds {n : Nat} (f : Nat → Int) (h : ∀ t, t < n → 0 ≤ f t ∧ f t < radix) :
     0 ≤ series n f ∧ series n f < (radix:Int)^n := by
@@ -20,18 +16,6 @@ lemma seriesBounds {n : Nat} (f : Nat → Int) (h : ∀ t, t < n → 0 ≤ f t �
     unfold radix at *
     norm_num at this Ht ⊢
     omega
-
-def factorW (x i : Nat) : Int := get 128 x i - center
-def rowW (d : Nat) (L : List Nat) (i : Nat) : Nat :=
-  (pad * ones d + (L.map fun x =>
-    factorW x i * ((x : Int) - center * ones d)).sum).toNat
-
-def gramW (L : List Nat) (i j : Nat) :=
-  (L.map fun x => factorW x i * factorW x j).sum
-
-def factorsOKW (d : Nat) (L : List Nat) : Bool :=
-  (L.length ≤ 256) && L.all fun x => (x < (1 <<< (128*d))) &&
-    every d (fun i => get 128 x i < (1 <<< 49))
 
 lemma wide_spec {d : Nat} {L : List Nat} (ok : factorsOKW d L = true)
     {i : Nat} (hi : i < d) :
@@ -95,14 +79,9 @@ lemma wide_spec {d : Nat} {L : List Nat} (ok : factorsOKW d L = true)
   unfold rowW
   rw [← H,Int.toNat_of_nonneg sz.1]
 
-def fastWide (d : Nat) (L : List Nat) (i : Nat) :=
-  unsignedRow (fun x => Nat.mod (Nat.shiftRight x (Nat.mul 128 i))
-    340282366920938463463374607431768211456) (ones d) 281474976710656 5192296858534827628530496329220096 L
-
 theorem fastWide_eq (d : Nat) (L : List Nat) (i : Nat) :
     fastWide d L i = rowW d L i := by
   rw [fastWide,unsignedRow_eq]
   rfl
-
 
 end Erdos128.Cert9

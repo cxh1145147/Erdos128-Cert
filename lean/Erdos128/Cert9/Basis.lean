@@ -1,3 +1,4 @@
+import Erdos128.Cert9.LayoutChecks
 import Erdos128.Cert.Lanes
 
 namespace Erdos128.Cert9
@@ -46,11 +47,6 @@ private lemma pack7_sum (m : Nat) (L : List Nat)
       simp only [packLanes,List.foldr_cons,addN,leftN,Nat.shiftLeft_eq]
     simp only [step, mul_add, sum_add_distrib, ← mul_assoc, ← sum_mul]
     rw [project7_sum m a (hl a (by simp)), ih (fun x hx => hl x (by simp [hx]))]
-
-def basisCheck (P : Roots 7) (A : Lanes) (i : Nat) :=
-  ((P.autos i).all fun a => every 7 fun j => at8 a j < 7) &&
-  (every 7 fun b => A i (1 <<< b) == packLanes (projectMask 7 (1 <<< b)) (P.autos i)) &&
-  every 128 fun m => A i m == small 7 (fun b => Nat.mul (get 1 m b) (A i (1 <<< b)))
 
 theorem laneCheck_of_basis {P : Roots 7} {s : Shape} {A : Lanes} {i : Nat}
     (key : ∀ j : Fin 128, get 12 s.key j = j.val)

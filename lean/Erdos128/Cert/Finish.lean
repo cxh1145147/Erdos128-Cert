@@ -1,32 +1,21 @@
+import Erdos128.Cert.Four
+import Erdos128.Cert.Rows
 import Erdos128.Cert.Accum
 import Erdos128.Cert.Tables
-import Erdos128.Cert.Reps
+import Erdos128.Cert.Coverage
 
 open SimpleGraph Finset
 namespace Erdos128.Cert
 set_option maxHeartbeats 2000000
 
-structure Four where
-  zero : Nat → Block
-  two : Nat → Block
-  four : Nat → Block
-  six : Nat → Block
-
-def Four.t0 (C : Four) : Test 0 4 := ⟨sh0,C.zero⟩
-def Four.t2 (C : Four) : Test 2 3 := ⟨sh2,C.two⟩
-def Four.t4 (C : Four) : Test 4 2 := ⟨sh4,C.four⟩
-def Four.t6 (C : Four) : Test 6 1 := ⟨sh6,C.six⟩
-def Four.Valid (C : Four) := C.t0.ok = true ∧ C.t2.ok = true ∧ C.t4.ok = true ∧ C.t6.ok = true
+theorem Four.FastValid.valid {C : Four} (h : C.FastValid) : C.Valid :=
+  ⟨C.t0.ok_of_fast h.1, C.t2.ok_of_fast h.2.1, C.t4.ok_of_fast h.2.2.1, C.t6.ok_of_fast h.2.2.2⟩
 
 noncomputable def Four.value (C : Four) (num den l h : Nat) (E : Board (Fin 8)) :=
   orbit C.t0 num den l h E + orbit C.t2 num den l h E + orbit C.t4 num den l h E + orbit C.t6 num den l h E
 
 def Negative (C : Four) (num den l h i : Nat) : Prop :=
   C.value num den l h (board8 (cat8.graph i)) < 0
-
-def inspect (C : Four) (num den l h : Nat) (v0 v2 v4 v6 : Stream) :=
-  decide (576*estimate C.t0 num den l h v0 + 36*estimate C.t2 num den l h v2 +
-    4*estimate C.t4 num den l h v4 + estimate C.t6 num den l h v6 < 0)
 
 theorem negative {C : Four} (hc : C.Valid) {num den l h i : Nat}
     {v0 v2 v4 v6 : Stream}
@@ -87,17 +76,14 @@ theorem finish {C : Four} (hc : C.Valid) {num den l h : Nat}
     simpa only [Four.value,orbit_iso] using h
   · exact univ_nonempty
 
-def Segment (p : Nat → Prop) (a b : Nat) := ∀ i, a ≤ i → i < b → p i
-
-lemma single {p : Nat → Prop} {i : Nat} (h : p i) : Segment p i (i+1) := by
-  intro j h1 h2
-  rwa [show j = i by omega]
-
-lemma join {p : Nat → Prop} {a b c : Nat} (h : Segment p a b) (g : Segment p b c) :
-    Segment p a c := by
-  intro j h1 h2
-  rcases lt_or_ge j b with hj | hj
-  · exact h j h1 hj
-  · exact g j hj h2
+theorem finishChecked8 {C : Four} {l h : Nat} (hc : C.FastValid)
+    (checked : Segment (Checked8 (fun _ => inspect C 1 43 l h)) 0 410)
+    (V : Type) [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3)
+    (hlo : l * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard)
+    (hhi : 2000 * G.edgeSet.ncard ≤ h * Fintype.card V ^ 2) :
+    Good G 1 43 := by
+  refine finish hc.valid (fun i => ?_) V G ht hlo hhi
+  obtain ⟨_, _, _, _, a, b, c, d, hn⟩ := checked i (Nat.zero_le _) i.isLt
+  exact negative hc.valid a b c d hn
 
 end Erdos128.Cert

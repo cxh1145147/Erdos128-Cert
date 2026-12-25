@@ -3,24 +3,7 @@ import Erdos128.Cert.Compute
 namespace Erdos128.Cert
 open Finset
 
-/-- Sum a small fixed number of natural numbers without building a list. -/
-def small (n : Nat) (f : Nat → Nat) : Nat :=
-  match n with
-  | 0 => 0
-  | 1 => Nat.add 0 (f 0)
-  | 2 => Nat.add (Nat.add 0 (f 0)) (f 1)
-  | 3 => Nat.add (Nat.add (Nat.add 0 (f 0)) (f 1)) (f 2)
-  | 4 => Nat.add (Nat.add (Nat.add (Nat.add 0 (f 0)) (f 1)) (f 2)) (f 3)
-  | 6 => Nat.add (Nat.add (Nat.add (Nat.add (Nat.add (Nat.add 0 (f 0)) (f 1))
-      (f 2)) (f 3)) (f 4)) (f 5)
-  | 7 => Nat.add (Nat.add (Nat.add (Nat.add (Nat.add (Nat.add (Nat.add 0 (f 0)) (f 1))
-      (f 2)) (f 3)) (f 4)) (f 5)) (f 6)
-  | _ => total n f
-
 lemma small_eq (n f) : small n f = total n f := by unfold small; split <;> rfl
-
-def force {A : Type} (n : Nat) (f : Nat → A) : A :=
-  Nat.casesOn (motive := fun _ => A) (Nat.add n 1) (f 0) f
 
 @[simp] lemma force_eq {A : Type} (n : Nat) (f : Nat → A) : force n f = f n := rfl
 
@@ -62,10 +45,6 @@ lemma get_bit (w x j b : Nat) (hb : b < w) :
     (get w x j).testBit b = x.testBit (w*j+b) := by
   simp [get,Nat.shiftLeft_eq,hb]
 
-/-- Gather a column into one bit of each of the eight row bytes. -/
-def column (g x j : Nat) :=
-  Nat.shiftLeft (Nat.land (Nat.shiftRight g x) 72340172838076673) j
-
 lemma column_at (g x : Nat) (v j : Fin 8) :
     get 8 (column g x j) v = (adj g v x).toNat <<< j.val := by
   have bits : ∀ a b : Fin 8,
@@ -95,10 +74,6 @@ lemma column_at (g x : Nat) (v j : Fin 8) :
       Bool.false_and,Nat.testBit_mul_two_pow,Nat.testBit_bool_toNat]
     simp [show b-j.val ≠ 0 by omega]
 
-/-- With scale 1 we concatenate adjacency bits, with scale 0 we add degrees. -/
-def gather (n g scale : Nat) (x : Nat → Nat) :=
-  small n fun j => column g (x j) (Nat.mul scale j)
-
 lemma gather_at (n g scale : Nat) (x : Nat → Nat) (v : Fin 8)
     (hn : n ≤ 8) (hs : scale ≤ 1) :
     get 8 (gather n g scale x) v =
@@ -124,7 +99,6 @@ lemma gather_at (n g scale : Nat) (x : Nat → Nat) (v : Fin 8)
       rw [Fin.sum_univ_eq_sum_range]
       exact lt_of_le_of_lt (sum_le_sum_of_subset (range_mono hn))
         (show ∑ i ∈ range 8, 2^i < (2:Nat)^8 by decide)
-
 
 lemma digit_unit (w a j : Nat) (hw : 0 < w) :
     get w (1 <<< (w*a)) j = if a = j then 1 else 0 := by

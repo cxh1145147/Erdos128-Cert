@@ -1,3 +1,4 @@
+import Erdos128.Cert9.Projection
 import Erdos128.Cert9.Even301
 import Erdos128.Cert9.Shared1
 import Erdos128.Cert9.Shared3
@@ -15,33 +16,9 @@ set_option maxHeartbeats 1000000000
 set_option maxRecDepth 32000
 set_option Elab.async false
 
-noncomputable def F301 (E : Board (Fin 9)) :=
-  orbit9 (family301_1.trial 301 304) E +
-  orbit9 (family301_3.trial 301 304) E +
-  orbit9 (family301_5.trial 301 304) E +
-  orbit9 (family301_7.trial 301 304) E
 noncomputable def inspect301 (i : Nat) :=
   decide (1152 * score9 dict1 m301_1 (streams1 i) tl1.size +
     72 * score9 dict3 m301_3 (streams3 i) tl3.size +
     8 * score9 dict5 m301_5 (streams5 i) tl5.size +
     2 * score9 dict7 m301_7 (streams7 i) tl7.size + projected bound301 i < 0)
-theorem negative301 {i : Nat} (hi : i < 1897)
-    (hn : inspect301 i = true) :
-    F301 (board9 (graphs i)) + (projected bound301 i : ℚ) < 0 := by
-  have e1 := scan_eq (t := family301_1) order1 actions1 tile1 table1
-    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*304) valid301_1 cached301_1 (verifiedAll1 i (Nat.zero_le _) hi)
-  have e3 := scan_eq (t := family301_3) order3 actions3 tile3 table3
-    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*304) valid301_3 cached301_3 (verifiedAll3 i (Nat.zero_le _) hi)
-  have e5 := scan_eq (t := family301_5) order5 actions5 tile5 table5
-    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*304) valid301_5 cached301_5 (verifiedAll5 i (Nat.zero_le _) hi)
-  have e7 := scan_eq (t := family301_7) order7 actions7 tile7 table7
-    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*304) valid301_7 cached301_7 (verifiedAll7 i (Nat.zero_le _) hi)
-  rw [F301,e1,e3,e5,e7]
-  unfold inspect301 at hn
-  have lt := (Int.cast_lt (R:=ℚ)).mpr (of_decide_eq_true hn)
-  norm_num [Nat.factorial] at lt ⊢
-  linarith only [lt]
-theorem columns301 {a b : Nat} (hb : b ≤ 1897)
-    (ok : every (b-a) (fun j => inspect301 (a+j)) = true) : Segment (fun i => F301 (board9 (graphs i)) + (projected bound301 i : ℚ) < 0) a b :=
-  fun i ha hi => negative301 (hi.trans_le hb) (interval (f := inspect301) ok i ha hi)
 end Erdos128.Cert9

@@ -1,3 +1,4 @@
+import Erdos128.Cert.Structures
 import Erdos128.Cert.Classification
 import Mathlib.Tactic.LinearCombination
 
@@ -6,9 +7,6 @@ set_option maxHeartbeats 1500000
 
 /- Kronecker substitution. The bias in a factor digit is 2^40, that in
 a matrix digit is 2^100. The bound is checked before extracting digits. -/
-def radix : Nat := 2^128
-def unitBias : Int := 2^40
-def bias : Int := 2^100
 def series : Nat → (Nat → Int) → Int
   | 0, _ => 0
   | n+1, f => f 0 + (radix : Int) * series n (fun i => f (i+1))
@@ -62,8 +60,6 @@ lemma series_mul (n : Nat) (a : Int) (f : Nat → Int) :
     simp only [series, ih (fun i => f (i+1))]
     ring
 
-def ones (n : Nat) := (((1 : Nat) <<< (128*n))-1) / (radix-1)
-
 lemma series_one (n : Nat) : series n (fun _ => 1) = (ones n : Int) := by
   have hr : 1 < radix := by decide
   have eq : (radix - 1) * (series n fun _ => 1) = (radix:Int)^n - 1 := by
@@ -87,18 +83,6 @@ lemma series_one (n : Nat) : series n (fun _ => 1) = (ones n : Int) := by
   rw [Nat.shiftLeft_eq,one_mul,pow_mul]
   change _ = (↑((radix^n - 1) / (radix-1)) : Int)
   rw [← hn,Nat.mul_div_cancel_left _ (by omega),Int.toNat_of_nonneg hs]
-
-def factor (x i : Nat) : Int := get 128 x i - unitBias
-def row (d : Nat) (L : List Nat) (i : Nat) : Nat :=
-  (bias * ones d + (L.map fun x =>
-    factor x i * ((x : Int) - unitBias * ones d)).sum).toNat
-
-def gram (L : List Nat) (i j : Nat) :=
-  (L.map fun x => factor x i * factor x j).sum
-
-def factorsOK (d : Nat) (L : List Nat) : Bool :=
-  (L.length ≤ 256) && L.all fun x => (x < (1 <<< (128*d))) &&
-    every d (fun i => get 128 x i < (1 <<< 41))
 
 lemma row_spec {d : Nat} {L : List Nat} (ok : factorsOK d L = true)
     {i j : Nat} (hi : i < d) (hj : j < d) :

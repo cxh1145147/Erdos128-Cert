@@ -25,5 +25,4 @@ theorem laneAll5_0 : Segment (fun i => laneCheck rt5 sh5 2 lanes5 i = true) 0 14
   (join (join (join (single lane5_0) (join (single lane5_1) (single lane5_2))) (join (join (single lane5_3) (single lane5_4)) (join (single lane5_5) (single lane5_6)))) (join (join (single lane5_7) (join (single lane5_8) (single lane5_9))) (join (join (single lane5_10) (single lane5_11)) (join (single lane5_12) (single lane5_13)))))
 theorem laneAll5 : Segment (fun i => laneCheck rt5 sh5 2 lanes5 i = true) 0 14 :=
   laneAll5_0
-theorem table5 : LaneSpec rt5 sh5 2 lanes5 := fun i => laneAll5 i (Nat.zero_le _) i.isLt
 end Erdos128.Cert9

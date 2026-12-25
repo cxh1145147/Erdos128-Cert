@@ -1,3 +1,4 @@
+import Erdos128.Cert9.Projection
 import Erdos128.Cert9.Even320
 import Erdos128.Cert9.Shared1
 import Erdos128.Cert9.Shared3
@@ -15,33 +16,9 @@ set_option maxHeartbeats 1000000000
 set_option maxRecDepth 32000
 set_option Elab.async false
 
-noncomputable def F320 (E : Board (Fin 9)) :=
-  orbit9 (family320_1.trial 320 328) E +
-  orbit9 (family320_3.trial 320 328) E +
-  orbit9 (family320_5.trial 320 328) E +
-  orbit9 (family320_7.trial 320 328) E
 noncomputable def inspect320 (i : Nat) :=
   decide (1152 * score9 dict1 m320_1 (streams1 i) tl1.size +
     72 * score9 dict3 m320_3 (streams3 i) tl3.size +
     8 * score9 dict5 m320_5 (streams5 i) tl5.size +
     2 * score9 dict7 m320_7 (streams7 i) tl7.size + projected bound320 i < 0)
-theorem negative320 {i : Nat} (hi : i < 1897)
-    (hn : inspect320 i = true) :
-    F320 (board9 (graphs i)) + (projected bound320 i : ℚ) < 0 := by
-  have e1 := scan_eq (t := family320_1) order1 actions1 tile1 table1
-    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*328) valid320_1 cached320_1 (verifiedAll1 i (Nat.zero_le _) hi)
-  have e3 := scan_eq (t := family320_3) order3 actions3 tile3 table3
-    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*328) valid320_3 cached320_3 (verifiedAll3 i (Nat.zero_le _) hi)
-  have e5 := scan_eq (t := family320_5) order5 actions5 tile5 table5
-    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*328) valid320_5 cached320_5 (verifiedAll5 i (Nat.zero_le _) hi)
-  have e7 := scan_eq (t := family320_7) order7 actions7 tile7 table7
-    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*328) valid320_7 cached320_7 (verifiedAll7 i (Nat.zero_le _) hi)
-  rw [F320,e1,e3,e5,e7]
-  unfold inspect320 at hn
-  have lt := (Int.cast_lt (R:=ℚ)).mpr (of_decide_eq_true hn)
-  norm_num [Nat.factorial] at lt ⊢
-  linarith only [lt]
-theorem columns320 {a b : Nat} (hb : b ≤ 1897)
-    (ok : every (b-a) (fun j => inspect320 (a+j)) = true) : Segment (fun i => F320 (board9 (graphs i)) + (projected bound320 i : ℚ) < 0) a b :=
-  fun i ha hi => negative320 (hi.trans_le hb) (interval (f := inspect320) ok i ha hi)
 end Erdos128.Cert9

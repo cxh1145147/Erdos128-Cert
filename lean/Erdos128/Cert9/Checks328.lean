@@ -7,244 +7,244 @@ set_option maxHeartbeats 1000000000
 set_option maxRecDepth 32000
 set_option Elab.async false
 
-theorem columns328_0 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 0 16 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_16 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 16 32 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_32 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 32 48 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_48 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 48 64 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_64 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 64 80 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_80 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 80 96 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_96 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 96 112 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_112 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 112 128 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_128 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 128 144 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_144 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 144 160 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_160 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 160 176 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_176 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 176 192 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_192 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 192 208 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_208 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 208 224 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_224 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 224 240 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_240 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 240 256 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_256 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 256 272 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_272 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 272 288 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_288 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 288 304 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_304 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 304 320 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_320 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 320 336 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_336 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 336 352 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_352 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 352 368 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_368 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 368 384 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_384 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 384 400 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_400 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 400 416 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_416 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 416 432 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_432 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 432 448 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_448 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 448 464 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_464 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 464 480 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_480 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 480 496 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_496 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 496 512 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_512 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 512 528 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_528 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 528 544 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_544 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 544 560 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_560 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 560 576 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_576 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 576 592 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_592 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 592 608 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_608 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 608 624 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_624 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 624 640 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_640 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 640 656 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_656 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 656 672 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_672 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 672 688 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_688 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 688 704 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_704 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 704 720 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_720 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 720 736 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_736 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 736 752 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_752 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 752 768 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_768 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 768 784 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_784 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 784 800 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_800 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 800 816 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_816 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 816 832 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_832 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 832 848 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_848 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 848 864 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_864 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 864 880 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_880 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 880 896 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_896 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 896 912 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_912 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 912 928 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_928 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 928 944 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_944 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 944 960 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_960 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 960 976 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_976 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 976 992 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_992 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 992 1008 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1008 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1008 1024 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1024 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1024 1040 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1040 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1040 1056 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1056 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1056 1072 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1072 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1072 1088 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1088 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1088 1104 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1104 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1104 1120 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1120 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1120 1136 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1136 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1136 1152 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1152 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1152 1168 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1168 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1168 1184 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1184 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1184 1200 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1200 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1200 1216 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1216 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1216 1232 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1232 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1232 1248 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1248 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1248 1264 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1264 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1264 1280 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1280 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1280 1296 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1296 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1296 1312 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1312 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1312 1328 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1328 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1328 1344 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1344 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1344 1360 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1360 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1360 1376 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1376 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1376 1392 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1392 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1392 1408 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1408 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1408 1424 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1424 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1424 1440 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1440 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1440 1456 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1456 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1456 1472 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1472 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1472 1488 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1488 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1488 1504 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1504 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1504 1520 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1520 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1520 1536 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1536 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1536 1552 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1552 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1552 1568 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1568 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1568 1584 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1584 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1584 1600 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1600 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1600 1616 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1616 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1616 1632 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1632 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1632 1648 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1648 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1648 1664 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1664 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1664 1680 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1680 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1680 1696 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1696 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1696 1712 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1712 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1712 1728 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1728 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1728 1744 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1744 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1744 1760 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1760 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1760 1776 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1776 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1776 1792 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1792 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1792 1808 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1808 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1808 1824 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1824 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1824 1840 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1840 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1840 1856 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1856 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1856 1872 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1872 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1872 1888 :=
-  columns328 (by decide) (by decide +kernel)
-theorem columns328_1888 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 1888 1897 :=
-  columns328 (by decide) (by decide +kernel)
-theorem checked328 : Segment (fun i => F328 (board9 (graphs i)) + (projected bound328 i : ℚ) < 0) 0 1897 :=
-  (join (join (join (join (join (join columns328_0 (join columns328_16 columns328_32)) (join (join columns328_48 columns328_64) (join columns328_80 columns328_96))) (join (join columns328_112 (join columns328_128 columns328_144)) (join (join columns328_160 columns328_176) (join columns328_192 columns328_208)))) (join (join (join columns328_224 (join columns328_240 columns328_256)) (join (join columns328_272 columns328_288) (join columns328_304 columns328_320))) (join (join (join columns328_336 columns328_352) (join columns328_368 columns328_384)) (join (join columns328_400 columns328_416) (join columns328_432 columns328_448))))) (join (join (join (join columns328_464 (join columns328_480 columns328_496)) (join (join columns328_512 columns328_528) (join columns328_544 columns328_560))) (join (join (join columns328_576 columns328_592) (join columns328_608 columns328_624)) (join (join columns328_640 columns328_656) (join columns328_672 columns328_688)))) (join (join (join columns328_704 (join columns328_720 columns328_736)) (join (join columns328_752 columns328_768) (join columns328_784 columns328_800))) (join (join (join columns328_816 columns328_832) (join columns328_848 columns328_864)) (join (join columns328_880 columns328_896) (join columns328_912 columns328_928)))))) (join (join (join (join (join columns328_944 (join columns328_960 columns328_976)) (join (join columns328_992 columns328_1008) (join columns328_1024 columns328_1040))) (join (join (join columns328_1056 columns328_1072) (join columns328_1088 columns328_1104)) (join (join columns328_1120 columns328_1136) (join columns328_1152 columns328_1168)))) (join (join (join columns328_1184 (join columns328_1200 columns328_1216)) (join (join columns328_1232 columns328_1248) (join columns328_1264 columns328_1280))) (join (join (join columns328_1296 columns328_1312) (join columns328_1328 columns328_1344)) (join (join columns328_1360 columns328_1376) (join columns328_1392 columns328_1408))))) (join (join (join (join columns328_1424 (join columns328_1440 columns328_1456)) (join (join columns328_1472 columns328_1488) (join columns328_1504 columns328_1520))) (join (join (join columns328_1536 columns328_1552) (join columns328_1568 columns328_1584)) (join (join columns328_1600 columns328_1616) (join columns328_1632 columns328_1648)))) (join (join (join columns328_1664 (join columns328_1680 columns328_1696)) (join (join columns328_1712 columns328_1728) (join columns328_1744 columns328_1760))) (join (join (join columns328_1776 columns328_1792) (join columns328_1808 columns328_1824)) (join (join columns328_1840 columns328_1856) (join columns328_1872 columns328_1888)))))))
+theorem checked328_0 : Segment (fun i => inspect328 i = true) 0 16 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_16 : Segment (fun i => inspect328 i = true) 16 32 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_32 : Segment (fun i => inspect328 i = true) 32 48 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_48 : Segment (fun i => inspect328 i = true) 48 64 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_64 : Segment (fun i => inspect328 i = true) 64 80 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_80 : Segment (fun i => inspect328 i = true) 80 96 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_96 : Segment (fun i => inspect328 i = true) 96 112 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_112 : Segment (fun i => inspect328 i = true) 112 128 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_128 : Segment (fun i => inspect328 i = true) 128 144 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_144 : Segment (fun i => inspect328 i = true) 144 160 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_160 : Segment (fun i => inspect328 i = true) 160 176 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_176 : Segment (fun i => inspect328 i = true) 176 192 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_192 : Segment (fun i => inspect328 i = true) 192 208 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_208 : Segment (fun i => inspect328 i = true) 208 224 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_224 : Segment (fun i => inspect328 i = true) 224 240 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_240 : Segment (fun i => inspect328 i = true) 240 256 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_256 : Segment (fun i => inspect328 i = true) 256 272 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_272 : Segment (fun i => inspect328 i = true) 272 288 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_288 : Segment (fun i => inspect328 i = true) 288 304 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_304 : Segment (fun i => inspect328 i = true) 304 320 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_320 : Segment (fun i => inspect328 i = true) 320 336 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_336 : Segment (fun i => inspect328 i = true) 336 352 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_352 : Segment (fun i => inspect328 i = true) 352 368 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_368 : Segment (fun i => inspect328 i = true) 368 384 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_384 : Segment (fun i => inspect328 i = true) 384 400 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_400 : Segment (fun i => inspect328 i = true) 400 416 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_416 : Segment (fun i => inspect328 i = true) 416 432 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_432 : Segment (fun i => inspect328 i = true) 432 448 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_448 : Segment (fun i => inspect328 i = true) 448 464 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_464 : Segment (fun i => inspect328 i = true) 464 480 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_480 : Segment (fun i => inspect328 i = true) 480 496 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_496 : Segment (fun i => inspect328 i = true) 496 512 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_512 : Segment (fun i => inspect328 i = true) 512 528 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_528 : Segment (fun i => inspect328 i = true) 528 544 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_544 : Segment (fun i => inspect328 i = true) 544 560 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_560 : Segment (fun i => inspect328 i = true) 560 576 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_576 : Segment (fun i => inspect328 i = true) 576 592 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_592 : Segment (fun i => inspect328 i = true) 592 608 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_608 : Segment (fun i => inspect328 i = true) 608 624 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_624 : Segment (fun i => inspect328 i = true) 624 640 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_640 : Segment (fun i => inspect328 i = true) 640 656 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_656 : Segment (fun i => inspect328 i = true) 656 672 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_672 : Segment (fun i => inspect328 i = true) 672 688 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_688 : Segment (fun i => inspect328 i = true) 688 704 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_704 : Segment (fun i => inspect328 i = true) 704 720 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_720 : Segment (fun i => inspect328 i = true) 720 736 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_736 : Segment (fun i => inspect328 i = true) 736 752 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_752 : Segment (fun i => inspect328 i = true) 752 768 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_768 : Segment (fun i => inspect328 i = true) 768 784 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_784 : Segment (fun i => inspect328 i = true) 784 800 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_800 : Segment (fun i => inspect328 i = true) 800 816 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_816 : Segment (fun i => inspect328 i = true) 816 832 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_832 : Segment (fun i => inspect328 i = true) 832 848 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_848 : Segment (fun i => inspect328 i = true) 848 864 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_864 : Segment (fun i => inspect328 i = true) 864 880 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_880 : Segment (fun i => inspect328 i = true) 880 896 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_896 : Segment (fun i => inspect328 i = true) 896 912 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_912 : Segment (fun i => inspect328 i = true) 912 928 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_928 : Segment (fun i => inspect328 i = true) 928 944 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_944 : Segment (fun i => inspect328 i = true) 944 960 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_960 : Segment (fun i => inspect328 i = true) 960 976 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_976 : Segment (fun i => inspect328 i = true) 976 992 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_992 : Segment (fun i => inspect328 i = true) 992 1008 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1008 : Segment (fun i => inspect328 i = true) 1008 1024 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1024 : Segment (fun i => inspect328 i = true) 1024 1040 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1040 : Segment (fun i => inspect328 i = true) 1040 1056 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1056 : Segment (fun i => inspect328 i = true) 1056 1072 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1072 : Segment (fun i => inspect328 i = true) 1072 1088 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1088 : Segment (fun i => inspect328 i = true) 1088 1104 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1104 : Segment (fun i => inspect328 i = true) 1104 1120 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1120 : Segment (fun i => inspect328 i = true) 1120 1136 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1136 : Segment (fun i => inspect328 i = true) 1136 1152 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1152 : Segment (fun i => inspect328 i = true) 1152 1168 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1168 : Segment (fun i => inspect328 i = true) 1168 1184 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1184 : Segment (fun i => inspect328 i = true) 1184 1200 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1200 : Segment (fun i => inspect328 i = true) 1200 1216 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1216 : Segment (fun i => inspect328 i = true) 1216 1232 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1232 : Segment (fun i => inspect328 i = true) 1232 1248 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1248 : Segment (fun i => inspect328 i = true) 1248 1264 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1264 : Segment (fun i => inspect328 i = true) 1264 1280 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1280 : Segment (fun i => inspect328 i = true) 1280 1296 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1296 : Segment (fun i => inspect328 i = true) 1296 1312 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1312 : Segment (fun i => inspect328 i = true) 1312 1328 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1328 : Segment (fun i => inspect328 i = true) 1328 1344 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1344 : Segment (fun i => inspect328 i = true) 1344 1360 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1360 : Segment (fun i => inspect328 i = true) 1360 1376 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1376 : Segment (fun i => inspect328 i = true) 1376 1392 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1392 : Segment (fun i => inspect328 i = true) 1392 1408 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1408 : Segment (fun i => inspect328 i = true) 1408 1424 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1424 : Segment (fun i => inspect328 i = true) 1424 1440 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1440 : Segment (fun i => inspect328 i = true) 1440 1456 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1456 : Segment (fun i => inspect328 i = true) 1456 1472 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1472 : Segment (fun i => inspect328 i = true) 1472 1488 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1488 : Segment (fun i => inspect328 i = true) 1488 1504 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1504 : Segment (fun i => inspect328 i = true) 1504 1520 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1520 : Segment (fun i => inspect328 i = true) 1520 1536 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1536 : Segment (fun i => inspect328 i = true) 1536 1552 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1552 : Segment (fun i => inspect328 i = true) 1552 1568 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1568 : Segment (fun i => inspect328 i = true) 1568 1584 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1584 : Segment (fun i => inspect328 i = true) 1584 1600 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1600 : Segment (fun i => inspect328 i = true) 1600 1616 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1616 : Segment (fun i => inspect328 i = true) 1616 1632 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1632 : Segment (fun i => inspect328 i = true) 1632 1648 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1648 : Segment (fun i => inspect328 i = true) 1648 1664 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1664 : Segment (fun i => inspect328 i = true) 1664 1680 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1680 : Segment (fun i => inspect328 i = true) 1680 1696 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1696 : Segment (fun i => inspect328 i = true) 1696 1712 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1712 : Segment (fun i => inspect328 i = true) 1712 1728 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1728 : Segment (fun i => inspect328 i = true) 1728 1744 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1744 : Segment (fun i => inspect328 i = true) 1744 1760 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1760 : Segment (fun i => inspect328 i = true) 1760 1776 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1776 : Segment (fun i => inspect328 i = true) 1776 1792 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1792 : Segment (fun i => inspect328 i = true) 1792 1808 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1808 : Segment (fun i => inspect328 i = true) 1808 1824 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1824 : Segment (fun i => inspect328 i = true) 1824 1840 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1840 : Segment (fun i => inspect328 i = true) 1840 1856 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1856 : Segment (fun i => inspect328 i = true) 1856 1872 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1872 : Segment (fun i => inspect328 i = true) 1872 1888 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328_1888 : Segment (fun i => inspect328 i = true) 1888 1897 :=
+  interval (f := inspect328) (by decide +kernel)
+theorem checked328 : Segment (fun i => inspect328 i = true) 0 1897 :=
+  (join (join (join (join (join (join checked328_0 (join checked328_16 checked328_32)) (join (join checked328_48 checked328_64) (join checked328_80 checked328_96))) (join (join checked328_112 (join checked328_128 checked328_144)) (join (join checked328_160 checked328_176) (join checked328_192 checked328_208)))) (join (join (join checked328_224 (join checked328_240 checked328_256)) (join (join checked328_272 checked328_288) (join checked328_304 checked328_320))) (join (join (join checked328_336 checked328_352) (join checked328_368 checked328_384)) (join (join checked328_400 checked328_416) (join checked328_432 checked328_448))))) (join (join (join (join checked328_464 (join checked328_480 checked328_496)) (join (join checked328_512 checked328_528) (join checked328_544 checked328_560))) (join (join (join checked328_576 checked328_592) (join checked328_608 checked328_624)) (join (join checked328_640 checked328_656) (join checked328_672 checked328_688)))) (join (join (join checked328_704 (join checked328_720 checked328_736)) (join (join checked328_752 checked328_768) (join checked328_784 checked328_800))) (join (join (join checked328_816 checked328_832) (join checked328_848 checked328_864)) (join (join checked328_880 checked328_896) (join checked328_912 checked328_928)))))) (join (join (join (join (join checked328_944 (join checked328_960 checked328_976)) (join (join checked328_992 checked328_1008) (join checked328_1024 checked328_1040))) (join (join (join checked328_1056 checked328_1072) (join checked328_1088 checked328_1104)) (join (join checked328_1120 checked328_1136) (join checked328_1152 checked328_1168)))) (join (join (join checked328_1184 (join checked328_1200 checked328_1216)) (join (join checked328_1232 checked328_1248) (join checked328_1264 checked328_1280))) (join (join (join checked328_1296 checked328_1312) (join checked328_1328 checked328_1344)) (join (join checked328_1360 checked328_1376) (join checked328_1392 checked328_1408))))) (join (join (join (join checked328_1424 (join checked328_1440 checked328_1456)) (join (join checked328_1472 checked328_1488) (join checked328_1504 checked328_1520))) (join (join (join checked328_1536 checked328_1552) (join checked328_1568 checked328_1584)) (join (join checked328_1600 checked328_1616) (join checked328_1632 checked328_1648)))) (join (join (join checked328_1664 (join checked328_1680 checked328_1696)) (join (join checked328_1712 checked328_1728) (join checked328_1744 checked328_1760))) (join (join (join checked328_1776 checked328_1792) (join checked328_1808 checked328_1824)) (join (join checked328_1840 checked328_1856) (join checked328_1872 checked328_1888)))))))
 end Erdos128.Cert9

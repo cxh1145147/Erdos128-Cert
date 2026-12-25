@@ -65,16 +65,10 @@ def emit(name, s, *, check_only=False, close=True):
 
 def catalogue(write):
     """A witness for each independent one-vertex extension, in catalogue order."""
-    out = header('Classification')
+    out = header('Core')
     for n in range(9):
         masks = [matrix(n,g) for g in graphs(n)]
-        out += f'def cat{n} : Catalogue := ⟨{len(masks)}, get 64 {pack(masks,64)}⟩\n'
-    out += """
-theorem cover0 : Covers 0 cat0 := by
-  intro _ _
-  exact ⟨⟨0, by decide⟩, .refl _, fun i => Fin.elim0 i⟩
-
-"""
+        out += f'noncomputable def cat{n} : Catalogue := ⟨{len(masks)}, get 64 {pack(masks,64)}⟩\n'
     for n in range(8):
         ext = []
         for g in graphs(n):
@@ -90,13 +84,13 @@ theorem cover0 : Covers 0 cat0 := by
                     row.append(perm(orders(n+1)[a].tolist()) + (graphs(n+1).index(images[a]) << 48))
             ext.append(pack(row, 60))
         # Group a small number of incoming representatives per reduction.
-        out += f'def wit{n} (i : Nat) := get 60 (get {60<<n} {pack(ext,60<<n)} i)\n'
+        out += f'noncomputable def wit{n} (i : Nat) := get 60 (get {60<<n} {pack(ext,60<<n)} i)\n'
         if n==7:
             for i in range(0,107,5):
                 m=min(5,107-i)
                 out += f'theorem ext{i} : ∀ j : Fin {m}, ∀ s : Fin 128, checkExt 7 cat7 cat8 wit7 ({i}+j.val) s = true := by decide +kernel\n'
-        out += f'theorem cover{n+1} : Covers {n+1} cat{n+1} := by\n'
-        out += f'  apply step (by decide) cover{n} wit{n}\n'
+        out += (f'theorem extensions{n} : ∀ i : Fin cat{n}.size, ∀ s : Fin (2^{n}), '
+                f'checkExt {n} cat{n} cat{n+1} wit{n} i s = true := by\n')
         if n<7:
             out += '  decide +kernel\n\n'
         else:
@@ -201,21 +195,21 @@ def hash_index(r,g):
 
 
 def setup(write):
-    out=header("Roots")
+    out=header("Structures")
     for r in (0,2,4,6):
         k=(8-r)//2
         masks=[matrix(r,g) for g in graphs(r)]
         denom=next(i for i in range(1,10000) if len(set(a%i for a in masks))==len(masks))
         look=sum(i<<(8*(a%denom)) for i,a in enumerate(masks))
         key,modulus=KEYS[r]
-        out+=f'def sh{r} : Shape := ⟨{len(masks)}, {literal(pack(masks,64))}, {literal(pack(key,12))}, {modulus}, {literal(look)}, {denom}⟩\n'
+        out+=f'noncomputable def sh{r} : Shape := ⟨{len(masks)}, {literal(pack(masks,64))}, {literal(pack(key,12))}, {modulus}, {literal(look)}, {denom}⟩\n'
         perms=sorted([perm(p) for p in permutations(range(r))],key=lambda p:p%(1<<24))
         autos = ['[' + ','.join(str(perm(p)) for p in auto_orders(r, g)) + ']'
                  for g in graphs(r)]
         var = 'i' if r else '_'
-        out+=f'def rt{r} : Roots {r} := ⟨get 48 {literal(pack(perms,48))}, fun {var} => {tree(autos)}⟩\n'
+        out+=f'noncomputable def rt{r} : Roots {r} := ⟨get 48 {literal(pack(perms,48))}, fun {var} => {tree(autos)}⟩\n'
         words=list(map(perm,slots(r)))
-        out+=f'def tl{r} : Tiles {r} {k} := ⟨{len(words)}, get 48 {literal(pack(words,48))}⟩\n'
+        out+=f'noncomputable def tl{r} : Tiles {r} {k} := ⟨{len(words)}, get 48 {literal(pack(words,48))}⟩\n'
         out+=f'theorem tile{r} : tl{r}.valid = true := by decide +kernel\n'
         out+=f'theorem order{r} : rt{r}.ok = true := by decide +kernel\n'
         for i in range(len(masks)):
@@ -250,7 +244,7 @@ def plist(r):
 
 def lane_tables(write):
     """Each 16-bit lane holds one transformed vertex contribution."""
-    out = header("Layout", "Lanes")
+    out = header("Layout", "Lookup")
     for r in range(0, 8, 2):
         k = (8-r)//2
         key, _ = KEYS[r]
@@ -265,7 +259,7 @@ def lane_tables(write):
                     row.append(pack([key[x*k+d] for x in images], 16))
             rows.append(f'(get {width} {literal(pack(row,width))})')
         var = 'i' if r else '_'
-        out += f'def lanes{r} : Lanes := fun {var} => {tree(rows)}\n'
+        out += f'noncomputable def lanes{r} : Lanes := fun {var} => {tree(rows)}\n'
         for i in range(len(rows)):
             out += f'theorem lane{r}_{i} : laneCheck rt{r} sh{r} {k} lanes{r} {i} = true := by decide +kernel\n'
         out += f'theorem table{r} : LaneSpec rt{r} sh{r} {k} lanes{r} := by\n  intro i\n'
@@ -366,7 +360,7 @@ def numeric(write, l, result):
             cv=','.join('⟨'+','.join(map(str,t))+'⟩' for t in cuts)
             out+=f'def {prefix} : Block := ⟨{d}, {literal(hash_index(r,g))}, {prefix}f, ({matrix_fn}), {low}, {high}, [{cv}]⟩\n'
         var = 'i' if r else '_'
-        out+=f'def test{l}_{r} : Test {r} {k} := ⟨sh{r}, fun {var} => {tree(names,boolean=True)}⟩\n'
+        out+=f'noncomputable def test{l}_{r} : Test {r} {k} := ⟨sh{r}, fun {var} => {tree(names,boolean=True)}⟩\n'
         out+=f'theorem ok{l}_{r} : test{l}_{r}.ok = true := test{l}_{r}.ok_of_fast (by decide +kernel)\n'
     write(f'Data{l}',out)
 
@@ -459,7 +453,7 @@ def traces(write):
                 counts[j, r] = row
                 entries = literal(pack(row, 32))
                 mult = literal(pack(row.values(), 16))
-                out += f'def entries{j}_{r} : Stream := ⟨{len(row)}, {entries}, {mult}⟩\n'
+                out += f'noncomputable def entries{j}_{r} : Stream := ⟨{len(row)}, {entries}, {mult}⟩\n'
                 # Hide the bulky witnesses behind the shared theorem. Otherwise
                 # implicit arguments copy both integers into every slice proof.
                 out += (f'theorem verified{j}_{r} : ∃ w u, verify tl{r} rt{r} sh{r} lanes{r} '
@@ -481,7 +475,7 @@ def balance(leaves):
 
 def sliced(write, l, h):
     out=header("Shared","Finish",f"Data{l}")
-    out+=f'def c{l} : Four := ⟨'+', '.join(f'test{l}_{r}.blocks' for r in range(0,8,2))+'⟩\n'
+    out+=f'noncomputable def c{l} : Four := ⟨'+', '.join(f'test{l}_{r}.blocks' for r in range(0,8,2))+'⟩\n'
     out+=f'theorem good{l} : c{l}.Valid := ⟨'+', '.join(f'ok{l}_{r}' for r in range(0,8,2))+'⟩\n'
     predicate = f'Negative c{l} {NUM} {DEN} {l} {h}'
     for j in range(410):

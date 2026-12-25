@@ -102,7 +102,6 @@ lemma place_hit (P : Roots r) (T : Test r k) (ok : T.ok = true)
       lanes_spec ht hr hk g hl u y (fun _ => Nat.mod_lt _ (by decide)) i b]
   exact congrArg₂ (· + ·) (hxy _ _).1 (hxy _ _).2
 
-
 theorem replay {P : Roots r} (ok : P.ok = true) {T : Test r k}
     (ha : acts P T.shape) {t : Tiles r k} (ht : t.valid = true)
     {A : Lanes} (table : LaneSpec P T.shape k A)
@@ -139,7 +138,7 @@ theorem replay {P : Roots r} (ok : P.ok = true) {T : Test r k}
     rw [Fintype.card_fin]
     unfold U
     rw [← e]
-    exact List.length_filter_le _ _ |>.trans (by simp)
+    exact List.length_filter_le _ _ |>.trans (by simp [fact_eq])
   have eq : ∑ a : I, 1 <<< (16*loc a) = V.counts := by
     rw [← he,Fintype.sum_sigma]
     simp only [tally,places,force_eq,total_eq]

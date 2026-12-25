@@ -14,5 +14,4 @@ theorem laneAll3_0 : Segment (fun i => laneCheck rt3 sh3 3 lanes3 i = true) 0 3 
   (join (single lane3_0) (join (single lane3_1) (single lane3_2)))
 theorem laneAll3 : Segment (fun i => laneCheck rt3 sh3 3 lanes3 i = true) 0 3 :=
   laneAll3_0
-theorem table3 : LaneSpec rt3 sh3 3 lanes3 := fun i => laneAll3 i (Nat.zero_le _) i.isLt
 end Erdos128.Cert9

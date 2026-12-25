@@ -53,6 +53,19 @@ This repository was developed under author direction (`Cui Xinghui`) using a mul
 
 ## Verification
 
+The numerical certificate modules import only Lean's `Init` and other numerical modules. Generated lookups are `noncomputable` so the kernel can reduce them without storing compiler code. The order-eight columns share their stream witnesses in `Cert9.Hosts8`. The graph proofs enter through `Cert.Finish` and `Cert9.Bridge` at the slice boundary.
+
+For a smaller check, run these commands from `lean/`. The two pilot slices cover both order-nine layouts. The third target exercises the order-eight bridge.
+
+```bash
+lake build Erdos128.Pilot43 Erdos128.Cert9.O8Slice221
+lake env lean AuditPilot43.lean
+lake env leanchecker Erdos128.Cert9.Data291R7
+lake env leanchecker Erdos128.Cert9.Checks291
+```
+
+The staged [Linux build](scripts/build_bound43_linux.sh) checks the loaded module names of representative numerical imports and fails if any load Mathlib. The historical measurements below refer to the earlier verification baseline.
+
 The immutable **Lean verification baseline** commit is `b050d6d1e06f29f0ca1f4b33fb111ebfef65c120` (zero Lean source diff relative to the subsequent manuscript commit; complete verbatim axiom audit in [`docs/bound43_audit_axioms.txt`](docs/bound43_audit_axioms.txt) and 448-file LF SHA-256 manifest in [`docs/bound43_source_manifest.sha256`](docs/bound43_source_manifest.sha256)).
 
 [`Bound43.lean`](lean/Erdos128/Bound43.lean) assembles all 39 closed bands (54,652 kernel-checked host columns). [`Bound5_211.lean`](lean/Erdos128/Bound5_211.lean) and [`Bound42.lean`](lean/Erdos128/Bound42.lean) derive the earlier `5/211` and `1/42` exports by monotonicity (`bound_43 → bound_5_211 → bound_42`). See [docs/phase5_bound43_report.md](docs/phase5_bound43_report.md) for the full native Linux build, axiom audit (222,421 declarations / 207,136 theorems across 444 `Erdos128` modules), and 6-core per-module standalone `leanchecker` replay measurements (all 443 non-umbrella modules passed — 438 declaration-introducing plus 5 declaration-free import aggregators — peak single-module RSS `2.96 GiB`).
@@ -64,7 +77,7 @@ taskset -c 0-5 env LEAN_NUM_THREADS=6 lake build Erdos128
 lake env lean AuditAxioms.lean
 cd ..
 
-# 2. Parallel per-module standalone leanchecker replay across all 443 non-umbrella modules
+# 2. Parallel per-module standalone leanchecker replay across the import closure
 python3 scripts/replay_bound43_parallel.py --workers 6 --log-file docs/replay_bound43.tsv
 
 # 3. Python solver-free certificate, exporter, and test-suite checks (from repo root; requires numpy and scipy)
@@ -73,4 +86,4 @@ python3 -B -m python.erdos128_sdp.export_lean9 --all --check
 python3 -B -m unittest python.erdos128_sdp.test_sdp python.erdos128_sdp.test_root5 python.erdos128_sdp.test_cover43
 ```
 
-On Windows, `scripts/verify_all.ps1` runs the frozen `Spec.lean` LF SHA-256 check, comment-stripped forbidden-token scan across all 448 Lean files (8 forbidden tokens), `lake build Erdos128`, and `AuditAxioms.lean` (with optional `-FreshReplay` and `-IncludePythonChecks`).
+On Windows, `scripts/verify_all.ps1` runs the frozen `Spec.lean` LF SHA-256 check, comment-stripped forbidden-token scan across all project Lean files (8 forbidden tokens), `lake build Erdos128`, and `AuditAxioms.lean` (with optional `-FreshReplay` and `-IncludePythonChecks`).
