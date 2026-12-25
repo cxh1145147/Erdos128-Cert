@@ -28,8 +28,8 @@ theorem unpack_code (i e f a b : Nat) (he : e < 2) (hf : f < 2)
   norm_num
   omega
 
-lemma Block.symm {b : Block} (ok : b.ok k = true) (l h e a d : Nat) :
-    b.value l h e a d = b.value l h e d a := by
+lemma Block.symm {b : Block} (ok : b.ok k = true) (num den l h e a d : Nat) :
+    b.value num den l h e a d = b.value num den l h e d a := by
   simp only [Block.ok,Bool.and_eq_true,decide_eq_true_eq] at ok
   have h1 := ok.1.1.1.1
   have h2 := ok.1.1.1.2
@@ -47,45 +47,45 @@ lemma Block.symm {b : Block} (ok : b.ok k = true) (l h e a d : Nat) :
     unfold Cut.eval
     ring
 
-lemma Block.ignore {b : Block} (ok : b.ok k = true) (hk : k ≠ 1) (l h e a d : Nat) :
-    b.value l h e a d = b.value l h 0 a d := by
+lemma Block.ignore {b : Block} (ok : b.ok k = true) (hk : k ≠ 1) (num den l h e a d : Nat) :
+    b.value num den l h e a d = b.value num den l h 0 a d := by
   simp only [Block.ok,Bool.and_eq_true,Bool.or_eq_true,beq_iff_eq,
     List.isEmpty_iff,hk,false_or] at ok
   obtain ⟨⟨h1,h2⟩,h3⟩ := ok.2
   simp [Block.value,Block.lin,h1,h2,h3]
 
-def entry (T : Test r k) (l h c : Nat) : Int :=
+def entry (T : Test r k) (num den l h c : Nat) : Int :=
   force (Nat.mod (indexOf c) T.shape.count) fun i =>
     let b := T.blocks i
     let x := aOf c
     let y := bOf c
     if eOf c == fOf c then
-      2 * b.value l h (eOf c) x y
-    else b.value l h (eOf c) x y + b.value l h (fOf c) y x
+      2 * b.value num den l h (eOf c) x y
+    else b.value num den l h (eOf c) x y + b.value num den l h (fOf c) y x
 
-lemma entry_code (T : Test r k) (ok : T.ok = true) (l h i e f a b : Nat)
+lemma entry_code (T : Test r k) (ok : T.ok = true) (num den l h i e f a b : Nat)
     (hi : i < T.shape.count) (he : e < 2) (hf : f < 2)
     (ha : a < 4096) (hb : b < 4096) :
-    entry T l h (code i e f a b) =
-      (T.blocks i).value l h e a b + (T.blocks i).value l h f b a := by
+    entry T num den l h (code i e f a b) =
+      (T.blocks i).value num den l h e a b + (T.blocks i).value num den l h f b a := by
   obtain ⟨h1,h2,h3,h4,h5⟩ := unpack_code i e f a b he hf ha hb
   simp only [entry,force_eq,modN,Nat.mod_eq_of_lt hi,h1,h2,h3,h4,h5,beq_iff_eq]
   split
   · subst f
     have hz := all_at (Bool.and_eq_true_iff.mp ok).2 ⟨_,hi⟩
-    rw [two_mul,Block.symm hz l h e b a]
+    rw [two_mul,Block.symm hz num den l h e b a]
   · rfl
 
 
-lemma entry_ordered (T : Test r k) (ok : T.ok = true) (l h i e f a b : Nat)
+lemma entry_ordered (T : Test r k) (ok : T.ok = true) (num den l h i e f a b : Nat)
     (hi : i < T.shape.count) (he : e < 2) (hf : f < 2)
     (ha : a < 4096) (hb : b < 4096) :
-    entry T l h (ordered i e f a b) =
-      (T.blocks i).value l h e a b + (T.blocks i).value l h f b a := by
+    entry T num den l h (ordered i e f a b) =
+      (T.blocks i).value num den l h e a b + (T.blocks i).value num den l h f b a := by
   unfold ordered
   split
-  · exact entry_code T ok l h i e f a b hi he hf ha hb
-  · rw [entry_code T ok l h i f e b a hi hf he hb ha,add_comm]
+  · exact entry_code T ok num den l h i e f a b hi he hf ha hb
+  · rw [entry_code T ok num den l h i f e b a hi hf he hb ha,add_comm]
 
 def scan (f : Nat → Int) (V : Stream) : Int :=
   ∑ j ∈ range V.size, (get 16 V.counts j : Int) * f (get 32 V.words j)

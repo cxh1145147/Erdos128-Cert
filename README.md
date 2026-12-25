@@ -28,13 +28,13 @@ Constants are thresholds `c` in the sparse-half bound `e(G[S]) ≤ c·n²`; lowe
 | Sonny ([`gcy-erdos128-phase3-v1-rc10`](https://gocheckyourself.org/reports/gcy-erdos128-phase3-v1-rc10/)) | `0.0253` | Reported public Lean archive |
 | Lluis Eriksson ([`ARR-2026-29E9M584AC9CT82C`](https://airr.science/papers/ARR-2026-29E9M584AC9CT82C/)) | `31/1250 = 0.0248` | Reported exact certificate + partial Lean |
 | Javier Núñez Gallego-Albertos ([`Jotanune/erdos-128-formalization` v2.0.0](https://github.com/Jotanune/erdos-128-formalization/releases/tag/v2.0.0)) | `< 23/1000 = 0.0230` (nonempty graphs; low density `7751/80000 = 0.0968875`) | Reported Lean 4 with `Lean.ofReduceBool` (not pure-kernel) |
-| **`Erdos128-Cert` (this repository)** | **`1/42 ≈ 0.023810`** (and exact `1/50` for `\|E\| ≤ 0.092n²` or `\|E\| ≥ 0.1999n²`) | **All-`n` Lean 4, pure-kernel (`[propext, Classical.choice, Quot.sound]` only)** |
+| **`Erdos128-Cert` (this repository)** | **`5/211 ≈ 0.02369668`** (and exact `1/50` for `\|E\| ≤ 0.092n²` or `\|E\| ≥ 0.1999n²`) | **All-`n` Lean 4, pure-kernel (`[propext, Classical.choice, Quot.sound]` only)** |
 | Erdős conjecture | `1/50 = 0.02` | Open for `0.092n² < \|E\| < 0.1999n²` |
 
 ## Project Status
 
 - **Completed (Lean 4 pure-kernel verified):**
-  - Unconditional all-`n` sparse-half bound `1/42` (`Erdos128.erdos_128_constant_42 : Erdos128RationalBound 1 42`, `Erdos128.bound_42 : SparseHalfBound 1 42`), stitching eight closed order-8 flag-algebra slices over `[0.228, 0.373]`.
+  - Unconditional all-`n` sparse-half bound `5/211` (`Erdos128.erdos_128_constant_5_211`, `Erdos128.bound_5_211`). Fourteen closed order-8 slices cover ordered edge densities in `[0.221, 0.377]`. The outer regimes use the existing `1/43` reductions.
   - Unconditional all-`n` two-sided exact `1/50` density regimes (`Erdos128.exact_density_regimes`: `e(G) ≤ 23/250 · n² = 0.092·n²` via `low_density_exact_50` and `e(G) ≥ 1999/10000 · n² = 0.1999·n²` via `high_density_exact_50`).
   - Double exact `1/50` sharpness for balanced `C5` blow-ups (`blowupC5_exact`, `blowupC5_tight`) and balanced Petersen blow-ups (`blowupPetersen_exact`, `blowupPetersen_tight`), plus constant necessity (`sparseHalf_constant_necessary`).
 - **Exploratory Python evidence (not formalized in Lean):**
@@ -51,10 +51,10 @@ This repository was developed under author direction (`Cui Xinghui`) using a mul
 
 ## Verification
 
-The all-`n` bound at `1/42` is exported as `Erdos128.erdos_128_constant_42` in
-[`Bound42.lean`](lean/Erdos128/Bound42.lean). The eight middle-density certificates
-are checked in Lean. See the [Phase 3.3 report](docs/phase3_bound42_report.md)
-for the proof structure, timings and audit. The conjectured threshold remains `1/50`.
+[`Bound5_211.lean`](lean/Erdos128/Bound5_211.lean) assembles the 5,740 kernel-checked
+columns. [`Bound42.lean`](lean/Erdos128/Bound42.lean) derives the earlier `1/42`
+exports by monotonicity. The [Route B verification report](docs/phase4_bound5_211_report.md)
+records the proof structure, timings, memory use and audit. The conjectured threshold remains `1/50`.
 
 ```powershell
 pwsh -File scripts/verify_all.ps1                         # LF SHA-256, comment-stripped forbidden-token scan, lake build, AuditAxioms

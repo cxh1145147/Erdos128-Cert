@@ -43,6 +43,12 @@ theorem middle_42 (h : MiddleBound 1 42 228 373) : SparseHalfBound 1 42 :=
 theorem middle_43 (h : MiddleBound 1 43 221 377) : SparseHalfBound 1 43 :=
   sparseHalfBound_of_middle low_density_43 high_density_43 reduction_43 h
 
+theorem middle_5_211 (h : MiddleBound 5 211 221 377) : SparseHalfBound 5 211 :=
+  sparseHalfBound_of_middle
+    (fun G ht he => (low_density_43 G ht he).mono (by decide) (by decide))
+    (fun G ht he => (high_density_43 G ht he).mono (by decide) (by decide))
+    (fun G _ ht bad => reduction_43 G ht fun hg => bad (hg.mono (by decide) (by decide))) h
+
 theorem middle_23_1000 (h : MiddleBound 23 1000 218 379) : SparseHalfBound 23 1000 :=
   sparseHalfBound_of_middle low_density_23_1000 high_density_23_1000 reduction_23_1000 h
 

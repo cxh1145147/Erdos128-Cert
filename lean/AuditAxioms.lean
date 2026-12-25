@@ -250,23 +250,47 @@ import Erdos128
 #check Erdos128.middle_50_strict
 #print axioms Erdos128.middle_50_strict
 
-/- All eight closed bands, their assembly and the auxiliary audits. -/
-#check Erdos128.slice_228
-#print axioms Erdos128.slice_228
-#check Erdos128.slice_280
-#print axioms Erdos128.slice_280
-#check Erdos128.slice_300
-#print axioms Erdos128.slice_300
+/- Monotonicity, all fourteen closed bands, their assembly and graph interfaces. -/
+#check Erdos128.Good.mono
+#print axioms Erdos128.Good.mono
+#check Erdos128.SparseHalfBound.mono
+#print axioms Erdos128.SparseHalfBound.mono
+#check Erdos128.middle_5_211
+#print axioms Erdos128.middle_5_211
+#check Erdos128.slice_221
+#print axioms Erdos128.slice_221
+#check Erdos128.slice_270
+#print axioms Erdos128.slice_270
+#check Erdos128.slice_285
+#print axioms Erdos128.slice_285
+#check Erdos128.slice_292
+#print axioms Erdos128.slice_292
+#check Erdos128.slice_297
+#print axioms Erdos128.slice_297
+#check Erdos128.slice_301
+#print axioms Erdos128.slice_301
+#check Erdos128.slice_305
+#print axioms Erdos128.slice_305
 #check Erdos128.slice_310
 #print axioms Erdos128.slice_310
-#check Erdos128.slice_320
-#print axioms Erdos128.slice_320
+#check Erdos128.slice_315
+#print axioms Erdos128.slice_315
+#check Erdos128.slice_322
+#print axioms Erdos128.slice_322
 #check Erdos128.slice_330
 #print axioms Erdos128.slice_330
 #check Erdos128.slice_340
 #print axioms Erdos128.slice_340
-#check Erdos128.slice_350
-#print axioms Erdos128.slice_350
+#check Erdos128.slice_352
+#print axioms Erdos128.slice_352
+#check Erdos128.slice_370
+#print axioms Erdos128.slice_370
+#check Erdos128.middle_bound_5_211
+#print axioms Erdos128.middle_bound_5_211
+#check Erdos128.bound_5_211
+#print axioms Erdos128.bound_5_211
+#check Erdos128.erdos_128_constant_5_211
+#print axioms Erdos128.erdos_128_constant_5_211
 #check Erdos128.middle_bound_42
 #print axioms Erdos128.middle_bound_42
 #check Erdos128.bound_42
@@ -279,11 +303,14 @@ import Erdos128
 #print axioms Erdos128.Cert.rep8_free
 #check Erdos128.Cert.average
 #print axioms Erdos128.Cert.average
-#check Erdos128.Cert.Five.transport
-#print axioms Erdos128.Cert.Five.transport
+
+/- Changing only the numerator must invalidate this column of the 297 slice. -/
+open Erdos128.Cert in
+example : inspect c297 1 211 297 301 entries0_0 entries0_2 entries0_4 entries0_6 = false := by
+  decide +kernel
 
 /- Select by defining module so private and generated auxiliary theorems
-   are checked as well, even outside the dependency closure of bound_42. -/
+   are checked as well, even outside the dependency closure of bound_5_211. -/
 open Lean in
 run_cmd do
   let hdr := (← getEnv).header

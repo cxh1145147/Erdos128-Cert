@@ -17,7 +17,7 @@ structure Cut where
 def Cut.z (c : Cut) (x : Nat) : Int :=
   ↑(get 5 c.pattern x % (2*c.l+1)) - (c.l : Int)
 
-def Cut.eval (c : Cut) (h e x y : Nat) : Int :=
+def Cut.eval (c : Cut) (num den h e x y : Nat) : Int :=
   let a := c.z x
   let b := c.z y
   let l : Int := c.l
@@ -25,8 +25,8 @@ def Cut.eval (c : Cut) (h e x y : Nat) : Int :=
   let j : Int := c.j
   let t := i*j
   let u := i*i*l*l+j*j*a*b
-  c.weight * (42 * (1000*t*e*(a+l)*(b+l) + h*(u-t*l*(a+b))) -
-    8000 * (t*(l*l+a*b)+u))
+  c.weight * ((den : Int) * (1000*t*e*(a+l)*(b+l) + h*(u-t*l*(a+b))) -
+    8000 * (num : Int) * (t*(l*l+a*b)+u))
 
 structure Block where
   dim : Nat
@@ -39,9 +39,9 @@ structure Block where
 
 def Block.ix (b : Block) (x : Nat) := get 8 b.index x % b.dim
 
-def Block.lin (b : Block) (l h e x y : Nat) : Int :=
+def Block.lin (b : Block) (num den l h e x y : Nat) : Int :=
   (b.lower : Int) * (1000*(e:Int)-l) + (b.upper : Int)*(h-1000*(e:Int)) +
-    (b.cuts.map fun c => c.eval h e x y).sum
+    (b.cuts.map fun c => c.eval num den h e x y).sum
 
 def Block.ok (b : Block) (k : Nat) : Bool :=
   (0 < b.dim) && factorsOK b.dim b.factors &&
@@ -49,25 +49,25 @@ def Block.ok (b : Block) (k : Nat) : Bool :=
   (b.cuts.all fun c => (0 < c.l) && (0 < c.i) && (0 < c.j)) &&
   ((k == 1) || (b.lower == 0 && b.upper == 0 && b.cuts.isEmpty))
 
-def Block.value (b : Block) (l h e a d : Nat) : Int :=
+def Block.value (b : Block) (num den l h e a d : Nat) : Int :=
   let x := b.ix a
   let y := b.ix d
-  (get 128 (b.mat x) y : Int) - bias + b.lin l h e x y
+  (get 128 (b.mat x) y : Int) - bias + b.lin num den l h e x y
 
 lemma Cut.identity (c : Cut) (hl : 0 < c.l) (hi : 0 < c.i) (hj : 0 < c.j)
-    (h e x y : Nat) :
-    (c.eval h e x y : ℚ) = (c.weight : ℚ) * (1000*c.i*c.j*(c.l:ℚ)^2) *
-      splitTerm 1 42 (h/1000) ((c.i:ℚ)/c.j) e ((c.z x:ℚ)/c.l) ((c.z y:ℚ)/c.l) := by
+    (num den h e x y : Nat) :
+    (c.eval num den h e x y : ℚ) = (c.weight : ℚ) * (1000*c.i*c.j*(c.l:ℚ)^2) *
+      splitTerm num den (h/1000) ((c.i:ℚ)/c.j) e ((c.z x:ℚ)/c.l) ((c.z y:ℚ)/c.l) := by
   simp only [Cut.eval, splitTerm]
   push_cast
   field_simp
   ring
 
 variable {V : Type} [Fintype V] (G : SimpleGraph V)
-structure Band (l h : Nat) : Prop where
+structure Band (num den l h : Nat) : Prop where
   low : (l:ℚ) * (Fintype.card V : ℚ)^2 ≤ 2000 * (G.edgeSet.ncard:ℚ)
   high : 2000 * (G.edgeSet.ncard:ℚ) ≤ (h:ℚ) * (Fintype.card V : ℚ)^2
-  bad : ¬ FractionalGood G 1 42
+  bad : ¬ FractionalGood G num den
 
 noncomputable def edge (x y : V) := (decide (G.Adj x y)).toNat
 
@@ -75,11 +75,11 @@ omit [Fintype V] in
 @[simp] lemma edge_cast (x y : V) : (edge G x y : ℚ) = arc G x y := by
   by_cases h : G.Adj x y <;> simp [edge, arc,h]
 
-variable {l h : Nat}
+variable {num den l h : Nat}
 
-lemma cut_sum (H : Band G l h) (c : Cut) (hl : 0 < c.l) (hi : 0 < c.i) (hj : 0 < c.j)
+lemma cut_sum (H : Band G num den l h) (c : Cut) (hl : 0 < c.l) (hi : 0 < c.i) (hj : 0 < c.j)
     (f : V → Nat) :
-    0 ≤ ∑ x, ∑ y, (c.eval h (edge G x y) (f x) (f y) : ℚ) := by
+    0 ≤ ∑ x, ∑ y, (c.eval num den h (edge G x y) (f x) (f y) : ℚ) := by
   have box (x : V) : -1 ≤ (c.z (f x) : ℚ) / c.l ∧ (c.z (f x) : ℚ) / c.l ≤ 1 := by
     have hm := Nat.mod_lt (get 5 c.pattern (f x)) (show 0 < 2*c.l+1 by omega)
     rw [le_div_iff₀ (by positivity), div_le_iff₀ (by positivity),neg_one_mul,one_mul]
@@ -101,29 +101,29 @@ lemma list_sum_nonneg {A B : Type} [Fintype A] (L : List B) (f : B → A → A �
     simp only [List.map_cons,List.sum_cons,Int.cast_add,sum_add_distrib]
     exact add_nonneg (ok b (by simp)) (ih fun a ha => ok a (by simp [ha]))
 
-lemma lin_sum (H : Band G l h) (b : Block)
+lemma lin_sum (H : Band G num den l h) (b : Block)
     (hc : ∀ c ∈ b.cuts, 0 < c.l ∧ 0 < c.i ∧ 0 < c.j) (f : V → Nat) :
-    0 ≤ ∑ x, ∑ y, (b.lin l h (edge G x y) (f x) (f y) : ℚ) := by
+    0 ≤ ∑ x, ∑ y, (b.lin num den l h (edge G x y) (f x) (f y) : ℚ) := by
   unfold Block.lin
   simp only [Int.cast_add,sum_add_distrib]
-  refine add_nonneg ?_ (list_sum_nonneg b.cuts (fun c x y => c.eval h (edge G x y)
+  refine add_nonneg ?_ (list_sum_nonneg b.cuts (fun c x y => c.eval num den h (edge G x y)
     (f x) (f y)) (fun c h' => cut_sum G H c (hc c h').1 (hc c h').2.1 (hc c h').2.2 f))
   simp only [Int.cast_mul, Int.cast_sub, Int.cast_ofNat, Int.cast_natCast, edge_cast,
     ← mul_sum, sum_sub_distrib, sum_const, card_univ, nsmul_eq_mul, arc_sum]
   exact add_nonneg (mul_nonneg (by positivity) (by linarith only [H.low]))
     (mul_nonneg (by positivity) (by linarith only [H.high]))
 
-lemma value_sum (H : Band G l h) {k : Nat} (b : Block) (ok : b.ok k = true)
+lemma value_sum (H : Band G num den l h) {k : Nat} (b : Block) (ok : b.ok k = true)
     (f : (Fin k → V) → Nat) (E : (Fin k → V) → (Fin k → V) → Nat)
     (he : k = 1 → ∀ x y, E (fun _ => x) (fun _ => y) = edge G x y) :
-    0 ≤ ∑ x, ∑ y, (b.value l h (E x y) (f x) (f y) : ℚ) := by
+    0 ≤ ∑ x, ∑ y, (b.value num den l h (E x y) (f x) (f y) : ℚ) := by
   simp only [Block.ok,Bool.and_eq_true,Bool.or_eq_true,beq_iff_eq,decide_eq_true_eq,
     List.all_eq_true,List.isEmpty_iff] at ok
   obtain ⟨⟨⟨⟨hd,hf⟩,hm⟩,hc⟩,hk⟩ := ok
   have hi (x) : b.ix (f x) < b.dim := Nat.mod_lt _ hd
-  have eq (x y) : b.value l h (E x y) (f x) (f y) =
+  have eq (x y) : b.value num den l h (E x y) (f x) (f y) =
       gram b.factors (b.ix (f x)) (b.ix (f y)) +
-        b.lin l h (E x y) (b.ix (f x)) (b.ix (f y)) := by
+        b.lin num den l h (E x y) (b.ix (f x)) (b.ix (f y)) := by
     have e : b.mat (b.ix (f x)) = row b.dim b.factors (b.ix (f x)) :=
       eq_of_beq (all_at hm ⟨_,hi x⟩)
     simp only [Block.value,e,row_spec hf (hi x) (hi y)]

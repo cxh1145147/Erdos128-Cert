@@ -139,23 +139,23 @@ theorem deals {t : Tiles r k} (ok : t.valid = true) : Function.Bijective (deal o
     exact hc.2
 
 theorem tile_sum {t : Tiles r k} (ok : t.valid = true) (T : Test r k)
-    (l h : Nat) (E : Board (Fin 8)) :
-    orbit T l h E = (k.factorial:ℚ)^2 *
+    (num den l h : Nat) (E : Board (Fin 8)) :
+    orbit T num den l h E = (k.factorial:ℚ)^2 *
       ∑ i : Fin t.size, ∑ u : Perm (Fin r),
         let a := Tiles.label ok i
-        ((T.term l h E (R a ∘ u) (X a) (Y a) + T.term l h E (R a ∘ u) (Y a) (X a) : ℤ) : ℚ) := by
+        ((T.term num den l h E (R a ∘ u) (X a) (Y a) + T.term num den l h E (R a ∘ u) (Y a) (X a) : ℤ) : ℚ) := by
   unfold orbit
   rw [← Equiv.sum_comp (Equiv.ofBijective _ (deals ok))]
   simp only [Picks,Fintype.sum_prod_type, mul_sum]
   refine sum_congr rfl fun i _ => sum_congr rfl fun u _ => ?_
   let a := Tiles.label ok i
   have H (x y : Fin k → Fin 8) (p q : Perm (Fin k)) :
-      T.term l h E (R a ∘ u) (x ∘ p) (y ∘ q) = T.term l h E (R a ∘ u) x y := by
+      T.term num den l h E (R a ∘ u) (x ∘ p) (y ∘ q) = T.term num den l h E (R a ∘ u) x y := by
     simp only [Test.term,flag_perm,cross_perm]
   rw [Fintype.sum_bool]
-  change (∑ p, ∑ q, (T.term l h E (R a ∘ u) (Y a ∘ (p : Perm (Fin k)))
+  change (∑ p, ∑ q, (T.term num den l h E (R a ∘ u) (Y a ∘ (p : Perm (Fin k)))
     (X a ∘ (q : Perm (Fin k))) : ℚ)) +
-    (∑ p, ∑ q, (T.term l h E (R a ∘ u) (X a ∘ (p : Perm (Fin k)))
+    (∑ p, ∑ q, (T.term num den l h E (R a ∘ u) (X a ∘ (p : Perm (Fin k)))
     (Y a ∘ (q : Perm (Fin k))) : ℚ)) = _
   simp only [H,sum_const,card_univ,Fintype.card_perm,Fintype.card_fin,nsmul_eq_mul,Int.cast_add]
   unfold a

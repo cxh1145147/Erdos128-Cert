@@ -79,25 +79,25 @@ structure Test (r k : Nat) where
 def Test.ok (t : Test r k) := (0 < t.shape.count) &&
   every t.shape.count (fun i => (t.blocks i).ok k)
 
-def Test.term (t : Test r k) (l h : Nat) (E : Board A) (u : Fin r → A)
+def Test.term (t : Test r k) (num den l h : Nat) (E : Board A) (u : Fin r → A)
     (x y : Fin k → A) : Int :=
   let a := stamp E u
   let i := t.shape.select a
   if a == t.shape.mask i then
-    (t.blocks i).value l h (crossEdge E x y) (flag t.shape E u x) (flag t.shape E u y)
+    (t.blocks i).value num den l h (crossEdge E x y) (flag t.shape E u x) (flag t.shape E u y)
   else 0
 
 noncomputable def board (G : SimpleGraph V) : Board V := fun x y => decide (G.Adj x y)
 
-variable {l h : Nat} [Fintype V] (G : SimpleGraph V)
+variable {num den l h : Nat} [Fintype V] (G : SimpleGraph V)
 
-lemma term_nonneg (H : Band G l h) (t : Test r k) (ok : t.ok = true) :
-    0 ≤ ∑ u : Pos r k → V, (t.term l h (board G) (R u) (X u) (Y u) : ℚ) := by
+lemma term_nonneg (H : Band G num den l h) (t : Test r k) (ok : t.ok = true) :
+    0 ≤ ∑ u : Pos r k → V, (t.term num den l h (board G) (R u) (X u) (Y u) : ℚ) := by
   rw [← (unpack (A:=V) (r:=r) (k:=k)).symm.sum_comp, Fintype.sum_prod_type]
   apply sum_nonneg
   intro u _
   rw [Fintype.sum_prod_type]
-  change 0 ≤ ∑ x, ∑ y, (t.term l h (board G) u x y : ℚ)
+  change 0 ≤ ∑ x, ∑ y, (t.term num den l h (board G) u x y : ℚ)
   let a := stamp (board G) u
   let i := t.shape.select a
   by_cases ha : a = t.shape.mask i
@@ -111,26 +111,26 @@ lemma term_nonneg (H : Band G l h) (t : Test r k) (ok : t.ok = true) :
   · simp [Test.term, show ¬ stamp (board G) u = t.shape.mask
       (t.shape.select (stamp (board G) u)) from ha]
 
-noncomputable def orbit (t : Test r k) (l h : Nat) (E : Board (Fin 8)) : ℚ :=
-  ∑ p : Labels r k, (t.term l h E (R p) (X p) (Y p) : ℚ)
+noncomputable def orbit (t : Test r k) (num den l h : Nat) (E : Board (Fin 8)) : ℚ :=
+  ∑ p : Labels r k, (t.term num den l h E (R p) (X p) (Y p) : ℚ)
 
 def pull (E : Board A) (f : Fin 8 → A) : Board (Fin 8) := fun i j => E (f i) (f j)
 
-lemma orbit_iso (t : Test r k) (l h : Nat) (E : Board (Fin 8)) (e : Perm (Fin 8)) :
-    orbit t l h (pull E e) = orbit t l h E :=
+lemma orbit_iso (t : Test r k) (num den l h : Nat) (E : Board (Fin 8)) (e : Perm (Fin 8)) :
+    orbit t num den l h (pull E e) = orbit t num den l h E :=
   Fintype.sum_equiv (Equiv.equivCongr (Equiv.refl _) e) _ _ fun _ => rfl
 
-theorem sampling (t : Test r k) (l h : Nat) :
-    (∑ f : Fin 8 → V, orbit t l h (pull (board G) f)) =
+theorem sampling (t : Test r k) (num den l h : Nat) :
+    (∑ f : Fin 8 → V, orbit t num den l h (pull (board G) f)) =
       Fintype.card (Labels r k) *
-        ∑ u : Pos r k → V, (t.term l h (board G) (R u) (X u) (Y u) : ℚ) := by
+        ∑ u : Pos r k → V, (t.term num den l h (board G) (R u) (X u) (Y u) : ℚ) := by
   unfold orbit
   rw [sum_comm, ← nsmul_eq_mul, ← card_univ, ← sum_const]
   refine sum_congr rfl fun p _ => ?_
   exact Fintype.sum_equiv (p.symm.arrowCongr (Equiv.refl V)) _ _ fun _ => rfl
 
-lemma orbit_sum_nonneg (H : Band G l h) (t : Test r k) (ok : t.ok = true) :
-    0 ≤ ∑ f : Fin 8 → V, orbit t l h (pull (board G) f) := by
+lemma orbit_sum_nonneg (H : Band G num den l h) (t : Test r k) (ok : t.ok = true) :
+    0 ≤ ∑ f : Fin 8 → V, orbit t num den l h (pull (board G) f) := by
   rw [sampling]
   exact mul_nonneg (by positivity) (term_nonneg G H t ok)
 

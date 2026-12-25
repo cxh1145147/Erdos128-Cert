@@ -1,4 +1,4 @@
-"""Generate the finite inputs to the kernel checks, from the round-two archive.
+"""Generate the order-eight kernel inputs from the Route B 5/211 cover.
 
 Run from the project root with python -B -m python.erdos128_sdp.export_lean --slices all.
 """
@@ -15,9 +15,11 @@ import numpy as np
 
 from .colored_flags import graphs, orders, relabel, pairs
 from .certificate import coefficients, read, require
-from .replay import ROOT, SLICES
+from .route_b_cover import KNOTS, OUT, TARGET
 
 DEST = Path(__file__).resolve().parents[2] / 'lean' / 'Erdos128' / 'Cert'
+SLICES = {str(a): b for a, b in zip(KNOTS, KNOTS[1:])}
+NUM, DEN = TARGET.as_integer_ratio()
 
 
 def pack(xs, w):
@@ -287,11 +289,14 @@ def blocks(engine, data, d):
     from .profile import signed
     lo,hi,target=(F(data[k]) for k in ('lo','hi','target'))
     l,h=[int(x*1000) for x in (lo,hi)]
-    system=engine.system(lo,hi,target,list(range(len(engine.raw))),data['cuts'],[])
+    require(target == TARGET and (lo, hi) == (F(l,1000), F(h,1000)), "wrong band")
+    require(data['original'] and data['ids'] == list(range(len(engine.raw))) and
+            not data['extra'] and all(c[0] == 6 for c in data['cuts']), "wrong cover model")
+    system=engine.system(lo,hi,target,data['ids'],data['cuts'],[])
+    require(engine.verify(system, data['cert']) == data['checked'], 'stale cover statistics')
     cert=scale(data['cert'],d)
     stats=engine.verify(system,cert)
     print(f'{l}..{h} at D={d}, worst of 410 columns {stats["max_coeff"]}', flush=True)
-    require(target == F(1,42) and (lo,hi) == (F(l,1000),F(h,1000)), "wrong band")
     q=[[F(0),F(0),[]] for g in graphs(6)]
     num_types = len(q)
     require(system.start == 2*num_types, 'unexpected density rows')
@@ -310,28 +315,9 @@ def blocks(engine, data, d):
         eta=F(y,1000)
         if b!=1:
             eta=max(F(1,100),eta.limit_denominator(100))
-        zmap=dict(zip(map(int,keys),map(int,z)))
-        def add(i,weight,vec):
-            q[i][2].append((weight,b,eta.numerator,eta.denominator,pack([v+b for v in vec],5)))
         weight=F(w*40320*hi.denominator,1000)
-        if r==6:
-            add(graphs(6).index(g),weight,z)
-        else:
-            # The unused sixth root ranges over every possible extension.
-            # Transport all ordered copies to the canonical 6-root and divide
-            # by the number of orderings used by that canonical block.
-            require(r == 5, 'unsupported split arity')
-            for i,c in enumerate(graphs(6)):
-                n=int((relabel(6,c)==c).sum())
-                M=matrix(6,c)
-                pool=Counter()
-                for p in permutations(range(6)):
-                    if pack([(M>>(8*p[a]+p[b]))&1 for a,b in pairs(5)],1)!=g:
-                        continue
-                    v=tuple(zmap[pack([(int(x)>>a)&1 for a in p[:5]],1)] for x in engine.data[6,c][0])
-                    pool[v]+=1
-                for v,mult in pool.items():
-                    add(i,weight*mult/n,v)
+        q[graphs(6).index(g)][2].append(
+            (weight, b, eta.numerator, eta.denominator, pack(z+b, 5)))
     den=lcm(*(a.denominator for x,y,z in q for a in (x,y,*(t[0] for t in z))))
     # Linear multipliers carry 8! and the GCD normalization of density().
     # The least square clearing residual denominators rescales the whole
@@ -349,6 +335,11 @@ def blocks(engine, data, d):
         result[r,g]=(rows,int(lower*factor**2),int(upper*factor**2),
                      [(int(a*factor**2),*z) for a,*z in cuts])
     expected = coefficients(system,cert)[0][0] * factor**2
+    print(f'{l}: {sum(bool(x[0]) for x in result.values())} blocks, '
+          f'{sum(len(x[0]) for x in result.values())} factors, '
+          f'{sum(len(x[3]) for x in result.values())} cuts, {len(cert["ge"])} scalar rows, '
+          f'max exported coefficient {max(expected)}, margin {float(F(stats["margin"])):.9g}',
+          flush=True)
     return l,h,result,expected
 
 
@@ -361,14 +352,19 @@ def numeric(write, l, result):
             rows,low,high,cuts=result[r,g]
             d=len(flag_types(r,g))
             f=[pack([int(x)+(1<<40) for x in z],128) for z in rows]
-            mat=np.array(rows,dtype=object).reshape(-1,d)
-            gram=mat.T@mat
-            words=[literal(pack([int(x)+(1<<100) for x in row],128)) for row in gram]
+            if rows:
+                mat=np.array(rows,dtype=object)
+                gram=mat.T@mat
+                words=[literal(pack([int(x)+(1<<100) for x in row],128)) for row in gram]
+                matrix_fn = 'fun i => ' + tree(words,boolean=True)
+            else:
+                # Every row is the same packed bias. Lean still checks every digit.
+                matrix_fn = f'fun _ => fastRow {d} [] 0'
             prefix=f'b{l}_{r}_{i}'
             names.append(prefix)
             out+=f'def {prefix}f : List Nat := ['+','.join(map(literal,f))+']\n'
             cv=','.join('⟨'+','.join(map(str,t))+'⟩' for t in cuts)
-            out+=f'def {prefix} : Block := ⟨{d}, {literal(hash_index(r,g))}, {prefix}f, (fun i => {tree(words,boolean=True)}), {low}, {high}, [{cv}]⟩\n'
+            out+=f'def {prefix} : Block := ⟨{d}, {literal(hash_index(r,g))}, {prefix}f, ({matrix_fn}), {low}, {high}, [{cv}]⟩\n'
         var = 'i' if r else '_'
         out+=f'def test{l}_{r} : Test {r} {k} := ⟨sh{r}, fun {var} => {tree(names,boolean=True)}⟩\n'
         out+=f'theorem ok{l}_{r} : test{l}_{r}.ok = true := test{l}_{r}.ok_of_fast (by decide +kernel)\n'
@@ -378,7 +374,7 @@ def numeric(write, l, result):
 def crosscheck(l, h, result, expected, counts):
     """Compare the exported coordinates to the original sparse tensors.
 
-    This also catches errors in five-root transport, rounding units or the
+    This also catches errors in the target, rounding units or the
     permutation multiplicities that could otherwise go unnoticed if both
     sets of column totals happened to stay strictly negative.
     """
@@ -404,8 +400,8 @@ def crosscheck(l, h, result, expected, counts):
             c = (pattern >> (5*y) & 31) - b
             t = i*j
             u = i*i*b*b + j*j*a*c
-            value += weight * (42*(1000*t*e*(a+b)*(c+b) + h*(u-t*b*(a+c)))
-                               - 8000*(t*(b*b+a*c)+u))
+            value += weight * (DEN*(1000*t*e*(a+b)*(c+b) + h*(u-t*b*(a+c)))
+                               - 8000*NUM*(t*(b*b+a*c)+u))
         require(value >= -(1 << 100), 'signed digit too small')
         return value
 
@@ -464,9 +460,11 @@ def traces(write):
                 entries = literal(pack(row, 32))
                 mult = literal(pack(row.values(), 16))
                 out += f'def entries{j}_{r} : Stream := ⟨{len(row)}, {entries}, {mult}⟩\n'
-                out += (f'theorem verified{j}_{r} : verify tl{r} rt{r} sh{r} lanes{r} '
-                        f'(cat8.graph {j}) {literal(w)} {literal(loc)} entries{j}_{r} '
-                        '= true := by decide +kernel\n')
+                # Hide the bulky witnesses behind the shared theorem. Otherwise
+                # implicit arguments copy both integers into every slice proof.
+                out += (f'theorem verified{j}_{r} : ∃ w u, verify tl{r} rt{r} sh{r} lanes{r} '
+                        f'(cat8.graph {j}) w u entries{j}_{r} = true :=\n'
+                        f'  ⟨{literal(w)}, {literal(loc)}, by decide +kernel⟩\n')
             out += '\n'
         write(f'Orbits{s}', out)
     print('Raw events', sum(c.total() for c in counts.values()),
@@ -482,26 +480,24 @@ def balance(leaves):
 
 
 def sliced(write, l, h):
-    out=header("Finish",f"Data{l}")
+    out=header("Shared","Finish",f"Data{l}")
     out+=f'def c{l} : Four := ⟨'+', '.join(f'test{l}_{r}.blocks' for r in range(0,8,2))+'⟩\n'
     out+=f'theorem good{l} : c{l}.Valid := ⟨'+', '.join(f'ok{l}_{r}' for r in range(0,8,2))+'⟩\n'
-    write(f'Test{l}',out)
-    for b in range(6):
-        out=header(f'Test{l}',f'Orbits{b}')
-        for j in range(b,410,6):
-            out+=f'theorem col{l}_{j} : Negative c{l} {l} {h} {j} :=\n'
-            out+=f'  negative good{l} '+' '.join(f'verified{j}_{r}' for r in range(0,8,2))
-            out+=' (by decide +kernel)\n'
-        write(f'Checks{l}_{b}',out)
-    out=header('Shared',*(f'Checks{l}_{b}' for b in range(6)))
+    predicate = f'Negative c{l} {NUM} {DEN} {l} {h}'
+    for j in range(410):
+        out+=f'theorem col{l}_{j} : {predicate} {j} :=\n'
+        out+=f'  negative good{l} '+' '.join(f'verified{j}_{r}' for r in range(0,8,2))
+        out+=' (by decide +kernel)\n'
+    write(f'Checks{l}',out)
+    out=header(f'Checks{l}')
     # Name small subtrees to keep elaboration and kernel terms shallow.
     names=[]
     for i in range(0,410,16):
         k=min(410,i+16)
         names.append(f'seg{l}_{i}')
-        out+=f'theorem seg{l}_{i} : Segment (Negative c{l} {l} {h}) {i} {k} :=\n  '
+        out+=f'theorem seg{l}_{i} : Segment ({predicate}) {i} {k} :=\n  '
         out+=balance([f'(single col{l}_{j})' for j in range(i,k)])+'\n'
-    out+=f'theorem checked{l} : Segment (Negative c{l} {l} {h}) 0 410 :=\n  '+balance(names)+'\n'
+    out+=f'theorem checked{l} : Segment ({predicate}) 0 410 :=\n  '+balance(names)+'\n'
     out+=f"""
 end Erdos128.Cert
 
@@ -512,15 +508,15 @@ theorem Erdos128.slice_{l}
     (ht : G.CliqueFree 3)
     (hlo : {l} * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard)
     (hhi : 2000 * G.edgeSet.ncard ≤ {h} * Fintype.card V ^ 2) :
-    Good G 1 42 :=
+    Good G {NUM} {DEN} :=
   finish good{l} (fun i => checked{l} i (Nat.zero_le _) i.isLt) V G ht hlo hhi
 """
     write(f'Slice{l}',out,close=False)
 
 
-# Small quantization denominators with positive verified slack in every
-# column. Six digits retain the five-root cut on the first slice.
-DENOMINATORS = {s: 10**(7 if s in ('300', '320', '350') else 6) for s in SLICES}
+# Smallest tested powers of ten with strict slack on all 410 columns,
+# determined by route_b_replay.quantize before clearing scalar denominators.
+DENOMINATORS = {s: 10**(6 if s in ('221', '330') else 8 if s == '297' else 7) for s in SLICES}
 
 
 def generate(names, *, check_only=False):
@@ -537,9 +533,9 @@ def generate(names, *, check_only=False):
     counts = traces(write)
     engine = Band(order=8, original=True)
     for name in names:
-        data = read(ROOT / (name + '.json.gz'))
+        data = read(OUT / f'cover_{name}_{SLICES[name]}.json.gz')
         l, h, cert, expected = blocks(engine, data, DENOMINATORS[name])
-        require(str(l) == name, "incorrect slice name")
+        require(str(l) == name and h == SLICES[name], "incorrect slice endpoints")
         crosscheck(l, h, cert, expected, counts)
         numeric(write, l, cert)
         sliced(write, l, h)
@@ -547,7 +543,7 @@ def generate(names, *, check_only=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--slices', nargs='+', choices=(*SLICES, 'all'), default=['228'])
+    parser.add_argument('--slices', nargs='+', choices=(*SLICES, 'all'), default=['221'])
     parser.add_argument('--check', action='store_true',
                         help='compare all generated bytes to the working tree, without writing')
     args = parser.parse_args()

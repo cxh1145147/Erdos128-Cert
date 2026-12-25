@@ -17,8 +17,8 @@ def accum (f : Nat → Nat) (V : Stream) :=
   total V.size fun j => Nat.mul (Nat.mod (Nat.shiftRight V.counts (Nat.mul 16 j)) 65536)
     (force (Nat.mod (Nat.shiftRight V.words (Nat.mul 32 j)) 4294967296) f)
 
-def estimate (T : Test r k) (l h : Nat) (V : Stream) : Int :=
-  if k == 1 then (accum (item6 T l h) V : Int) - 2 * bias * mass V
+def estimate (T : Test r k) (num den l h : Nat) (V : Stream) : Int :=
+  if k == 1 then (accum (item6 T num den l h) V : Int) - 2 * bias * mass V
   else 2 * ((accum (item T) V : Int) - bias * mass V)
 
 lemma accum_sum (f : Nat → Nat) (V : Stream) :
@@ -28,14 +28,14 @@ lemma accum_sum (f : Nat → Nat) (V : Stream) :
   rw [force_eq,mulN,Nat.cast_mul]
   rfl
 
-lemma item6_ge (T : Test r k) (l h c : Nat) :
-    entry T l h c + 2*bias ≤ (item6 T l h c : Int) := by
+lemma item6_ge (T : Test r k) (num den l h c : Nat) :
+    entry T num den l h c + 2*bias ≤ (item6 T num den l h c : Int) := by
   rw [item6_eq]
   omega
 
 lemma item_eq (T : Test r k) (ok : T.ok = true) (hk : k ≠ 1)
-    (l h c : Nat) :
-    entry T l h c = 2*((item T c : Int) - bias) := by
+    (num den l h c : Nat) :
+    entry T num den l h c = 2*((item T c : Int) - bias) := by
   let B := T.blocks (Nat.mod (indexOf c) T.shape.count)
   have hb : B.ok k = true := all_at (Bool.and_eq_true_iff.mp ok).2
     ⟨_,Nat.mod_lt _ (of_decide_eq_true (Bool.and_eq_true_iff.mp ok).1)⟩
@@ -43,19 +43,19 @@ lemma item_eq (T : Test r k) (ok : T.ok = true) (hk : k ≠ 1)
   simp only [Block.ok,Bool.and_eq_true,Bool.or_eq_true,beq_iff_eq,
     List.isEmpty_iff,hk,false_or] at hz
   obtain ⟨⟨h1,h2⟩,h3⟩ := hz.2
-  have e (j) : B.value l h j (aOf c) (bOf c) = (item T c : Int) - bias := by
+  have e (j) : B.value num den l h j (aOf c) (bOf c) = (item T c : Int) - bias := by
     simp only [Block.value,Block.lin,h1,h2,h3,item,force_eq]
     simp only [Nat.cast_zero,zero_mul,List.map_nil,List.sum_nil,add_zero]
     rfl
   unfold entry
   rw [force_eq]
-  change (if eOf c == fOf c then 2 * B.value l h (eOf c) (aOf c) (bOf c)
-    else B.value l h (eOf c) (aOf c) (bOf c) + B.value l h (fOf c) (bOf c) (aOf c)) = _
-  rw [Block.symm hb l h (fOf c) (bOf c) (aOf c),e,e,two_mul]
+  change (if eOf c == fOf c then 2 * B.value num den l h (eOf c) (aOf c) (bOf c)
+    else B.value num den l h (eOf c) (aOf c) (bOf c) + B.value num den l h (fOf c) (bOf c) (aOf c)) = _
+  rw [Block.symm hb num den l h (fOf c) (bOf c) (aOf c),e,e,two_mul]
   split <;> rfl
 
-lemma estimate_ge {T : Test r k} (ok : T.ok = true) (l h : Nat) (V : Stream) (hm : MassOK V) :
-    scan (entry T l h) V ≤ estimate T l h V := by
+lemma estimate_ge {T : Test r k} (ok : T.ok = true) (num den l h : Nat) (V : Stream) (hm : MassOK V) :
+    scan (entry T num den l h) V ≤ estimate T num den l h V := by
   unfold MassOK at hm
   rw [scan,estimate,hm]
   split
@@ -63,7 +63,7 @@ lemma estimate_ge {T : Test r k} (ok : T.ok = true) (l h : Nat) (V : Stream) (hm
     apply sum_le_sum
     intro j _
     rw [mul_comm (2*bias),← mul_add]
-    exact mul_le_mul_of_nonneg_left (item6_ge T l h _) (by positivity)
+    exact mul_le_mul_of_nonneg_left (item6_ge T num den l h _) (by positivity)
   · rename_i hne
     have hk : k ≠ 1 := by simpa using hne
     rw [accum_sum,mul_sum,← sum_sub_distrib,mul_sum]

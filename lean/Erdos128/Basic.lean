@@ -38,6 +38,27 @@ theorem Good.witness {G : SimpleGraph V} {p q : ℕ} (h : Good G p q) :
   obtain ⟨S, hs, he⟩ := h
   exact ⟨S, by omega, he⟩
 
+private theorem budget_mono {p q p' q' e N : ℕ} (hq : 0 < q)
+    (h : p * q' ≤ p' * q) (he : q * e ≤ p * N) : q' * e ≤ p' * N := by
+  apply (Nat.mul_le_mul_left_iff hq).mp
+  calc
+    q * (q' * e) = q' * (q * e) := mul_left_comm _ _ _
+    _ ≤ q' * (p * N) := Nat.mul_le_mul_left _ he
+    _ = p * q' * N := by rw [← mul_assoc, mul_comm q' p]
+    _ ≤ p' * q * N := Nat.mul_le_mul_right _ h
+    _ = q * (p' * N) := by rw [mul_comm p' q, mul_assoc]
+
+theorem Good.mono {G : SimpleGraph V} {p q p' q' : ℕ} (hg : Good G p q)
+    (hq : 0 < q) (h : p * q' ≤ p' * q) : Good G p' q' := by
+  obtain ⟨S, hs, he⟩ := hg
+  exact ⟨S, hs, budget_mono hq h he⟩
+
+theorem SparseHalfBound.mono {p q p' q' : ℕ} (hb : SparseHalfBound p q)
+    (hq : 0 < q) (h : p * q' ≤ p' * q) : SparseHalfBound p' q' := by
+  intro W _ H ht
+  obtain ⟨S, hs, he⟩ := hb W H ht
+  exact ⟨S, hs, budget_mono hq h he⟩
+
 /-- Ordered bilinear form. Dividing its diagonal by two counts each edge once. -/
 def pairCost (x y : V → ℚ) := ∑ i, ∑ j, x i * (arc G i j * y j)
 def cost (x : V → ℚ) := pairCost G x x / 2

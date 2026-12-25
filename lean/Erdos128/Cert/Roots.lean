@@ -89,21 +89,21 @@ lemma sum_range_list (n : Nat) (f : Nat → ℤ) :
   rw [Fin.sum_univ_eq_sum_range,← List.sum_toFinset f List.nodup_range, List.toFinset_range]
 
 theorem sum_roots {P : Roots r} (ok : P.ok = true) {T : Test r k}
-    (actsOk : acts P T.shape) (l h g : Nat)
+    (actsOk : acts P T.shape) (num den l h g : Nat)
     (a : Fin r → Fin 8) (b c : Fin k → Fin 8)
     (u x y : Nat → Nat) (hu : ∀ i : Fin r, u i = a i)
     (hx : ∀ i : Fin k, x i = b i) (hy : ∀ i : Fin k, y i = c i)
     (i : Fin T.shape.count) (hW : Witness g a T.shape i) :
-    (∑ z : Perm (Fin r), T.term l h (board8 g) (a ∘ z) b c) =
-      ((P.autos i).map fun p => (T.blocks i).value l h (bridge k g x y)
+    (∑ z : Perm (Fin r), T.term num den l h (board8 g) (a ∘ z) b c) =
+      ((P.autos i).map fun p => (T.blocks i).value num den l h (bridge k g x y)
         (cell r k g T.shape (u ∘ at8 p) x) (cell r k g T.shape (u ∘ at8 p) y)).sum := by
   let D (p : Nat) := imageMask r (T.shape.mask i) p
-  let F (j p : Nat) := (T.blocks j).value l h (bridge k g x y)
+  let F (j p : Nat) := (T.blocks j).value num den l h (bridge k g x y)
     (cell r k g T.shape (u ∘ at8 p) x) (cell r k g T.shape (u ∘ at8 p) y)
   let funP (p : Nat) := if D p == T.shape.mask (T.shape.select (D p))
     then F (T.shape.select (D p)) p else 0
   have H (z : Fin r.factorial) :
-      T.term l h (board8 g) (a ∘ Roots.order ok z) b c = funP (P.word z) := by
+      T.term num den l h (board8 g) (a ∘ Roots.order ok z) b c = funP (P.word z) := by
     have hd : stamp (board8 g) (a ∘ Roots.order ok z) = D (P.word z) := by
       unfold Witness at hW
       simp only [stamp, Function.comp_apply, board8, hW, D, imageMask, total_eq]
@@ -114,7 +114,7 @@ theorem sum_roots {P : Roots r} (ok : P.ok = true) {T : Test r k}
     rw [hd,cell_eq g _ _ _ he hx,cell_eq g _ _ _ he hy,bridge_eq g _ _ hx hy]
     rfl
   rw [← Equiv.sum_comp (Equiv.ofBijective _ (Roots.complete ok))]
-  change (∑ z, T.term l h (board8 g) (a ∘ Roots.order ok z) b c) = _
+  change (∑ z, T.term num den l h (board8 g) (a ∘ Roots.order ok z) b c) = _
   simp only [H]
   rw [← sum_range_list r.factorial (fun j => funP (P.word j))]
   have HC := actsOk i
