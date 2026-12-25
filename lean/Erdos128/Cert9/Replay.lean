@@ -147,6 +147,13 @@ lemma tile_hit {P : Roots r} (ok : P.ok = true) {T : Trial r k}
   refine H.trans (Fintype.sum_equiv (Equiv.mulLeft d) _ _ fun z => ?_)
   rfl
 
+lemma mass_of_replay {t : Tiles9 r k} {P : Roots r} {s : Shape} {A : Lanes}
+    {D : Dict} {g : Nat} {v : Stream9} (hc : t.size < 16777216)
+    (hv : ∃ w u, verify9 t P s A D g w u v = true) :
+    total v.size (fun j => get 24 v.counts j) = t.size := by
+  obtain ⟨_, _, h⟩ := hv
+  exact verifiedMass hc h
+
 theorem replay9 {P : Roots r} (ok : P.ok = true) {T : Trial r k}
     (ha : acts P T.shape) {t : Tiles9 r k} (ht : t.valid = true)
     {A : Lanes} (table : LaneSpec P T.shape k A) (hr : r ≤ 8) (hk : k ≤ 4)

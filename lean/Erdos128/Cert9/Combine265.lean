@@ -11,17 +11,19 @@ set_option Elab.async false
 
 noncomputable def F265 (E : Board (Fin 9)) :=
   orbit9 (family265_7.trial 265 270) E
-noncomputable def inspect265 (i : Nat) (v7 : Stream9) :=
-  decide (2 * score9 dict7 m265_7 v7 + projected bound265 i < 0)
-theorem negative265 {i : Nat} {v7 : Stream9}
-    (w7 : ∃ w u, verify9 tl7 rt7 sh7 lanes7 dict7 (graphs i) w u v7 = true)
-    (hn : inspect265 i v7 = true) :
+noncomputable def inspect265 (i : Nat) :=
+  decide (2 * score9 dict7 m265_7 (streams7 i) tl7.size + projected bound265 i < 0)
+theorem negative265 {i : Nat} (hi : i < 1897)
+    (hn : inspect265 i = true) :
     F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0 := by
   have e7 := scan_eq (t := family265_7) order7 actions7 tile7 table7
-    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*270) valid265_7 cached265_7 w7
+    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*270) valid265_7 cached265_7 (verifiedAll7 i (Nat.zero_le _) hi)
   rw [F265,e7]
   unfold inspect265 at hn
   have lt := (Int.cast_lt (R:=ℚ)).mpr (of_decide_eq_true hn)
   norm_num [Nat.factorial] at lt ⊢
   linarith only [lt]
+theorem columns265 {a b : Nat} (hb : b ≤ 1897)
+    (ok : every (b-a) (fun j => inspect265 (a+j)) = true) : Segment (fun i => F265 (board9 (graphs i)) + (projected bound265 i : ℚ) < 0) a b :=
+  fun i ha hi => negative265 (hi.trans_le hb) (interval (f := inspect265) ok i ha hi)
 end Erdos128.Cert9

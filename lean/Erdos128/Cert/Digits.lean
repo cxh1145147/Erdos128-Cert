@@ -13,6 +13,8 @@ def small (n : Nat) (f : Nat → Nat) : Nat :=
   | 4 => Nat.add (Nat.add (Nat.add (Nat.add 0 (f 0)) (f 1)) (f 2)) (f 3)
   | 6 => Nat.add (Nat.add (Nat.add (Nat.add (Nat.add (Nat.add 0 (f 0)) (f 1))
       (f 2)) (f 3)) (f 4)) (f 5)
+  | 7 => Nat.add (Nat.add (Nat.add (Nat.add (Nat.add (Nat.add (Nat.add 0 (f 0)) (f 1))
+      (f 2)) (f 3)) (f 4)) (f 5)) (f 6)
   | _ => total n f
 
 lemma small_eq (n f) : small n f = total n f := by unfold small; split <;> rfl

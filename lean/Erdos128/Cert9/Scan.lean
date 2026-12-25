@@ -61,12 +61,15 @@ def tally9 (D : Dict) (m : Nat → Nat) (v : Stream9) :=
   total v.size fun j => Nat.mul (Nat.mod (Nat.shiftRight v.counts (Nat.mul 24 j)) 16777216)
     (force (v.index D j) m)
 
-def score9 (D : Dict) (m : Nat → Nat) (v : Stream9) : Int :=
-  (tally9 D m v : Int) - (baseShift : Int) * total v.size (fun j => get 24 v.counts j)
+/-- The verified tile count pays for the bias without a second histogram scan. -/
+def score9 (D : Dict) (m : Nat → Nat) (v : Stream9) (mass : Nat) : Int :=
+  (tally9 D m v : Int) - (baseShift : Int) * mass
 
 lemma score_eq {P : Roots r} {t : Family r k} {D : Dict} {m : Nat → Nat}
-    (hh : 8000 ≤ 43*h) (ok : t.Valid l h) (hm : Cache P t D m) (v : Stream9) :
-    score9 D m v = scan9 (fun a => entry9 P (t.trial l h) D (D.code (a % D.size))) v := by
+    (hh : 8000 ≤ 43*h) (ok : t.Valid l h) (hm : Cache P t D m) (v : Stream9)
+    {mass : Nat} (hmass : total v.size (fun j => get 24 v.counts j) = mass) :
+    score9 D m v mass = scan9 (fun a => entry9 P (t.trial l h) D (D.code (a % D.size))) v := by
+  subst mass
   simp only [score9,tally9,force_eq,total_eq,Nat.cast_sum,mulN,Nat.cast_mul,scan9]
   rw [mul_sum,← sum_sub_distrib,← Fin.sum_univ_eq_sum_range]
   refine sum_congr rfl fun j _ => ?_
@@ -80,8 +83,8 @@ theorem scan_eq {P : Roots r} (op : P.ok = true) {t : Family r k} {D : Dict}
     (ok : t.Valid l h) (hm : Cache P t D m) {g : Nat} {v : Stream9}
     (hv : ∃ w u, verify9 z P t.shape A D g w u v = true) :
     orbit9 (t.trial l h) (board9 g) =
-      (k.factorial:ℚ)^2 * (2 * score9 D m v) := by
-  rw [score_eq hh ok hm]
+      (k.factorial:ℚ)^2 * (2 * score9 D m v z.size) := by
+  rw [score_eq hh ok hm v (mass_of_replay hc hv)]
   exact replay9 op ha ht table hr hk hc hv
 
 end Erdos128.Cert9

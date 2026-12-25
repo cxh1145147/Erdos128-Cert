@@ -87,13 +87,52 @@ def segments(name, pred, leaves, stride=16):
     return out + f"theorem {name} : Segment ({pred}) 0 {len(leaves)} :=\n  "+balance(names)+"\n"
 
 
-def table(words, width, chunk=128, var="i"):
+class Lookups:
+    """Keep each kernel reduction local to at most eight leaves."""
+    def __init__(self, prefix, *, compact=False):
+        self.prefix = prefix
+        self.compact = compact
+        self.defs = []
+
+    def select(self, values, var="i", typ="Nat", *, noncomputable=False, named=False):
+        def bind(body):
+            name = f"{self.prefix}_{len(self.defs)}"
+            modifier = "noncomputable " if noncomputable else ""
+            require(body.count("bif ") < 8, f"oversized lookup {name}")
+            self.defs.append(f"{modifier}def {name} ({var} : Nat) : {typ} := {body}\n")
+            return name
+
+        def build(lo, hi, depth):
+            if hi-lo == 1:
+                return values[lo]
+            if depth == 3:
+                return f"({bind(build(lo, hi, 0))} {var})"
+            mid = (lo+hi)//2
+            left = build(lo, mid, depth+1)
+            right = build(mid, hi, depth+1)
+            return f"(bif Nat.ble {var} {mid-1} then {left} else {right})"
+        # For the many short matrix trees, fill the bottom level first
+        # to avoid emitting eight tiny helpers for e.g. a 16-row block.
+        depth = (-(len(values)-1).bit_length()) % 3 if self.compact else 0
+        body = build(0, len(values), depth)
+        return bind(body) if named else body
+
+    def emit(self):
+        return "".join(self.defs)
+
+
+def table(words, width, chunk=128, var="i", lookup=None, *, nested=False):
     rows = [literal(pack(words[i:i+chunk], width)) for i in range(0, len(words), chunk)]
     if len(rows) == 1 and (len(words) < 100 or width != 48):
         return f"fun {var} => get {width} {rows[0]} (Nat.mod {var} {chunk})"
     page = "a" if len(rows) > 1 else "_"
+    if nested and len(rows) > 1:
+        # Keep inner page decisions out of the enclosing selector.
+        pages = f"({lookup.select(rows, 'a', named=True)} a)"
+    else:
+        pages = lookup.select(rows, "a") if lookup else tree(rows, "a", boolean=True)
     return (f"fun {var} => force (Nat.div {var} {chunk}) fun {page} => get {width} "
-            f"{tree(rows, 'a', boolean=True)} (Nat.mod {var} {chunk})")
+            f"{pages} (Nat.mod {var} {chunk})")
 
 
 def catalogue(write, nine):
@@ -192,19 +231,26 @@ def layout(write, r):
     out += (f"def sh{r} : Shape := ⟨{len(masks)}, {literal(pack(masks,64))}, "
             f"{literal(pack(key,12))}, {mod}, {literal(look)}, {denom}⟩\n")
     perms = list(map(perm, plist(r)))
+    lookup = Lookups(f"layout{r}")
     autos, lanes = [], []
     for g in graphs(r):
         a = list(map(perm, actions(r,g)))
         if len(a) >= 100:
-            autos.append(f"((List.range {len(a)}).map ({table(a,48,128,'j')}))")
+            packed = table(a,48,128,'j',lookup,nested=True)
+            autos.append(f"((List.range {len(a)}).map ({packed}))")
         else:
             autos.append("["+",".join(map(str,a))+"]")
         row = lane_row(r,g)
         vals = [int.from_bytes(z.astype('<u2').tobytes(), 'little') for z in row]
-        lanes.append(f"({table(vals, 16*len(a), max(1,min(64,1024//len(a))), 'j')})")
+        packed = table(vals, 16*len(a), max(1,min(64,1024//len(a))), 'j', lookup, nested=True)
+        lanes.append(f"({packed})")
     var = "i" if r != 1 else "_"
-    out += f"def rt{r} : Roots {r} := ⟨{table(perms,48)}, fun {var} => {tree(autos,boolean=True)}⟩\n"
-    out += f"def lanes{r} : Lanes := fun {var} => {tree(lanes,boolean=True)}\n"
+    words = table(perms,48,lookup=lookup,nested=True)
+    auto = lookup.select(autos, typ="List Nat")
+    lane = lookup.select(lanes, typ="Nat → Nat")
+    out += lookup.emit()
+    out += f"def rt{r} : Roots {r} := ⟨{words}, fun {var} => {auto}⟩\n"
+    out += f"def lanes{r} : Lanes := fun {var} => {lane}\n"
     out += f"theorem order{r} : rt{r}.ok = true := by decide +kernel\n"
     write(f"Layout{r}",out)
     out = header(f"Layout{r}")
@@ -216,26 +262,12 @@ def layout(write, r):
     out += f"theorem actions{r} : acts rt{r} sh{r} := fun i => stable{r} i (Nat.zero_le _) i.isLt\n"
     write(f"Autos{r}",out)
     out = header(f"Layout{r}")
-    for i,g in enumerate(graphs(r)):
-        n = len(actions(r,g))
-        if n > 128:
-            f = (f"fun m => every {k} fun d => lanes{r} {i} (m*{k}+d) == "
-                 f"packLanes (laneKey {r} {k} sh{r} m d) (rt{r}.autos {i})")
-            out += f"def row{r}_{i} : Nat → Bool := {f}\n"
-            step = max(1, 8000//n)
-            leaves = []
-            for a in range(0, 2**r, step):
-                b = min(2**r, a+step)
-                name = f"lane{r}_{i}_{a}"
-                leaves.append(name)
-                out += (f"theorem {name} : Segment (fun m => row{r}_{i} m = true) {a} {b} := by\n"
-                        f"  have t : ∀ j : Fin {b-a}, row{r}_{i} ({a}+j) = true := by decide +kernel\n"
-                        f"  intro m h h'\n  simpa [Nat.add_sub_of_le h] using t ⟨m-{a},by omega⟩\n")
-            out += f"theorem allLane{r}_{i} : Segment (fun m => row{r}_{i} m = true) 0 {2**r} := {balance(leaves)}\n"
-            proof = (f"by\n  refine Bool.and_eq_true_iff.mpr ⟨by decide +kernel, List.all_eq_true.mpr ?_⟩\n"
-                     f"  exact fun m hm => allLane{r}_{i} m (Nat.zero_le _) (List.mem_range.mp hm)")
-        else:
-            proof = "by decide +kernel"
+    proof = "by decide +kernel"
+    if r == 7:
+        out = header("Layout7", "Basis")
+        out += "theorem key7 : ∀ j : Fin 128, get 12 sh7.key j = j.val := by decide +kernel\n"
+        proof = "laneCheck_of_basis key7 (by decide +kernel)"
+    for i in range(len(masks)):
         out += f"theorem lane{r}_{i} : laneCheck rt{r} sh{r} {k} lanes{r} {i} = true := {proof}\n"
     out += segments(f"laneAll{r}",f"fun i => laneCheck rt{r} sh{r} {k} lanes{r} i = true",
                     [f"lane{r}_{i}" for i in range(len(masks))])
@@ -324,13 +356,18 @@ class Atlas:
         out += f"def tl{r} : Tiles9 {r} {k} := ⟨{len(tiles(r))}, {table(list(map(perm9,tiles(r))),72)}⟩\n"
         out += f"theorem tile{r} : tl{r}.valid = true := by decide +kernel\n"
         vec = []
+        lookup = Lookups(f"dictPage{r}")
         for row in self.flags:
             n = row.shape[1]
             vals = [int.from_bytes(z.astype('<u2').tobytes(),'little') for z in row]
-            vec.append(f"({table(vals,16*n,max(1,min(128,1024//n)),'j')})")
+            packed = table(vals,16*n,max(1,min(128,1024//n)),'j',lookup,nested=True)
+            vec.append(f"({packed})")
         var = '_' if r == 1 else 'i'
-        out += (f"noncomputable def dict{r} : Dict := ⟨{len(self.codes)}, {table(self.codes,28,256)}, "
-                f"fun {var} => {tree(vec,boolean=True)}⟩\n")
+        codes = table(self.codes,28,256,lookup=lookup,nested=(r != 1))
+        vectors = lookup.select(vec, typ="Nat → Nat")
+        out += lookup.emit()
+        out += (f"noncomputable def dict{r} : Dict := ⟨{len(self.codes)}, {codes}, "
+                f"fun {var} => {vectors}⟩\n")
         write(f"Dictionary{r}", out)
 
     def traces(self, write, nine):
@@ -400,7 +437,17 @@ class Atlas:
         print("weighted slots",r,sum(map(len,streams)),flush=True)
         for j,text in enumerate(out):
             write(f"Orbits{r}_{j}", text)
-        write(f"Shared{r}", header(f"Autos{r}",f"Lanes{r}",*(f"Orbits{r}_{j}" for j in range(shards))))
+        shared = header(f"Autos{r}",f"Lanes{r}",*(f"Orbits{r}_{j}" for j in range(shards)))
+        lookup = Lookups(f"streamPage{r}")
+        indexed = lookup.select([f"stream{r}_{j}" for j in range(len(streams))],
+                                typ="Stream9", noncomputable=True)
+        shared += lookup.emit()
+        shared += f"noncomputable def streams{r} (i : Nat) : Stream9 := {indexed}\n"
+        shared += (f"def verifiedAt{r} (i : Nat) := ∃ w u, verify9 tl{r} rt{r} sh{r} "
+                   f"lanes{r} dict{r} (graphs i) w u (streams{r} i) = true\n")
+        leaves = [f"(show verifiedAt{r} {j} from verified{r}_{j}h)" for j in range(len(streams))]
+        shared += segments(f"verifiedAll{r}", f"verifiedAt{r}", leaves)
+        write(f"Shared{r}", shared)
         self.streams = streams
 
 
@@ -538,9 +585,33 @@ def values(block, d, l, h):
     return p-loss, q-loss-high*1000
 
 
-def rowtree(mat, bias):
-    return "(fun i => " + tree([literal(pack([x+bias for x in row],128))
-                                  for row in mat], boolean=True) + ")"
+def quotient7(block, d):
+    """Identify coordinates only when every Gram and split feature agrees."""
+    rows, low, high, cuts = block
+    features = rows + [cut[-1] for cut in cuts]
+    classes, reps, ids = {}, [], []
+    for j in range(d):
+        key = tuple(row[j] for row in features)
+        if key not in classes:
+            classes[key] = len(reps)
+            reps.append(j)
+        ids.append(classes[key])
+
+    def restrict(row):
+        return [row[j] for j in reps]
+
+    return ([restrict(row) for row in rows], low, high,
+            [(*cut[:-1], restrict(cut[-1])) for cut in cuts]), np.array(ids), len(reps)
+
+
+def rowtree(mat, bias, lookup=None, *, named=False):
+    rows = [literal(pack([x+bias for x in row],128)) for row in mat]
+    if len(rows) == 1:
+        return f"(fun _ => {rows[0]})"
+    if named:
+        return lookup.select(rows, named=True)
+    body = lookup.select(rows) if lookup else tree(rows, boolean=True)
+    return f"(fun i => {body})"
 
 
 def vector(rows, shift):
@@ -579,6 +650,8 @@ def numeric9(write, atlas, l, h, blocks):
     r, k = atlas.r, (9-atlas.r)//2
     names, mats = [], []
     out = header("Matrix",f"Layout{r}")
+    lookup = Lookups(f"row{l}r{r}", compact=True)
+    body = ""
     for i,g in enumerate(graphs(r)):
         name = f"odd{l}_{r}_{i}"
         names.append(name)
@@ -586,22 +659,34 @@ def numeric9(write, atlas, l, h, blocks):
         rows,low,high,cuts = blocks[r,g]
         require(0 < d <= 1024 and all(len(row) == d for row in rows)
                 and all(len(c[-1]) == d for c in cuts), "wrong odd block dimension")
-        p, q = values(blocks[r,g],d,l,h)
-        mats.append((p,q))
-        index = pack(np.maximum(0, atlas.index[i]),10)
+        raw = values(blocks[r,g],d,l,h)
+        mats.append(raw)
+        indices = np.maximum(0, atlas.index[i])
+        if r == 7:
+            reduced, ids, d = quotient7(blocks[r,g], d)
+            rows,low,high,cuts = reduced
+            indices = ids[indices]
+            p, q = values(reduced,d,l,h)
+            for full, compact in zip(raw, (p,q)):
+                require(np.array_equal(full, compact[np.ix_(ids,ids)]),
+                        f"{l}: root 7 block {i} quotient mismatch")
+        index = pack(indices,10)
         cv = ",".join(f"⟨⟨{w},{b},{u},{v},{pack(z,5)}⟩,{literal(pack(z,128))}⟩"
                       for w,b,u,v,z in cuts)
         m0 = m1 = "(fun _ => 0)"
         if r == 7:
-            m0 = rowtree(p,PAD)
-            m1 = rowtree(q,PAD) if q is not p else m0
-        out += (f"noncomputable def {name} : Block9 := ⟨{d},{literal(index)},{vector(rows,48)},"
+            m0 = rowtree(p,PAD,lookup,named=True)
+            m1 = m0 if np.array_equal(p,q) else rowtree(q,PAD,lookup)
+        body += (f"noncomputable def {name} : Block9 := ⟨{d},{literal(index)},{vector(rows,48)},"
                 f"{low},{high},[{cv}],{m0},{m1}⟩\n"
                 f"theorem ok{l}_{r}_{i} : {name}.ok {k} {l} {h} = true := by decide +kernel\n")
     var = '_' if r == 1 else 'i'
     family = f"family{l}_{r}"
+    families = Lookups(f"blocks{l}r{r}", compact=True)
+    blocks_at = families.select(names, typ="Block9", noncomputable=True)
+    out += lookup.emit() + body + families.emit()
     out += (f"noncomputable def {family} : Family {r} {k} := "
-            f"⟨sh{r},fun {var} => {tree(names,boolean=True)}⟩\n")
+            f"⟨sh{r},fun {var} => {blocks_at}⟩\n")
     # Segment leaves with explicit indices avoid higher-order inference
     # against the reducible block-lookup tree.
     pred = f"fun i => ({family}.blocks i).ok {k} {l} {h} = true"
@@ -632,7 +717,9 @@ def cache_table(write, l, r, slot, widths):
     out = header("Scan",f"Dictionary{r}",f"Data{l}R{r}")
     m = f"m{l}_{r}"
     f = f"slotOK rt{r} family{l}_{r} dict{r} {m}"
-    out += f"noncomputable def {m} : Nat → Nat := {table([SHIFT+x for x in slot],128,128)}\n"
+    lookup = Lookups(f"{m}page")
+    packed = table([SHIFT+x for x in slot],128,lookup=lookup)
+    out += lookup.emit() + f"noncomputable def {m} : Nat → Nat := {packed}\n"
     pred = f"fun j => {f} j = true"
     start = 0
     groups = []
@@ -739,36 +826,35 @@ def checks(write, l, h, roots):
     def orbit(r):
         return f"orbit9 (family{l}_{r}.trial {l} {h})"
     def summand(r):
-        return f"{2*factorial((9-r)//2)**2} * score9 dict{r} m{l}_{r} v{r}"
-    args = " ".join(f"v{r}" for r in roots)
+        return f"{2*factorial((9-r)//2)**2} * score9 dict{r} m{l}_{r} (streams{r} i) tl{r}.size"
     out += (f"noncomputable def F{l} (E : Board (Fin 9)) :=\n  " +
             " +\n  ".join(orbit(r)+" E" for r in roots) + "\n")
-    out += (f"noncomputable def inspect{l} (i : Nat) ({args} : Stream9) :=\n"
+    out += (f"noncomputable def inspect{l} (i : Nat) :=\n"
             f"  decide (" + " +\n    ".join(summand(r) for r in roots)
             + f" + projected bound{l} i < 0)\n")
-    out += f"theorem negative{l} {{i : Nat}} {{{args} : Stream9}}\n"
-    for r in roots:
-        out += (f"    (w{r} : ∃ w u, verify9 tl{r} rt{r} sh{r} lanes{r} dict{r} "
-                f"(graphs i) w u v{r} = true)\n")
-    out += (f"    (hn : inspect{l} i {args} = true) :\n"
+    out += f"theorem negative{l} {{i : Nat}} (hi : i < 1897)\n"
+    out += (f"    (hn : inspect{l} i = true) :\n"
             f"    F{l} (board9 (graphs i)) + (projected bound{l} i : ℚ) < 0 := by\n")
     for r in roots:
         out += (f"  have e{r} := scan_eq (t := family{l}_{r}) order{r} actions{r} tile{r} table{r}\n"
                 f"    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*{h}) "
-                f"valid{l}_{r} cached{l}_{r} w{r}\n")
+                f"valid{l}_{r} cached{l}_{r} (verifiedAll{r} i (Nat.zero_le _) hi)\n")
     out += (f"  rw [F{l}," + ",".join(f"e{r}" for r in roots)+"]\n"
             f"  unfold inspect{l} at hn\n  have lt := (Int.cast_lt (R:=ℚ)).mpr (of_decide_eq_true hn)\n"
             "  norm_num [Nat.factorial] at lt ⊢\n  linarith only [lt]\n")
+    pred = f"fun i => F{l} (board9 (graphs i)) + (projected bound{l} i : ℚ) < 0"
+    out += (f"theorem columns{l} {{a b : Nat}} (hb : b ≤ 1897)\n"
+            f"    (ok : every (b-a) (fun j => inspect{l} (a+j)) = true) : Segment ({pred}) a b :=\n"
+            f"  fun i ha hi => negative{l} (hi.trans_le hb) (interval (f := inspect{l}) ok i ha hi)\n")
     write(f"Combine{l}",out)
     out = header(f"Combine{l}")
-    pred = f"fun i => F{l} (board9 (graphs i)) + (projected bound{l} i : ℚ) < 0"
     leaves = []
-    for j in range(1897):
-        name = f"col{l}_{j}"
+    for j in range(0,1897,16):
+        name = f"columns{l}_{j}"
         leaves.append(name)
-        out += (f"theorem {name} : F{l} (board9 (graphs {j})) + (projected bound{l} {j} : ℚ) < 0 :=\n"
-                f"  negative{l} "+" ".join(f"verified{r}_{j}h" for r in roots)+" (by decide +kernel)\n")
-    out += segments(f"checked{l}",pred,leaves)
+        out += (f"theorem {name} : Segment ({pred}) {j} {min(j+16,1897)} :=\n"
+                f"  columns{l} (by decide) (by decide +kernel)\n")
+    out += f"theorem checked{l} : Segment ({pred}) 0 1897 :=\n  {balance(leaves)}\n"
     write(f"Checks{l}",out)
 
 

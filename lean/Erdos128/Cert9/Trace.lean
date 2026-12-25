@@ -94,4 +94,17 @@ theorem counted9 {α : Type} [Fintype α] (V : Stream9) (loc : α → Nat) (f : 
   simp [hl a,hit a (hl a)]
 
 
+/-- Evaluating the verified histogram at the constant one counts tiles,
+independently of the dictionary, witnesses and host. -/
+theorem verifiedMass {t : Tiles9 r k} {P : Roots r} {s : Shape} {A : Lanes}
+    {D : Dict} {g w u : Nat} {v : Stream9} (hc : t.size < 16777216)
+    (hv : verify9 t P s A D g w u v = true) :
+    total v.size (fun j => get 24 v.counts j) = t.size := by
+  simp only [verify9,Bool.and_eq_true,decide_eq_true_eq,beq_iff_eq,total_eq] at hv
+  have H := counted9 v (fun j : Fin t.size => locate t P s A D g w u v j)
+    (fun _ => 1) (by simpa using hc) hv.1.2 hv.2 (fun _ => 1) (fun _ _ => rfl)
+  rw [total_eq, Fin.sum_univ_eq_sum_range]
+  simp [scan9] at H
+  exact_mod_cast H
+
 end Erdos128.Cert9

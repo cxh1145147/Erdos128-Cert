@@ -20,29 +20,28 @@ noncomputable def F291 (E : Board (Fin 9)) :=
   orbit9 (family291_3.trial 291 293) E +
   orbit9 (family291_5.trial 291 293) E +
   orbit9 (family291_7.trial 291 293) E
-noncomputable def inspect291 (i : Nat) (v1 v3 v5 v7 : Stream9) :=
-  decide (1152 * score9 dict1 m291_1 v1 +
-    72 * score9 dict3 m291_3 v3 +
-    8 * score9 dict5 m291_5 v5 +
-    2 * score9 dict7 m291_7 v7 + projected bound291 i < 0)
-theorem negative291 {i : Nat} {v1 v3 v5 v7 : Stream9}
-    (w1 : ∃ w u, verify9 tl1 rt1 sh1 lanes1 dict1 (graphs i) w u v1 = true)
-    (w3 : ∃ w u, verify9 tl3 rt3 sh3 lanes3 dict3 (graphs i) w u v3 = true)
-    (w5 : ∃ w u, verify9 tl5 rt5 sh5 lanes5 dict5 (graphs i) w u v5 = true)
-    (w7 : ∃ w u, verify9 tl7 rt7 sh7 lanes7 dict7 (graphs i) w u v7 = true)
-    (hn : inspect291 i v1 v3 v5 v7 = true) :
+noncomputable def inspect291 (i : Nat) :=
+  decide (1152 * score9 dict1 m291_1 (streams1 i) tl1.size +
+    72 * score9 dict3 m291_3 (streams3 i) tl3.size +
+    8 * score9 dict5 m291_5 (streams5 i) tl5.size +
+    2 * score9 dict7 m291_7 (streams7 i) tl7.size + projected bound291 i < 0)
+theorem negative291 {i : Nat} (hi : i < 1897)
+    (hn : inspect291 i = true) :
     F291 (board9 (graphs i)) + (projected bound291 i : ℚ) < 0 := by
   have e1 := scan_eq (t := family291_1) order1 actions1 tile1 table1
-    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*293) valid291_1 cached291_1 w1
+    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*293) valid291_1 cached291_1 (verifiedAll1 i (Nat.zero_le _) hi)
   have e3 := scan_eq (t := family291_3) order3 actions3 tile3 table3
-    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*293) valid291_3 cached291_3 w3
+    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*293) valid291_3 cached291_3 (verifiedAll3 i (Nat.zero_le _) hi)
   have e5 := scan_eq (t := family291_5) order5 actions5 tile5 table5
-    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*293) valid291_5 cached291_5 w5
+    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*293) valid291_5 cached291_5 (verifiedAll5 i (Nat.zero_le _) hi)
   have e7 := scan_eq (t := family291_7) order7 actions7 tile7 table7
-    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*293) valid291_7 cached291_7 w7
+    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*293) valid291_7 cached291_7 (verifiedAll7 i (Nat.zero_le _) hi)
   rw [F291,e1,e3,e5,e7]
   unfold inspect291 at hn
   have lt := (Int.cast_lt (R:=ℚ)).mpr (of_decide_eq_true hn)
   norm_num [Nat.factorial] at lt ⊢
   linarith only [lt]
+theorem columns291 {a b : Nat} (hb : b ≤ 1897)
+    (ok : every (b-a) (fun j => inspect291 (a+j)) = true) : Segment (fun i => F291 (board9 (graphs i)) + (projected bound291 i : ℚ) < 0) a b :=
+  fun i ha hi => negative291 (hi.trans_le hb) (interval (f := inspect291) ok i ha hi)
 end Erdos128.Cert9

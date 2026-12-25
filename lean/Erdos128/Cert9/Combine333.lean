@@ -11,17 +11,19 @@ set_option Elab.async false
 
 noncomputable def F333 (E : Board (Fin 9)) :=
   orbit9 (family333_7.trial 333 337) E
-noncomputable def inspect333 (i : Nat) (v7 : Stream9) :=
-  decide (2 * score9 dict7 m333_7 v7 + projected bound333 i < 0)
-theorem negative333 {i : Nat} {v7 : Stream9}
-    (w7 : ∃ w u, verify9 tl7 rt7 sh7 lanes7 dict7 (graphs i) w u v7 = true)
-    (hn : inspect333 i v7 = true) :
+noncomputable def inspect333 (i : Nat) :=
+  decide (2 * score9 dict7 m333_7 (streams7 i) tl7.size + projected bound333 i < 0)
+theorem negative333 {i : Nat} (hi : i < 1897)
+    (hn : inspect333 i = true) :
     F333 (board9 (graphs i)) + (projected bound333 i : ℚ) < 0 := by
   have e7 := scan_eq (t := family333_7) order7 actions7 tile7 table7
-    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*337) valid333_7 cached333_7 w7
+    (by decide) (by decide) (by decide) (by decide : 8000 ≤ 43*337) valid333_7 cached333_7 (verifiedAll7 i (Nat.zero_le _) hi)
   rw [F333,e7]
   unfold inspect333 at hn
   have lt := (Int.cast_lt (R:=ℚ)).mpr (of_decide_eq_true hn)
   norm_num [Nat.factorial] at lt ⊢
   linarith only [lt]
+theorem columns333 {a b : Nat} (hb : b ≤ 1897)
+    (ok : every (b-a) (fun j => inspect333 (a+j)) = true) : Segment (fun i => F333 (board9 (graphs i)) + (projected bound333 i : ℚ) < 0) a b :=
+  fun i ha hi => negative333 (hi.trans_le hb) (interval (f := inspect333) ok i ha hi)
 end Erdos128.Cert9
