@@ -39,7 +39,8 @@ run_cmd do
           unless allowed.contains dep do
             throwError "{mod} declaration {decl.name} depends on {dep}"
         decls := decls + 1
-        if mod == `Erdos128.Pilot43 then pilot := pilot + 1
+        if decl.name == `Erdos128.slice9_265_270 || decl.name == `Erdos128.slice9_291_293 then
+          pilot := pilot + 1
         if let .thmInfo _ := decl then proofs := proofs + 1
   if pilot < 2 then throwError "Missing pilot declarations"
-  logInfo m!"Checked {decls} declarations including {proofs} proofs across {modules} Erdos128 modules. The pilot entry point contains {pilot} declarations."
+  logInfo m!"Checked {decls} declarations including {proofs} proofs across {modules} Erdos128 modules. Found both pilot theorems."

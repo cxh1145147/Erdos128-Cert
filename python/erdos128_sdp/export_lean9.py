@@ -1,4 +1,9 @@
-"""Export the two order-nine 1/43 pilots. No solver or floating-point rounding."""
+"""Export the 1/43 pilots or, with --all, the complete closed cover.
+
+Run from the repository root:
+    python -B -m python.erdos128_sdp.export_lean9 --all [--check]
+Both modes replay the exact archive and the Lean coordinates.
+"""
 import argparse
 import re
 from collections import Counter, defaultdict
@@ -17,10 +22,32 @@ from .export_lean import (balance, flag_types, hash_index, literal,
 from .nine import independent
 from .odd_flags import adjacency, unpack
 from .profile import signed
-from .route_b_cover43_replay import OUT, Replay, endpoints
+from .route_b_cover43_replay import OUT, TARGET, TIERS, Replay, endpoints
 
 DEST = Path(__file__).resolve().parents[2] / "lean" / "Erdos128" / "Cert9"
-SLICES = ((265, 270), (291, 293))
+KNOTS = (221, 253, 261, 264, 265, 270, 272, 275, 280, 284, 287, 289, 291,
+         293, 295, 297, 299, 301, 304, 307, 310, 312, 315, 320, 328, 330,
+         333, 337, 343, 347, 349, 350, 351, 352, 353, 355, 357, 362, 367, 377)
+SLICES = tuple(zip(KNOTS, KNOTS[1:]))
+PILOTS = ((265, 270), (291, 293))
+ROOTS = {"order8": (), "order9_r7": (7,), "order9_odd": (1, 3, 5, 7)}
+
+
+def tier(l):
+    if 272 <= l < 328:
+        return "order9_odd"
+    return "order9_r7" if 265 <= l < 349 else "order8"
+
+
+def validate_cover():
+    require(len(SLICES) == 39 and KNOTS[0] == 221 and KNOTS[-1] == 377
+            and all(l < h for l, h in SLICES), "invalid closed cover")
+    require({p.name for p in OUT.glob("*.json.gz")} ==
+            {f"{l}_{h}.json.gz" for l, h in SLICES}, "unexpected cover43 files")
+    for l, h in SLICES:
+        data = read(OUT / f"{l}_{h}.json.gz")
+        require(endpoints(data) == (F(l, 1000), F(h, 1000)) and data["tier"] == tier(l),
+                f"incorrect interval or tier at {l}")
 
 
 def header(*imports):
@@ -36,12 +63,13 @@ set_option Elab.async false
 
 
 def emit(name, text, *, check, close=True):
-    path = DEST / (name+".lean")
+    path = (DEST / (name+".lean")).resolve()
     data = (text + ("end Erdos128.Cert9\n" if close else "")).encode()
     if not path.exists() or path.read_bytes() != data:
         require(not check, f"{path} missing or stale")
         path.write_bytes(data)
     print(name, len(data), flush=True)
+    return len(data)
 
 
 def perm9(p):
@@ -63,7 +91,8 @@ def table(words, width, chunk=128, var="i"):
     rows = [literal(pack(words[i:i+chunk], width)) for i in range(0, len(words), chunk)]
     if len(rows) == 1 and (len(words) < 100 or width != 48):
         return f"fun {var} => get {width} {rows[0]} (Nat.mod {var} {chunk})"
-    return (f"fun {var} => force (Nat.div {var} {chunk}) fun a => get {width} "
+    page = "a" if len(rows) > 1 else "_"
+    return (f"fun {var} => force (Nat.div {var} {chunk}) fun {page} => get {width} "
             f"{tree(rows, 'a', boolean=True)} (Nat.mod {var} {chunk})")
 
 
@@ -380,14 +409,53 @@ PAD = 1 << 112
 SHIFT = 1 << 126
 
 
+def audit_widths(blocks, l, h):
+    """Check the preconditions of Packed, Wide, SplitRow, and Matrix.rowOK."""
+    factors = [0, 0]
+    scalar = rows_max = level_max = offset = 0
+    k = 43*h - 8000
+    require(k >= 0, "invalid split endpoint")
+    for (r, g), (rows, low, high, cuts) in blocks.items():
+        root = f"{l} root {r}/{g}"
+        shift = 48 if r % 2 else 40
+        peak = max((abs(x) for row in rows for x in row), default=0)
+        factors[r % 2] = max(factors[r % 2], peak)
+        # Lean tests 0 <= shifted digit < 2^(shift+1). We also
+        # exclude -2^shift, so both signs have strict headroom.
+        require(peak < 1 << shift, f"{root}: factor {peak} exceeds {shift} bits")
+        require(len(rows) <= 256, f"{root}: too many factors")
+        rows_max = max(rows_max, len(rows))
+        require(r in (6, 7) or not (low or high or cuts), f"{root}: unexpected scalar")
+        require(low >= 0 and high >= 0, f"{root}: negative density multiplier")
+        scalar = max(scalar, low, high)
+        # Both unsigned parts increase in the edge bit and translated
+        # levels. Bound even the synthetic level 32 used in rowOK.
+        pos = low*1000 + high*h
+        neg = high*1000 + low*l
+        for w, b, i, j, z in cuts:
+            require(min(w, b, i, j) > 0 and min(z) >= 0 and max(z) <= min(31, 2*b),
+                    f"{root}: invalid split")
+            scalar = max(scalar, w)
+            level_max = max(level_max, max(z))
+            t, u = i*j, (i+j)*b
+            pos += w*(k*u*u + (43000*t + k*j*j)*32*32)
+            neg += w*(8000*t*32*32 + k*j*u*64)
+        if r == 7:
+            offset = max(offset, pos, neg)
+            require(offset < 1 << 110, f"{root}: unsigned offset overflow")
+    return dict(even=factors[0], odd=factors[1], scalar=scalar, rows=rows_max,
+                level=level_max, offset=offset)
+
+
 def unpack_certificate(rep, l, h):
     data = read(OUT / f"{l}_{h}.json.gz")
     stats = rep.check(data)
     lo, hi = endpoints(data)
-    odd = data["tier"] == "order9_odd"
-    require((1000*lo,1000*hi,odd) == (l,h,l == 291), "incorrect pilot")
-    b = rep.band9
-    system = b.system(lo,hi,F(1,43),list(range(len(b.pool) if odd else rep.base)),
+    require((1000*lo, 1000*hi, data["tier"]) == (l, h, tier(l)), f"wrong slice {l}")
+    roots = ROOTS[tier(l)]
+    b = rep.band9 if roots else rep.band8
+    count = rep.base if roots == (7,) else len(b.pool)
+    system = b.system(lo,hi,TARGET,list(range(count)),
                       data["cuts"],data["extra"])
     parts, _ = coefficients(system,data["cert"])
     params = defaultdict(lambda: [F(0), F(0), []])
@@ -420,21 +488,34 @@ def unpack_certificate(rep, l, h):
     for i,rows in data["cert"]["sos"]:
         rg = b.pool[i][1].root[:2]
         v = np.array(rows,dtype=object)
-        if i < rep.base:
+        if roots and i < rep.base:
             v = v @ rep.lifts[i]
         sos[rg].extend((scale*v).tolist())
+
+    def clear(w):
+        value = w * scale**2
+        require(value.denominator == 1, f"{l}: nonintegral multiplier")
+        return value.numerator
+
     result = {}
-    for r in (range(8) if odd else (0,2,4,6,7)):
+    for r in (0, 2, 4, 6, *roots):
         for g in graphs(r):
             low, high, cuts = params[r,g]
-            result[r,g] = (sos[r,g],int(low*scale**2),int(high*scale**2),
-                           [(int(w*scale**2),*rest) for w,*rest in cuts])
-    bits = max(abs(x).bit_length() for rows,*_ in result.values() for row in rows for x in row)
-    scalar = max(max([low,high]+[c[0] for c in cuts]) for _,low,high,cuts in result.values())
-    print(l,h,stats["factors"],stats["scalar"],"raw bits",stats["factor_bits"],stats["scalar_bits"],
-          "scale",scale,"cleared bits",bits,scalar.bit_length(),"max",stats["max_coeff"]*scale**2,flush=True)
-    require(all(a % 9 == 0 for a in parts[0]), "wrong layer normalization")
-    return result, parts[0]*scale**2//9, parts[1]*scale**2
+            result[r,g] = (sos[r,g], clear(low), clear(high),
+                           [(clear(w),*rest) for w,*rest in cuts])
+    widths = audit_widths(result, l, h)
+    print(l, h, tier(l), "scale", scale, "cleared bits (even/odd/scalar)",
+          *(widths[key].bit_length() for key in ("even", "odd", "scalar")),
+          "max |even|", widths["even"], "rows/block", widths["rows"],
+          "level", widths["level"], "offset bits", widths["offset"].bit_length(), flush=True)
+    # The common 9! denominator in a two-layer archive contributes a
+    # factor of nine to the eight-board coefficients only.
+    divisor = 9 if roots else 1
+    require(all(a % divisor == 0 for a in parts[0]), "wrong layer normalization")
+    expected, rem = divmod(stats["max_coeff"] * scale**2, divisor)
+    require(rem == 0, f"{l}: nonintegral projected score")
+    return (result, parts[0]*scale**2//divisor, parts[1]*scale**2 if roots else None,
+            widths, expected)
 
 
 def values(block, d, l, h):
@@ -476,6 +557,8 @@ def numeric8(write, l, h, blocks):
             name = f"even{l}_{r}_{i}"
             names.append(name)
             d = len(flag_types(r,g))
+            require(0 < d <= 256 and all(len(row) == d for row in rows)
+                    and all(len(c[-1]) == d for c in cuts), "wrong even block dimension")
             mat = (rowtree(values((rows,0,0,[]),d,l,h)[0],1<<100)
                    if rows else f"(fun _ => fastRow {d} [] 0)")
             cv = ",".join(f"⟨{w},{b},{u},{v},{pack(z,5)}⟩" for w,b,u,v,z in cuts)
@@ -489,7 +572,7 @@ def numeric8(write, l, h, blocks):
             ", ".join(f"test{l}_{r}.blocks" for r in (0,2,4,6))+"⟩\n"
             f"theorem valid{l}_8 : even{l}.Valid := ⟨" +
             ", ".join(f"ok{l}_{r}" for r in (0,2,4,6))+"⟩\n")
-    write(f"Data{l}Even",out)
+    write(f"O8Data{l}" if tier(l) == "order8" else f"Data{l}Even", out)
 
 
 def numeric9(write, atlas, l, h, blocks):
@@ -501,6 +584,8 @@ def numeric9(write, atlas, l, h, blocks):
         names.append(name)
         d = len(atlas.keys[i])
         rows,low,high,cuts = blocks[r,g]
+        require(0 < d <= 1024 and all(len(row) == d for row in rows)
+                and all(len(c[-1]) == d for c in cuts), "wrong odd block dimension")
         p, q = values(blocks[r,g],d,l,h)
         mats.append((p,q))
         index = pack(np.maximum(0, atlas.index[i]),10)
@@ -583,13 +668,19 @@ def streams8():
         path = DEST.parent / "Cert" / f"Orbits{shard}.lean"
         for host,r,n,w,c in pattern.findall(path.read_text(encoding="utf-8")):
             words, counts = int(w,0),int(c,0)
-            result[int(host),int(r)] = [((words >> (32*i)) & 0xffffffff,
-                                         (counts >> (16*i)) & 65535) for i in range(int(n))]
+            entries = [((words >> (32*i)) & 0xffffffff,
+                        (counts >> (16*i)) & 65535) for i in range(int(n))]
+            require(words < 1 << (32*int(n)) and counts < 1 << (16*int(n))
+                    and counts % 65535 == sum(m for _, m in entries)
+                    and all((c >> 24 & 3) in (0, 3) for c, _ in entries),
+                    f"invalid order-eight stream {host}/{r}")
+            result[int(host),int(r)] = entries
     require(len(result)==1640, "incomplete order-eight streams")
     return result
 
 
 def crosscheck8(blocks, l, h, expected):
+    require(expected.shape == (410,), f"{l}: wrong eight-board host count")
     mats = {(r,g):values(b,len(flag_types(r,g)),l,h)
             for (r,g),b in blocks.items() if r % 2 == 0}
 
@@ -606,11 +697,25 @@ def crosscheck8(blocks, l, h, expected):
     for j, target in enumerate(expected):
         value = sum(2*factorial((8-r)//2)**2*m*at(r,c)
                     for r in (0,2,4,6) for c,m in streams[j,r])
-        require(value == target, f"wrong marginal score {j}")
+        require(value == target, f"{l}: wrong eight-board score {j}")
+
+
+def checks8(write, l, h):
+    out = "import Erdos128.Cert.Shared\n" + header(f"O8Data{l}")
+    pred = f"Negative even{l} 1 43 {l} {h}"
+    leaves = []
+    for j in range(410):
+        name = f"col{l}_{j}"
+        leaves.append(name)
+        out += (f"theorem {name} : {pred} {j} :=\n  negative valid{l}_8 "
+                + " ".join(f"verified{j}_{r}" for r in (0,2,4,6)) + " (by decide +kernel)\n")
+    out += segments(f"checked{l}", pred, leaves)
+    write(f"O8Checks{l}", out)
 
 
 def even_checks(write, l, h, expected):
     out = "import Erdos128.Cert.Shared\n"+header("Marginal",f"Data{l}Even")
+    require(all(abs(v) < SHIFT for v in expected), f"{l}: marginal overflow")
     packed = table([int(v)+SHIFT for v in expected],128,64)
     out += (f"noncomputable def bound{l} (i : Nat) : Int := "
             f"(({packed}) i : Int) - {SHIFT}\n")
@@ -667,36 +772,173 @@ def checks(write, l, h, roots):
     write(f"Checks{l}",out)
 
 
-def pilot(write):
-    out = "import Erdos128.Cert9.Checks265\nimport Erdos128.Cert9.Checks291\n\n"
-    out += "/- Generated by python.erdos128_sdp.export_lean9. -/\nnamespace Erdos128\nopen Cert Cert9 Finset\n"
-    for l,h in SLICES:
-        out += f"""
-theorem slice9_{l}_{h} (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+def slice_name(l, h):
+    return f"slice{8 if tier(l) == 'order8' else 9}_{l}_{h}"
+
+
+def slice_module(l):
+    return f"O8Slice{l}" if tier(l) == "order8" else f"Slice{l}"
+
+
+def slice_imports(slices):
+    return "".join(f"import Erdos128.Cert9.{slice_module(l)}\n" for l, _ in slices)
+
+
+def slice_proof(write, l, h):
+    roots = ROOTS[tier(l)]
+    module = f"Checks{l}" if roots else f"O8Checks{l}"
+    out = f"""import Erdos128.Cert9.{module}
+
+/- Generated by python.erdos128_sdp.export_lean9. -/
+namespace Erdos128
+open Cert Cert9 Finset
+
+theorem {slice_name(l,h)} (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (ht : G.CliqueFree 3)
     (hlo : {l} * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard)
     (hhi : 2000 * G.edgeSet.ncard ≤ {h} * Fintype.card V ^ 2) :
     Erdos128.Good G 1 43 := by
-  apply finish9 valid{l}_8 evenOK{l} F{l} (fun E p => by simp only [F{l},orbit9_iso])
+"""
+    if not roots:
+        out += f"  exact finish valid{l}_8 (fun i => checked{l} i (Nat.zero_le _) i.isLt) V G ht hlo hhi\n"
+    else:
+        out += f"""  apply finish9 valid{l}_8 evenOK{l} F{l} (fun E p => by simp only [F{l},orbit9_iso])
     checked{l} V G ht hlo hhi
   intro H
 """
-        if l == 265:
-            out += "  exact family_sum G H valid265_7\n"
+        if roots == (7,):
+            out += f"  exact family_sum G H valid{l}_7\n"
         else:
             out += (f"  simp only [F{l},sum_add_distrib]\n"
-                    "  exact add_nonneg (add_nonneg (add_nonneg (family_sum G H valid291_1)\n"
-                    "    (family_sum G H valid291_3)) (family_sum G H valid291_5)) (family_sum G H valid291_7)\n")
-    write("../Pilot43",out+"\nend Erdos128\n",close=False)
+                    f"  exact add_nonneg (add_nonneg (add_nonneg (family_sum G H valid{l}_1)\n"
+                    f"    (family_sum G H valid{l}_3)) (family_sum G H valid{l}_5)) (family_sum G H valid{l}_7)\n")
+    write(slice_module(l), out+"\nend Erdos128\n", close=False)
 
 
-def generate(check=False):
-    from functools import partial
+def bound43(write):
+    def chain(slices, indent):
+        if len(slices) == 1:
+            return f"({slice_name(*slices[0])} V G ht)"
+        m = len(slices)//2
+        sep = " " if len(slices) == 2 else "\n" + " " * (indent+2)
+        return ("(adjacent43" + sep + chain(slices[:m], indent+2) +
+                sep + chain(slices[m:], indent+2) + ")")
+
+    out = "import Erdos128.Middle\n" + slice_imports(SLICES)
+    out += """
+/- Generated by python.erdos128_sdp.export_lean9. -/
+namespace Erdos128
+
+/-- The two proofs share exactly the same endpoint. -/
+private theorem adjacent43 {x a b c : ℕ} {P : Prop}
+    (left : a ≤ x → x ≤ b → P) (right : b ≤ x → x ≤ c → P)
+    (lo : a ≤ x) (hi : x ≤ c) : P :=
+  (le_total x b).elim (left lo) (fun h => right h hi)
+
+theorem middle_bound_43 : MiddleBound 1 43 221 377 := by
+  intro V _ G _ ht lo hi _ _
+  have h :=
+    """ + chain(SLICES, 4) + """ lo.le hi.le
+  exact h.witness
+
+theorem bound_43 : SparseHalfBound 1 43 :=
+  middle_43 middle_bound_43
+
+theorem erdos_128_constant_43 : Erdos128RationalBound 1 43 :=
+  (rational_iff 1 43).mpr bound_43
+
+end Erdos128
+"""
+    write("../Bound43", out, close=False)
+
+
+def audit43(write):
+    names = [slice_name(*s) for s in SLICES]
+    names.extend(("middle_bound_43", "bound_43", "erdos_128_constant_43"))
+    out = "import Erdos128.Bound43\n\n/- Generated by python.erdos128_sdp.export_lean9. -/\n"
+    for name in names:
+        out += f"#check Erdos128.{name}\n#print axioms Erdos128.{name}\n"
+    out += """
+section
+open Erdos128.Cert Erdos128.Cert9
+set_option maxHeartbeats 1000000000
+set_option maxRecDepth 32000
+
+/- The first inadmissible biased factor digit must fail the packing test. -/
+example : factorsOK 1 [2^41] = false := by decide +kernel
+
+/- Tighten the numerator on the empty eight-board and corrupt one
+   stabilizer sum in each order-nine tier. -/
+example : inspect even221 0 43 221 253 entries0_0 entries0_2 entries0_4 entries0_6 = false := by
+  decide +kernel
+
+example : slotOK rt7 family270_7 dict7 (fun i => m270_7 i + 1) 0 = false := by
+  decide +kernel
+
+example : slotOK rt5 family280_5 dict5 (fun i => m280_5 i + 1) 0 = false := by
+  decide +kernel
+
+end
+
+/- Select by defining module to include private declarations, helpers
+   and data outside the public proof dependencies. -/
+open Lean in
+set_option maxHeartbeats 1000000000 in
+run_cmd do
+  let hdr := (← getEnv).header
+  let allowed := #[`propext, `Classical.choice, `Quot.sound]
+  let mut modules : Nat := 0
+  let mut decls : Nat := 0
+  let mut proofs : Nat := 0
+  let mut slices : Nat := 0
+  let mut results : Nat := 0
+  for mod in hdr.moduleNames, data in hdr.moduleData do
+    if Name.isPrefixOf `Erdos128 mod then
+      modules := modules + 1
+      for decl in data.constants do
+        let deps ← collectAxioms decl.name
+        for dep in deps do
+          unless allowed.contains dep do
+            throwError "{mod} declaration {decl.name} depends on {dep}"
+        decls := decls + 1
+        if let .thmInfo _ := decl then
+          proofs := proofs + 1
+          let n := decl.name.toString
+          let slice := n.startsWith "Erdos128.slice8_" || n.startsWith "Erdos128.slice9_"
+          let result := #[`Erdos128.middle_bound_43, `Erdos128.bound_43,
+            `Erdos128.erdos_128_constant_43].contains decl.name
+          if slice || result then
+            unless allowed.all (fun a => deps.contains a) do
+              throwError "Unexpected dependencies for {decl.name}: {deps}"
+            if slice then slices := slices + 1
+            if result then results := results + 1
+  unless slices == 39 && results == 3 do
+    throwError "Expected 39 slice proofs and 3 results, found {slices} and {results}"
+  logInfo m!"Checked {decls} declarations including {proofs} proofs across {modules} Erdos128 modules."
+"""
+    write("../../AuditBound43", out, close=False)
+
+
+def generate(check=False, *, full=False):
+    if full:
+        validate_cover()
     if not check:
         DEST.mkdir(exist_ok=True)
-    write = partial(emit,check=check)
+    files = {}
+
+    def write(name, text, *, close=True):
+        require(name not in files, f"duplicate module {name}")
+        files[name] = emit(name, text, check=check, close=close)
+
     replay = Replay()
-    drops = catalogue(write,replay.band9.nine)
+    for block in replay.band8.raw:
+        require(list(flag_types(*block.root[:2]).values()) == list(block.keys),
+                "wrong eight-board factor order")
+    drops = np.array(catalogue(write, replay.band9.nine))
+    # Check each deletion multiplicity once, independently of the coefficients.
+    projection = np.zeros((410, 1897), dtype=np.int64)
+    np.add.at(projection, (drops, np.arange(1897)[:, None]), 1)
+    require(np.array_equal(projection, replay.band9.nine.proj.toarray()), "mismatched deletions")
     atlas = {}
     for r in (7,1,3,5):
         layout(write,r)
@@ -704,24 +946,50 @@ def generate(check=False):
         a.dictionary(write)
         a.traces(write,replay.band9.nine)
         atlas[r] = a
-    for l,h in SLICES:
-        blocks, even, odd = unpack_certificate(replay,l,h)
-        crosscheck8(blocks,l,h,even)
-        numeric8(write,l,h,blocks)
-        even_checks(write,l,h,even)
-        roots = (7,) if l == 265 else (1,3,5,7)
-        total = sum(numeric9(write,atlas[r],l,h,blocks) for r in roots)
-        require(np.array_equal(odd,total), "mismatched nine-board scores")
-        projected = total + even[np.array(drops)].sum(axis=1)
-        require(max(projected) < 0, "failed projection")
-        require(np.array_equal(even @ replay.band9.nine.proj.toarray().astype(object),
-                               projected - total), "mismatched deletion scores")
-        print(l, "worst projected score",max(projected),flush=True)
-        checks(write,l,h,roots)
-    pilot(write)
+
+    widths = defaultdict(list)
+    columns = 0
+    for l, h in (SLICES if full else PILOTS):
+        blocks, even, odd, audit, expected = unpack_certificate(replay, l, h)
+        widths[tier(l)].append(audit)
+        crosscheck8(blocks, l, h, even)
+        numeric8(write, l, h, blocks)
+        roots = ROOTS[tier(l)]
+        if roots:
+            even_checks(write, l, h, even)
+            total = sum(numeric9(write, atlas[r], l, h, blocks) for r in roots)
+            require(total.shape == (1897,) and np.array_equal(odd, total),
+                    f"{l}: mismatched nine-board scores")
+            scores = total + even[drops].sum(axis=1)
+            checks(write, l, h, roots)
+        else:
+            scores = even
+            checks8(write, l, h)
+        worst = max(scores)
+        require(worst < 0 and worst == expected, f"{l}: failed projection")
+        columns += len(scores)
+        print(l, len(scores), "hosts, worst projected score", worst, flush=True)
+        slice_proof(write, l, h)
+
+    write("../Pilot43", slice_imports(PILOTS), close=False)
+    if full:
+        bound43(write)
+        audit43(write)
+    for name in TIERS:
+        group = widths[name]
+        if group:
+            print(name, len(group), "max bits (even/odd/scalar)",
+                  *(max(w[key] for w in group).bit_length() for key in ("even", "odd", "scalar")),
+                  "max rows/block", max(w["rows"] for w in group),
+                  "max level", max(w["level"] for w in group),
+                  "max offset bits", max(w["offset"] for w in group).bit_length())
+    print("Verified", columns, "strict inequalities.",
+          "Checked" if check else "Exported", len(files), "files,", sum(files.values()), "bytes.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check",action="store_true",help="check every generated byte without writing")
-    generate(parser.parse_args().check)
+    parser.add_argument("--all", action="store_true", help="export all 39 slices and Bound43")
+    parser.add_argument("--check", action="store_true", help="check every generated byte without writing")
+    args = parser.parse_args()
+    generate(args.check, full=args.all)
