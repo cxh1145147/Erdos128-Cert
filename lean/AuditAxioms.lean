@@ -250,41 +250,97 @@ import Erdos128
 #check Erdos128.middle_50_strict
 #print axioms Erdos128.middle_50_strict
 
-/- Monotonicity, all fourteen closed bands, their assembly and graph interfaces. -/
+/- Monotonicity, all 39 closed 1/43 bands, their assembly, and graph interfaces. -/
 #check Erdos128.Good.mono
 #print axioms Erdos128.Good.mono
 #check Erdos128.SparseHalfBound.mono
 #print axioms Erdos128.SparseHalfBound.mono
 #check Erdos128.middle_5_211
 #print axioms Erdos128.middle_5_211
-#check Erdos128.slice_221
-#print axioms Erdos128.slice_221
-#check Erdos128.slice_270
-#print axioms Erdos128.slice_270
-#check Erdos128.slice_285
-#print axioms Erdos128.slice_285
-#check Erdos128.slice_292
-#print axioms Erdos128.slice_292
-#check Erdos128.slice_297
-#print axioms Erdos128.slice_297
-#check Erdos128.slice_301
-#print axioms Erdos128.slice_301
-#check Erdos128.slice_305
-#print axioms Erdos128.slice_305
-#check Erdos128.slice_310
-#print axioms Erdos128.slice_310
-#check Erdos128.slice_315
-#print axioms Erdos128.slice_315
-#check Erdos128.slice_322
-#print axioms Erdos128.slice_322
-#check Erdos128.slice_330
-#print axioms Erdos128.slice_330
-#check Erdos128.slice_340
-#print axioms Erdos128.slice_340
-#check Erdos128.slice_352
-#print axioms Erdos128.slice_352
-#check Erdos128.slice_370
-#print axioms Erdos128.slice_370
+#check Erdos128.slice8_221_253
+#print axioms Erdos128.slice8_221_253
+#check Erdos128.slice8_253_261
+#print axioms Erdos128.slice8_253_261
+#check Erdos128.slice8_261_264
+#print axioms Erdos128.slice8_261_264
+#check Erdos128.slice8_264_265
+#print axioms Erdos128.slice8_264_265
+#check Erdos128.slice9_265_270
+#print axioms Erdos128.slice9_265_270
+#check Erdos128.slice9_270_272
+#print axioms Erdos128.slice9_270_272
+#check Erdos128.slice9_272_275
+#print axioms Erdos128.slice9_272_275
+#check Erdos128.slice9_275_280
+#print axioms Erdos128.slice9_275_280
+#check Erdos128.slice9_280_284
+#print axioms Erdos128.slice9_280_284
+#check Erdos128.slice9_284_287
+#print axioms Erdos128.slice9_284_287
+#check Erdos128.slice9_287_289
+#print axioms Erdos128.slice9_287_289
+#check Erdos128.slice9_289_291
+#print axioms Erdos128.slice9_289_291
+#check Erdos128.slice9_291_293
+#print axioms Erdos128.slice9_291_293
+#check Erdos128.slice9_293_295
+#print axioms Erdos128.slice9_293_295
+#check Erdos128.slice9_295_297
+#print axioms Erdos128.slice9_295_297
+#check Erdos128.slice9_297_299
+#print axioms Erdos128.slice9_297_299
+#check Erdos128.slice9_299_301
+#print axioms Erdos128.slice9_299_301
+#check Erdos128.slice9_301_304
+#print axioms Erdos128.slice9_301_304
+#check Erdos128.slice9_304_307
+#print axioms Erdos128.slice9_304_307
+#check Erdos128.slice9_307_310
+#print axioms Erdos128.slice9_307_310
+#check Erdos128.slice9_310_312
+#print axioms Erdos128.slice9_310_312
+#check Erdos128.slice9_312_315
+#print axioms Erdos128.slice9_312_315
+#check Erdos128.slice9_315_320
+#print axioms Erdos128.slice9_315_320
+#check Erdos128.slice9_320_328
+#print axioms Erdos128.slice9_320_328
+#check Erdos128.slice9_328_330
+#print axioms Erdos128.slice9_328_330
+#check Erdos128.slice9_330_333
+#print axioms Erdos128.slice9_330_333
+#check Erdos128.slice9_333_337
+#print axioms Erdos128.slice9_333_337
+#check Erdos128.slice9_337_343
+#print axioms Erdos128.slice9_337_343
+#check Erdos128.slice9_343_347
+#print axioms Erdos128.slice9_343_347
+#check Erdos128.slice9_347_349
+#print axioms Erdos128.slice9_347_349
+#check Erdos128.slice8_349_350
+#print axioms Erdos128.slice8_349_350
+#check Erdos128.slice8_350_351
+#print axioms Erdos128.slice8_350_351
+#check Erdos128.slice8_351_352
+#print axioms Erdos128.slice8_351_352
+#check Erdos128.slice8_352_353
+#print axioms Erdos128.slice8_352_353
+#check Erdos128.slice8_353_355
+#print axioms Erdos128.slice8_353_355
+#check Erdos128.slice8_355_357
+#print axioms Erdos128.slice8_355_357
+#check Erdos128.slice8_357_362
+#print axioms Erdos128.slice8_357_362
+#check Erdos128.slice8_362_367
+#print axioms Erdos128.slice8_362_367
+#check Erdos128.slice8_367_377
+#print axioms Erdos128.slice8_367_377
+#check Erdos128.middle_bound_43
+#print axioms Erdos128.middle_bound_43
+#check Erdos128.bound_43
+#print axioms Erdos128.bound_43
+#check Erdos128.erdos_128_constant_43
+#print axioms Erdos128.erdos_128_constant_43
 #check Erdos128.middle_bound_5_211
 #print axioms Erdos128.middle_bound_5_211
 #check Erdos128.bound_5_211
@@ -304,27 +360,45 @@ import Erdos128
 #check Erdos128.Cert.average
 #print axioms Erdos128.Cert.average
 
-/- Changing only the numerator must invalidate this column of the 297 slice. -/
-open Erdos128.Cert in
-example : inspect c297 1 211 297 301 entries0_0 entries0_2 entries0_4 entries0_6 = false := by
+/- Negative controls: inadmissible factor digit, tightened order-8 numerator,
+   and corrupted order-9 stabilizer sums in both order-9 tiers. -/
+section
+open Erdos128.Cert Erdos128.Cert9
+set_option maxHeartbeats 1000000000
+set_option maxRecDepth 32000
+
+example : factorsOK 1 [2^41] = false := by decide +kernel
+
+example : inspect even221 0 43 221 253 entries0_0 entries0_2 entries0_4 entries0_6 = false := by
   decide +kernel
 
-/- Select by defining module so private and generated auxiliary theorems
-   are checked as well, even outside the dependency closure of bound_5_211. -/
+example : slotOK rt7 family270_7 dict7 (fun i => m270_7 i + 1) 0 = false := by
+  decide +kernel
+
+example : slotOK rt5 family280_5 dict5 (fun i => m280_5 i + 1) 0 = false := by
+  decide +kernel
+
+end
+
+/- Select by defining module so private and generated auxiliary declarations
+   are checked as well, even outside the dependency closure of bound_43. -/
 open Lean in
+set_option maxHeartbeats 1000000000 in
 run_cmd do
   let hdr := (← getEnv).header
   let allowed := #[`propext, `Classical.choice, `Quot.sound]
+  let mut decls : Nat := 0
   let mut count : Nat := 0
   let mut modules : Nat := 0
   for mod in hdr.moduleNames, data in hdr.moduleData do
     if Name.isPrefixOf `Erdos128 mod then
       modules := modules + 1
       for decl in data.constants do
-        if let .thmInfo t := decl then
-          for dep in ← collectAxioms t.name do
-            unless allowed.contains dep do
-              throwError "{mod}: {t.name} depends on {dep}"
+        for dep in ← collectAxioms decl.name do
+          unless allowed.contains dep do
+            throwError "{mod}: {decl.name} depends on {dep}"
+        decls := decls + 1
+        if let .thmInfo _ := decl then
           count := count + 1
   if count == 0 then throwError "No project theorems found"
-  logInfo m!"Checked dependencies of {count} theorem declarations in {modules} Erdos128 modules."
+  logInfo m!"Checked {decls} declarations including {count} theorem declarations in {modules} Erdos128 modules."

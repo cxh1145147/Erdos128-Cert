@@ -1,0 +1,566 @@
+Erdos128.Erdos128Conjecture : Prop
+Erdos128.Erdos128RationalBound (num den : ℕ) : Prop
+Erdos128.SparseHalfBound (num den : ℕ) : Prop
+Erdos128.Erdos128At (n : ℕ) : Prop
+Erdos128.blowupC5 (k : ℕ) : SimpleGraph (ZMod 5 × Fin k)
+Erdos128.arc {V : Type} (G : SimpleGraph V) (i j : V) : ℚ
+Erdos128.edges {V : Type} (G : SimpleGraph V) (S : Finset V) : ℚ
+Erdos128.arc_symm {V : Type} (G : SimpleGraph V) (i j : V) : Erdos128.arc G i j = Erdos128.arc G j i
+'Erdos128.arc_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.arc_self {V : Type} (G : SimpleGraph V) (i : V) : Erdos128.arc G i i = 0
+'Erdos128.arc_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.arc_nonneg {V : Type} (G : SimpleGraph V) (i j : V) : 0 ≤ Erdos128.arc G i j
+'Erdos128.arc_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.deg_card {V : Type} (G : SimpleGraph V) (S : Finset V) (v : V) :
+  Erdos128.deg G S v = ↑(Erdos128.near G S v).card
+'Erdos128.deg_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.near_indep {V : Type} (G : SimpleGraph V) (ht : G.CliqueFree 3) (S : Finset V) (v : V) :
+  G.IsIndepSet ↑(Erdos128.near G S v)
+'Erdos128.near_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.sum_near {V : Type} (G : SimpleGraph V) (S T : Finset V) (f : V → ℚ) :
+  ∑ v ∈ S, ∑ w ∈ Erdos128.near G T v, f w = ∑ w ∈ T, f w * Erdos128.deg G S w
+'Erdos128.sum_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.arc_sum {V : Type} [Fintype V] (G : SimpleGraph V) : ∑ v, ∑ u, Erdos128.arc G v u = 2 * ↑G.edgeSet.ncard
+'Erdos128.arc_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.edges_eq {V : Type} (G : SimpleGraph V) (S : Finset V) :
+  Erdos128.edges G S = ↑(SimpleGraph.induce (↑S) G).edgeSet.ncard
+'Erdos128.edges_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.edges_univ {V : Type} [Fintype V] (G : SimpleGraph V) : Erdos128.edges G Finset.univ = ↑G.edgeSet.ncard
+'Erdos128.edges_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.indep_edges {V : Type} (G : SimpleGraph V) {S : Finset V} (hi : G.IsIndepSet ↑S) : Erdos128.edges G S = 0
+'Erdos128.indep_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.FractionalGood {V : Type} [Fintype V] (G : SimpleGraph V) (p q : ℕ) : Prop
+Erdos128.Good {V : Type} [Fintype V] (G : SimpleGraph V) (p q : ℕ) : Prop
+Erdos128.cost {V : Type} [Fintype V] (G : SimpleGraph V) (x : V → ℚ) : ℚ
+Erdos128.blowup {V : Type} (G : SimpleGraph V) (m : ℕ) : SimpleGraph (V × Fin m)
+Erdos128.fiberMean {V : Type} {m : ℕ} (x : V × Fin m → ℚ) (v : V) : ℚ
+Erdos128.rational_iff (num den : ℕ) : Erdos128.Erdos128RationalBound num den ↔ Erdos128.SparseHalfBound num den
+'Erdos128.rational_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.conjecture_iff : Erdos128.Erdos128Conjecture ↔ Erdos128.SparseHalfBound 1 50
+'Erdos128.conjecture_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.half_iff (n s : ℕ) : 2 * s + 1 ≥ n ↔ n / 2 ≤ s
+'Erdos128.half_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.Good.witness {V : Type} [Fintype V] {G : SimpleGraph V} {p q : ℕ} (h : Erdos128.Good G p q) :
+  ∃ S, 2 * S.ncard + 1 ≥ Fintype.card V ∧ q * (SimpleGraph.induce S G).edgeSet.ncard ≤ p * Fintype.card V ^ 2
+'Erdos128.Good.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.mass_mark {V : Type} [Fintype V] (S : Finset V) : ∑ i, Erdos128.mark S i = ↑S.card
+'Erdos128.mass_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.mark_box {V : Type} (S : Finset V) (v : V) : 0 ≤ Erdos128.mark S v ∧ Erdos128.mark S v ≤ 1
+'Erdos128.mark_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.pair_symm {V : Type} [Fintype V] (G : SimpleGraph V) (x y : V → ℚ) :
+  Erdos128.pairCost G x y = Erdos128.pairCost G y x
+'Erdos128.pair_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.pair_add {V : Type} [Fintype V] (G : SimpleGraph V) (x z y : V → ℚ) :
+  Erdos128.pairCost G (fun v => x v + z v) y = Erdos128.pairCost G x y + Erdos128.pairCost G z y
+'Erdos128.pair_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.pair_scale {V : Type} [Fintype V] (G : SimpleGraph V) (r : ℚ) (x y : V → ℚ) :
+  Erdos128.pairCost G (fun v => r * x v) y = r * Erdos128.pairCost G x y
+'Erdos128.pair_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.cost_scale {V : Type} [Fintype V] (G : SimpleGraph V) (r : ℚ) (x : V → ℚ) :
+  (Erdos128.cost G fun v => r * x v) = r ^ 2 * Erdos128.cost G x
+'Erdos128.cost_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.cost_add {V : Type} [Fintype V] (G : SimpleGraph V) (x z : V → ℚ) :
+  (Erdos128.cost G fun v => x v + z v) = Erdos128.cost G x + Erdos128.pairCost G z x + Erdos128.cost G z
+'Erdos128.cost_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.pair_mark {V : Type} [Fintype V] (G : SimpleGraph V) (S T : Finset V) :
+  Erdos128.pairCost G (Erdos128.mark S) (Erdos128.mark T) = ∑ v ∈ S, Erdos128.deg G T v
+'Erdos128.pair_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.cost_mark {V : Type} [Fintype V] (G : SimpleGraph V) (S : Finset V) :
+  Erdos128.cost G (Erdos128.mark S) = Erdos128.edges G S
+'Erdos128.cost_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.cost_mono {V : Type} [Fintype V] (G : SimpleGraph V) {x y : V → ℚ} (hx : ∀ (v : V), 0 ≤ x v)
+  (h : ∀ (v : V), x v ≤ y v) : Erdos128.cost G x ≤ Erdos128.cost G y
+'Erdos128.cost_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.cost_nonneg {V : Type} [Fintype V] (G : SimpleGraph V) {x : V → ℚ} (hx : ∀ (v : V), 0 ≤ x v) :
+  0 ≤ Erdos128.cost G x
+'Erdos128.cost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.pair_bump {V : Type} [Fintype V] (G : SimpleGraph V) (i : V) (t : ℚ) (x : V → ℚ) :
+  Erdos128.pairCost G (Erdos128.bump i t) x = t * Erdos128.slope G x i
+'Erdos128.pair_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.cost_bump {V : Type} [Fintype V] (G : SimpleGraph V) (i : V) (t : ℚ) (x : V → ℚ) :
+  (Erdos128.cost G fun v => x v + Erdos128.bump i t v) = Erdos128.cost G x + t * Erdos128.slope G x i
+'Erdos128.cost_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.cost_shift {V : Type} [Fintype V] (G : SimpleGraph V) (x : V → ℚ) (i j : V) (t : ℚ) :
+  Erdos128.cost G (Erdos128.shift x i j t) =
+    Erdos128.cost G x + t * (Erdos128.slope G x i - Erdos128.slope G x j) - Erdos128.arc G i j * t ^ 2
+'Erdos128.cost_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.compress_step {V : Type} [Fintype V] (G : SimpleGraph V) (x : V → ℚ) (hx : ∀ (v : V), 0 ≤ x v ∧ x v ≤ 1)
+  {i j : V} (hi : i ∈ Erdos128.interior x) (hj : j ∈ Erdos128.interior x) (hne : i ≠ j)
+  (hd : Erdos128.slope G x i ≤ Erdos128.slope G x j) :
+  ∃ y,
+    (∀ (v : V), 0 ≤ y v ∧ y v ≤ 1) ∧
+      ∑ v, y v = ∑ v, x v ∧
+        (∀ (v : V), x v = 0 → y v = 0) ∧
+          Erdos128.cost G y ≤ Erdos128.cost G x ∧ (Erdos128.interior y).card < (Erdos128.interior x).card
+'Erdos128.compress_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.compress {V : Type} [Fintype V] (G : SimpleGraph V) (x : V → ℚ) (hx : ∀ (v : V), 0 ≤ x v ∧ x v ≤ 1) :
+  ∃ y,
+    (∀ (v : V), 0 ≤ y v ∧ y v ≤ 1) ∧
+      ∑ v, y v = ∑ v, x v ∧
+        (∀ (v : V), x v = 0 → y v = 0) ∧
+          Erdos128.cost G y ≤ Erdos128.cost G x ∧ ∀ i ∈ Erdos128.interior y, ∀ j ∈ Erdos128.interior y, i = j
+'Erdos128.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.round_down {V : Type} [Fintype V] (G : SimpleGraph V) (k : ℕ) (x : V → ℚ) (hx : ∀ (v : V), 0 ≤ x v ∧ x v ≤ 1)
+  (hm : ↑k ≤ ∑ v, x v) :
+  ∃ S, S.ncard = k ∧ S ⊆ {v | x v ≠ 0} ∧ ↑(SimpleGraph.induce S G).edgeSet.ncard ≤ Erdos128.cost G x
+'Erdos128.round_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.round_half {V : Type} [Fintype V] (G : SimpleGraph V) (x : V → ℚ) (hx : ∀ (v : V), 0 ≤ x v ∧ x v ≤ 1)
+  (hm : ↑(Fintype.card V) ≤ 2 * ∑ v, x v) :
+  ∃ S,
+    S.ncard = Fintype.card V / 2 ∧
+      2 * S.ncard + 1 ≥ Fintype.card V ∧ ↑(SimpleGraph.induce S G).edgeSet.ncard ≤ Erdos128.cost G x
+'Erdos128.round_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.good_of_fractional {V : Type} [Fintype V] (G : SimpleGraph V) (p q : ℕ) (x : V → ℚ)
+  (hx : ∀ (v : V), 0 ≤ x v ∧ x v ≤ 1) (hm : ↑(Fintype.card V) ≤ 2 * ∑ v, x v)
+  (hc : ↑q * Erdos128.cost G x ≤ ↑p * ↑(Fintype.card V) ^ 2) : Erdos128.Good G p q
+'Erdos128.good_of_fractional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.pullback_free {V W : Type} {G : SimpleGraph V} {k : ℕ} (f : W → V) (ht : G.CliqueFree k) :
+  (SimpleGraph.comap f G).CliqueFree k
+'Erdos128.pullback_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.blowup_free {V : Type} (G : SimpleGraph V) (m : ℕ) (ht : G.CliqueFree 3) : (Erdos128.blowup G m).CliqueFree 3
+'Erdos128.blowup_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.blowup_cost {V : Type} [Fintype V] (G : SimpleGraph V) {m : ℕ} (x : V × Fin m → ℚ) :
+  Erdos128.cost (Erdos128.blowup G m) x = Erdos128.cost G (Erdos128.fiberMass x)
+'Erdos128.blowup_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.blowup_mean {V : Type} [Fintype V] (G : SimpleGraph V) {m : ℕ} (hm : 0 < m) (x : V × Fin m → ℚ)
+  (hx : ∀ (v : V × Fin m), 0 ≤ x v ∧ x v ≤ 1) :
+  (∀ (v : V), 0 ≤ Erdos128.fiberMean x v ∧ Erdos128.fiberMean x v ≤ 1) ∧
+    ∑ v, x v = ↑m * ∑ v, Erdos128.fiberMean x v ∧
+      Erdos128.cost (Erdos128.blowup G m) x = ↑m ^ 2 * Erdos128.cost G (Erdos128.fiberMean x)
+'Erdos128.blowup_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.blowup_lift {V : Type} [Fintype V] (G : SimpleGraph V) (m : ℕ) (x : V → ℚ) :
+  ∑ v, x v.1 = ↑m * ∑ v, x v ∧ (Erdos128.cost (Erdos128.blowup G m) fun v => x v.1) = ↑m ^ 2 * Erdos128.cost G x
+'Erdos128.blowup_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.blowup_round {V : Type} [Fintype V] (G : SimpleGraph V) {m : ℕ} (hm : 0 < m) (S : Set (V × Fin m))
+  (hs : 2 * S.ncard + 1 ≥ Fintype.card (V × Fin m)) :
+  ∃ T,
+    T.ncard = Fintype.card V / 2 ∧
+      m ^ 2 * (SimpleGraph.induce T G).edgeSet.ncard ≤ (SimpleGraph.induce S (Erdos128.blowup G m)).edgeSet.ncard
+'Erdos128.blowup_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.blowup_transfer_gap {V : Type} [Fintype V] (G : SimpleGraph V) {m p q : ℕ} (hm : 0 < m) (S : Set (V × Fin m))
+  (hs : 2 * S.ncard + 1 ≥ Fintype.card (V × Fin m))
+  (he : q * (SimpleGraph.induce S (Erdos128.blowup G m)).edgeSet.ncard < p * Fintype.card (V × Fin m) ^ 2 + m ^ 2) :
+  Erdos128.Good G p q
+'Erdos128.blowup_transfer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.blowup_transfer {V : Type} [Fintype V] (G : SimpleGraph V) {m p q : ℕ} (hm : 0 < m) (S : Set (V × Fin m))
+  (hs : 2 * S.ncard + 1 ≥ Fintype.card (V × Fin m))
+  (he : q * (SimpleGraph.induce S (Erdos128.blowup G m)).edgeSet.ncard ≤ p * Fintype.card (V × Fin m) ^ 2) :
+  Erdos128.Good G p q
+'Erdos128.blowup_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.sparseHalfBound_transfer (p q : ℕ)
+  (cert :
+    ∀ (W : Type) [inst : Fintype W] (H : SimpleGraph W),
+      H.CliqueFree 3 →
+        ∃ m,
+          0 < m ∧
+            ∃ S,
+              2 * S.ncard + 1 ≥ Fintype.card (W × Fin m) ∧
+                q * (SimpleGraph.induce S (Erdos128.blowup H m)).edgeSet.ncard <
+                  p * Fintype.card (W × Fin m) ^ 2 + m ^ 2) :
+  Erdos128.SparseHalfBound p q
+'Erdos128.sparseHalfBound_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.FractionalGood.good {V : Type} [Fintype V] {G : SimpleGraph V} {p q : ℕ} (h : Erdos128.FractionalGood G p q) :
+  Erdos128.Good G p q
+'Erdos128.FractionalGood.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.fractional_blowup_iff {V : Type} [Fintype V] (G : SimpleGraph V) (p q m : ℕ) (hm : 0 < m) :
+  Erdos128.FractionalGood (Erdos128.blowup G m) p q ↔ Erdos128.FractionalGood G p q
+'Erdos128.fractional_blowup_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.sparseHalfBound_iff_fractional (p q : ℕ) :
+  Erdos128.SparseHalfBound p q ↔
+    ∀ (W : Type) [inst : Fintype W] (H : SimpleGraph W), H.CliqueFree 3 → Erdos128.FractionalGood H p q
+'Erdos128.sparseHalfBound_iff_fractional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.LeastAt {W : Type} (G : SimpleGraph W) (s e : ℕ) : Prop
+Erdos128.Tight {V : Type} [Fintype V] (G : SimpleGraph V) (k : ℕ) : Prop
+Erdos128.cycle5 : SimpleGraph (ZMod 5)
+Erdos128.petersenGraph : SimpleGraph (Bool × ZMod 5)
+Erdos128.blowupPetersen (k : ℕ) : SimpleGraph ((Bool × ZMod 5) × Fin k)
+Erdos128.cycle5_free : Erdos128.cycle5.CliqueFree 3
+'Erdos128.cycle5_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.blowupC5_eq (k : ℕ) : Erdos128.blowupC5 k = Erdos128.blowup Erdos128.cycle5 k
+'Erdos128.blowupC5_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.blowupC5_free (k : ℕ) : (Erdos128.blowupC5 k).CliqueFree 3
+'Erdos128.blowupC5_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.cycle5_cost (x : ZMod 5 → ℚ) :
+  Erdos128.cost Erdos128.cycle5 x = x 0 * x 1 + x 1 * x 2 + x 2 * x 3 + x 3 * x 4 + x 4 * x 0
+'Erdos128.cycle5_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.cycle5_lower (x : ZMod 5 → ℚ) (k : ℚ) (hx : ∀ (i : ZMod 5), 0 ≤ x i ∧ x i ≤ k) :
+  k * (∑ i, x i - 2 * k) ≤ Erdos128.cost Erdos128.cycle5 x
+'Erdos128.cycle5_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.blowupC5_exact (k : ℕ) : Erdos128.LeastAt (Erdos128.blowupC5 k) (5 * k / 2) (k * (k / 2))
+'Erdos128.blowupC5_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.petersenGraph_free : Erdos128.petersenGraph.CliqueFree 3
+'Erdos128.petersenGraph_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.blowupPetersen_free (k : ℕ) : (Erdos128.blowupPetersen k).CliqueFree 3
+'Erdos128.blowupPetersen_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.petersen_cost (x : Bool × ZMod 5 → ℚ) :
+  Erdos128.cost Erdos128.petersenGraph x =
+    x (false, 0) * x (false, 1) + x (false, 1) * x (false, 2) + x (false, 2) * x (false, 3) +
+                            x (false, 3) * x (false, 4) +
+                          x (false, 4) * x (false, 0) +
+                        x (true, 0) * x (true, 2) +
+                      x (true, 2) * x (true, 4) +
+                    x (true, 4) * x (true, 1) +
+                  x (true, 1) * x (true, 3) +
+                x (true, 3) * x (true, 0) +
+              x (false, 0) * x (true, 0) +
+            x (false, 1) * x (true, 1) +
+          x (false, 2) * x (true, 2) +
+        x (false, 3) * x (true, 3) +
+      x (false, 4) * x (true, 4)
+'Erdos128.petersen_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.petersen_five (S : Set (Bool × ZMod 5)) (hs : S.ncard = 5) :
+  2 ≤ (SimpleGraph.induce S Erdos128.petersenGraph).edgeSet.ncard
+'Erdos128.petersen_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.blowupPetersen_exact (k : ℕ) : Erdos128.LeastAt (Erdos128.blowupPetersen k) (5 * k) (2 * k ^ 2)
+'Erdos128.blowupPetersen_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.blowupC5_tight (k : ℕ) : Erdos128.Tight (Erdos128.blowupC5 (2 * k)) k
+'Erdos128.blowupC5_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.blowupPetersen_tight (k : ℕ) : Erdos128.Tight (Erdos128.blowupPetersen k) k
+'Erdos128.blowupPetersen_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.sparseHalf_constant_necessary (p q : ℕ) (h : Erdos128.SparseHalfBound p q) : q ≤ 50 * p
+'Erdos128.sparseHalf_constant_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.Low.Admissible (H : ℚ → ℚ) : Prop
+Erdos128.Low.quartic (c A B t : ℚ) : ℚ
+Erdos128.Low.quartic_admissible (c A B : ℚ) (hB : 0 < B) (hBA : B ≤ A) (hAc : A ≤ c) (hc : 16 * c ≤ 1)
+  (hcv : 3 * A ^ 2 ≤ 16 * B * c) (hk : ∀ (t : ℚ), 0 ≤ t → t ≤ 1 → ∃ b, 0 ≤ Erdos128.Low.certificate c A B t b) :
+  Erdos128.Low.Admissible (Erdos128.Low.quartic c A B)
+'Erdos128.Low.quartic_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.Low.of_admissible {V : Type} [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3) (p q : ℕ) (H : ℚ → ℚ)
+  (hH : Erdos128.Low.Admissible H) (hzero : 0 ≤ H 0) (htarget : ↑q * H 0 ≤ 2 * ↑p)
+  (he : 2 * ↑G.edgeSet.ncard ≤ H 1 * ↑(Fintype.card V) ^ 2) : Erdos128.Good G p q
+'Erdos128.Low.of_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.low_density_param {V : Type} [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3) (p q d : ℕ) (c A B : ℚ)
+  (hadm : Erdos128.Low.Admissible (Erdos128.Low.quartic c A B)) (hc : 0 ≤ c) (htarget : ↑q * c ≤ 2 * ↑p)
+  (hend : ↑d / 1000 ≤ 5 * c - A + B) (he : 2000 * G.edgeSet.ncard ≤ d * Fintype.card V ^ 2) : Erdos128.Good G p q
+'Erdos128.low_density_param' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.low_density_42 {V : Type} [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3)
+  (he : 2000 * G.edgeSet.ncard ≤ 228 * Fintype.card V ^ 2) : Erdos128.Good G 1 42
+'Erdos128.low_density_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.low_density_43 {V : Type} [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3)
+  (he : 2000 * G.edgeSet.ncard ≤ 221 * Fintype.card V ^ 2) : Erdos128.Good G 1 43
+'Erdos128.low_density_43' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.low_density_23_1000 {V : Type} [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3)
+  (he : 2000 * G.edgeSet.ncard ≤ 218 * Fintype.card V ^ 2) : Erdos128.Good G 23 1000
+'Erdos128.low_density_23_1000' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.low_density_44 {V : Type} [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3)
+  (he : 2000 * G.edgeSet.ncard ≤ 215 * Fintype.card V ^ 2) : Erdos128.Good G 1 44
+'Erdos128.low_density_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.low_density_45 {V : Type} [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3)
+  (he : 2000 * G.edgeSet.ncard ≤ 209 * Fintype.card V ^ 2) : Erdos128.Good G 1 45
+'Erdos128.low_density_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.low_density_50 {V : Type} [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3)
+  (he : 2000 * G.edgeSet.ncard ≤ 184 * Fintype.card V ^ 2) : Erdos128.Good G 1 50
+'Erdos128.low_density_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.low_density_23_250 {V : Type} [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3)
+  (he : 250 * G.edgeSet.ncard ≤ 23 * Fintype.card V ^ 2) : Erdos128.Good G 1 50
+'Erdos128.low_density_23_250' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.low_density_exact_50 (V : Type) [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3)
+  (he : 250 * G.edgeSet.ncard ≤ 23 * Fintype.card V ^ 2) :
+  ∃ V', 2 * V'.ncard + 1 ≥ Fintype.card V ∧ 50 * (SimpleGraph.induce V' G).edgeSet.ncard ≤ Fintype.card V ^ 2
+'Erdos128.low_density_exact_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.expansionBound (t : ℚ) : ℚ
+Erdos128.heavy_independent {V : Type} (G : SimpleGraph V) (ht : G.CliqueFree 3) (B C : Finset V)
+  (h : ∀ v ∈ C, ↑B.card / 2 < Erdos128.deg G B v) : G.IsIndepSet ↑C
+'Erdos128.heavy_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.independent_expansion {V : Type} [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3)
+  (ha : G.indepNum ≤ Fintype.card V / 2) :
+  ∃ S s,
+    S.ncard = Fintype.card V / 2 ∧
+      ↑G.indepNum ≤ s ∧
+        s ≤ ↑(Fintype.card V) / 2 ∧
+          ↑(SimpleGraph.induce S G).edgeSet.ncard ≤
+            (↑(Fintype.card V) / 2 - ↑G.indepNum) * (s - ↑G.indepNum) + s / 2 * (↑(Fintype.card V) / 2 - s)
+'Erdos128.independent_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.expansionBound_large {t : ℚ} (h : 3 / 8 ≤ t) : Erdos128.expansionBound t = t / 2 * (1 / 2 - t)
+'Erdos128.expansionBound_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.expansionBound_small {t : ℚ} (h : t ≤ 3 / 8) : Erdos128.expansionBound t = 9 / 32 - 5 / 4 * t + 3 / 2 * t ^ 2
+'Erdos128.expansionBound_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.good_of_indepNum {V : Type} [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3) (p q : ℕ) (t : ℚ)
+  (ha : t * ↑(Fintype.card V) ≤ ↑G.indepNum) (hc : ↑q * Erdos128.expansionBound t ≤ ↑p) : Erdos128.Good G p q
+'Erdos128.good_of_indepNum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.maxDegree_le_indepNum {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3) :
+  G.maxDegree ≤ G.indepNum
+'Erdos128.maxDegree_le_indepNum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.good_of_maxDegree {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (p q : ℕ) (t : ℚ) (hd : t * ↑(Fintype.card V) ≤ ↑G.maxDegree) (hc : ↑q * Erdos128.expansionBound t ≤ ↑p) :
+  Erdos128.Good G p q
+'Erdos128.good_of_maxDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.high_density {V : Type} [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3) (p q : ℕ) (t : ℚ)
+  (hc : ↑q * Erdos128.expansionBound t ≤ ↑p) (he : t * ↑(Fintype.card V) ^ 2 ≤ 2 * ↑G.edgeSet.ncard) :
+  Erdos128.Good G p q
+'Erdos128.high_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.indep_degree_reduction {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (p q : ℕ) (t : ℚ) (hc : ↑q * Erdos128.expansionBound t ≤ ↑p) (h : ¬Erdos128.Good G p q) :
+  ↑G.indepNum < t * ↑(Fintype.card V) ∧ ↑G.maxDegree < t * ↑(Fintype.card V)
+'Erdos128.indep_degree_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.high_density_param {V : Type} [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3) (p q d : ℕ)
+  (hc : ↑q * Erdos128.expansionBound (↑d / 1000) ≤ ↑p) (he : 2000 * G.edgeSet.ncard ≥ d * Fintype.card V ^ 2) :
+  Erdos128.Good G p q
+'Erdos128.high_density_param' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.high_density_42 {V : Type} [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3)
+  (he : 2000 * G.edgeSet.ncard ≥ 373 * Fintype.card V ^ 2) : Erdos128.Good G 1 42
+'Erdos128.high_density_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.reduction_42 {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (h : ¬Erdos128.Good G 1 42) : 1000 * G.indepNum < 373 * Fintype.card V ∧ 1000 * G.maxDegree < 373 * Fintype.card V
+'Erdos128.reduction_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.high_density_43 {V : Type} [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3)
+  (he : 2000 * G.edgeSet.ncard ≥ 377 * Fintype.card V ^ 2) : Erdos128.Good G 1 43
+'Erdos128.high_density_43' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.reduction_43 {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (h : ¬Erdos128.Good G 1 43) : 1000 * G.indepNum < 377 * Fintype.card V ∧ 1000 * G.maxDegree < 377 * Fintype.card V
+'Erdos128.reduction_43' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.high_density_23_1000 {V : Type} [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3)
+  (he : 2000 * G.edgeSet.ncard ≥ 379 * Fintype.card V ^ 2) : Erdos128.Good G 23 1000
+'Erdos128.high_density_23_1000' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.reduction_23_1000 {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (h : ¬Erdos128.Good G 23 1000) : 1000 * G.indepNum < 379 * Fintype.card V ∧ 1000 * G.maxDegree < 379 * Fintype.card V
+'Erdos128.reduction_23_1000' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.high_density_44 {V : Type} [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3)
+  (he : 2000 * G.edgeSet.ncard ≥ 381 * Fintype.card V ^ 2) : Erdos128.Good G 1 44
+'Erdos128.high_density_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.reduction_44 {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (h : ¬Erdos128.Good G 1 44) : 1000 * G.indepNum < 381 * Fintype.card V ∧ 1000 * G.maxDegree < 381 * Fintype.card V
+'Erdos128.reduction_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.high_density_45 {V : Type} [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3)
+  (he : 2000 * G.edgeSet.ncard ≥ 385 * Fintype.card V ^ 2) : Erdos128.Good G 1 45
+'Erdos128.high_density_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.reduction_45 {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (h : ¬Erdos128.Good G 1 45) : 1000 * G.indepNum < 385 * Fintype.card V ∧ 1000 * G.maxDegree < 385 * Fintype.card V
+'Erdos128.reduction_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.high_density_50 {V : Type} [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3)
+  (he : 2000 * G.edgeSet.ncard ≥ 400 * Fintype.card V ^ 2) : Erdos128.Good G 1 50
+'Erdos128.high_density_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.reduction_50 {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (h : ¬Erdos128.Good G 1 50) : 1000 * G.indepNum < 400 * Fintype.card V ∧ 1000 * G.maxDegree < 400 * Fintype.card V
+'Erdos128.reduction_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.high_density_exact_50 (V : Type) [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3)
+  (he : 10000 * G.edgeSet.ncard ≥ 1999 * Fintype.card V ^ 2) : Erdos128.Good G 1 50
+'Erdos128.high_density_exact_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.high_density_exact_50_raw (V : Type) [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3)
+  (he : 10000 * G.edgeSet.ncard ≥ 1999 * Fintype.card V ^ 2) :
+  ∃ V', 2 * V'.ncard + 1 ≥ Fintype.card V ∧ 50 * (SimpleGraph.induce V' G).edgeSet.ncard ≤ Fintype.card V ^ 2
+'Erdos128.high_density_exact_50_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.exact_density_regimes (V : Type) [Fintype V] (G : SimpleGraph V) (ht : G.CliqueFree 3)
+  (he : 250 * G.edgeSet.ncard ≤ 23 * Fintype.card V ^ 2 ∨ 10000 * G.edgeSet.ncard ≥ 1999 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 50
+'Erdos128.exact_density_regimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.MiddleBound (p q lo hi : ℕ) : Prop
+Erdos128.MiddleBound50Strict : Prop
+Erdos128.sparseHalfBound_of_middle {p q lo hi : ℕ}
+  (low :
+    ∀ {V : Type} [inst : Fintype V] (G : SimpleGraph V),
+      G.CliqueFree 3 → 2000 * G.edgeSet.ncard ≤ lo * Fintype.card V ^ 2 → Erdos128.Good G p q)
+  (high :
+    ∀ {V : Type} [inst : Fintype V] (G : SimpleGraph V),
+      G.CliqueFree 3 → 2000 * G.edgeSet.ncard ≥ hi * Fintype.card V ^ 2 → Erdos128.Good G p q)
+  (caps :
+    ∀ {V : Type} [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+      G.CliqueFree 3 →
+        ¬Erdos128.Good G p q → 1000 * G.indepNum < hi * Fintype.card V ∧ 1000 * G.maxDegree < hi * Fintype.card V)
+  (mid : Erdos128.MiddleBound p q lo hi) : Erdos128.SparseHalfBound p q
+'Erdos128.sparseHalfBound_of_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.middle_42 (h : Erdos128.MiddleBound 1 42 228 373) : Erdos128.SparseHalfBound 1 42
+'Erdos128.middle_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.middle_43 (h : Erdos128.MiddleBound 1 43 221 377) : Erdos128.SparseHalfBound 1 43
+'Erdos128.middle_43' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.middle_23_1000 (h : Erdos128.MiddleBound 23 1000 218 379) : Erdos128.SparseHalfBound 23 1000
+'Erdos128.middle_23_1000' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.middle_44 (h : Erdos128.MiddleBound 1 44 215 381) : Erdos128.SparseHalfBound 1 44
+'Erdos128.middle_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.middle_45 (h : Erdos128.MiddleBound 1 45 209 385) : Erdos128.SparseHalfBound 1 45
+'Erdos128.middle_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.middle_50 (h : Erdos128.MiddleBound 1 50 184 400) : Erdos128.SparseHalfBound 1 50
+'Erdos128.middle_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.middle_50_strict (h : Erdos128.MiddleBound50Strict) : Erdos128.SparseHalfBound 1 50
+'Erdos128.middle_50_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.Good.mono {V : Type} [Fintype V] {G : SimpleGraph V} {p q p' q' : ℕ} (hg : Erdos128.Good G p q) (hq : 0 < q)
+  (h : p * q' ≤ p' * q) : Erdos128.Good G p' q'
+'Erdos128.Good.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.SparseHalfBound.mono {p q p' q' : ℕ} (hb : Erdos128.SparseHalfBound p q) (hq : 0 < q) (h : p * q' ≤ p' * q) :
+  Erdos128.SparseHalfBound p' q'
+'Erdos128.SparseHalfBound.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.middle_5_211 (h : Erdos128.MiddleBound 5 211 221 377) : Erdos128.SparseHalfBound 5 211
+'Erdos128.middle_5_211' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice8_221_253 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 221 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 253 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice8_221_253' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice8_253_261 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 253 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 261 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice8_253_261' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice8_261_264 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 261 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 264 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice8_261_264' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice8_264_265 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 264 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 265 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice8_264_265' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_265_270 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 265 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 270 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_265_270' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_270_272 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 270 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 272 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_270_272' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_272_275 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 272 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 275 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_272_275' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_275_280 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 275 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 280 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_275_280' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_280_284 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 280 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 284 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_280_284' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_284_287 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 284 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 287 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_284_287' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_287_289 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 287 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 289 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_287_289' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_289_291 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 289 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 291 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_289_291' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_291_293 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 291 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 293 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_291_293' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_293_295 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 293 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 295 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_293_295' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_295_297 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 295 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 297 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_295_297' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_297_299 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 297 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 299 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_297_299' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_299_301 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 299 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 301 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_299_301' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_301_304 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 301 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 304 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_301_304' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_304_307 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 304 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 307 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_304_307' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_307_310 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 307 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 310 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_307_310' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_310_312 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 310 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 312 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_310_312' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_312_315 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 312 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 315 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_312_315' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_315_320 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 315 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 320 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_315_320' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_320_328 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 320 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 328 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_320_328' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_328_330 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 328 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 330 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_328_330' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_330_333 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 330 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 333 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_330_333' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_333_337 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 333 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 337 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_333_337' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_337_343 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 337 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 343 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_337_343' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_343_347 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 343 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 347 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_343_347' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice9_347_349 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 347 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 349 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice9_347_349' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice8_349_350 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 349 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 350 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice8_349_350' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice8_350_351 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 350 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 351 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice8_350_351' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice8_351_352 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 351 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 352 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice8_351_352' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice8_352_353 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 352 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 353 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice8_352_353' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice8_353_355 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 353 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 355 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice8_353_355' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice8_355_357 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 355 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 357 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice8_355_357' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice8_357_362 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 357 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 362 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice8_357_362' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice8_362_367 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 362 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 367 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice8_362_367' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.slice8_367_377 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (ht : G.CliqueFree 3)
+  (hlo : 367 * Fintype.card V ^ 2 ≤ 2000 * G.edgeSet.ncard) (hhi : 2000 * G.edgeSet.ncard ≤ 377 * Fintype.card V ^ 2) :
+  Erdos128.Good G 1 43
+'Erdos128.slice8_367_377' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.middle_bound_43 : Erdos128.MiddleBound 1 43 221 377
+'Erdos128.middle_bound_43' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.bound_43 : Erdos128.SparseHalfBound 1 43
+'Erdos128.bound_43' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.erdos_128_constant_43 : Erdos128.Erdos128RationalBound 1 43
+'Erdos128.erdos_128_constant_43' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.middle_bound_5_211 : Erdos128.MiddleBound 5 211 221 377
+'Erdos128.middle_bound_5_211' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.bound_5_211 : Erdos128.SparseHalfBound 5 211
+'Erdos128.bound_5_211' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.erdos_128_constant_5_211 : Erdos128.Erdos128RationalBound 5 211
+'Erdos128.erdos_128_constant_5_211' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.middle_bound_42 : Erdos128.MiddleBound 1 42 228 373
+'Erdos128.middle_bound_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.bound_42 : Erdos128.SparseHalfBound 1 42
+'Erdos128.bound_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.erdos_128_constant_42 : Erdos128.Erdos128RationalBound 1 42
+'Erdos128.erdos_128_constant_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.Cert.classify_comap {V : Type} {G : SimpleGraph V} (ht : G.CliqueFree 3) (f : Fin 8 → V) :
+  ∃ i, Nonempty (SimpleGraph.comap f G ≃g Erdos128.Cert.rep8 i)
+'Erdos128.Cert.classify_comap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.Cert.rep8_free (i : Fin 410) : (Erdos128.Cert.rep8 i).CliqueFree 3
+'Erdos128.Cert.rep8_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.Cert.average {V : Type} [Fintype V] (G : SimpleGraph V) (F : SimpleGraph (Fin 8) → ℚ) :
+  ∑ f, F (SimpleGraph.comap f G) = 1 / ↑(Nat.factorial 8) * ∑ f, ∑ p, F (SimpleGraph.comap (⇑p) (SimpleGraph.comap f G))
+'Erdos128.Cert.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 222421 declarations including 207136 theorem declarations in 444 Erdos128 modules.

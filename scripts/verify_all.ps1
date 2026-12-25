@@ -4,8 +4,9 @@
     Full verification pipeline for Erdos128-Cert.
 .DESCRIPTION
     1. Verifies the frozen TCB Spec.lean SHA-256 (LF-normalized bytes).
-    2. Scans lean/Erdos128.lean, lean/Erdos128 (recursively) and lean/AuditAxioms.lean for
-       forbidden tokens, after stripping Lean line and block comments.
+    2. Scans lean/Erdos128.lean, lean/Erdos128 (recursively), lean/AuditAxioms.lean,
+       lean/AuditBound43.lean, and lean/AuditPilot43.lean (all 448 project Lean files)
+       for forbidden tokens, after stripping Lean line and block comments.
     3. Builds the Erdos128 Lean library.
     4. Type-checks AuditAxioms.lean against the built library.
     5. With -FreshReplay, re-checks the compiled environment via
@@ -155,7 +156,7 @@ if ($ActualSha -ne $ExpectedSha) {
 }
 Write-Host "      OK ($ActualSha)"
 
-Write-Host "[2/$TotalSteps] Scanning the Erdos128 entry point, modules and AuditAxioms.lean for forbidden tokens..."
+Write-Host "[2/$TotalSteps] Scanning all project Lean files (Erdos128.lean, Erdos128/**, Audit*.lean) for forbidden tokens..."
 if (-not (Test-Path -LiteralPath $ErdosDir)) { throw "Missing $ErdosDir" }
 if (-not (Test-Path -LiteralPath $AuditPath)) { throw "Missing $AuditPath" }
 
@@ -163,8 +164,14 @@ $ScanFiles = @()
 $ScanFiles += Get-Item -LiteralPath (Join-Path $LeanDir 'Erdos128.lean')
 $ScanFiles += Get-ChildItem -LiteralPath $ErdosDir -Recurse -File -Filter '*.lean'
 $ScanFiles += Get-Item -LiteralPath $AuditPath
+foreach ($ExtraAudit in @('AuditBound43.lean', 'AuditPilot43.lean')) {
+    $ExtraPath = Join-Path $LeanDir $ExtraAudit
+    if (Test-Path -LiteralPath $ExtraPath) {
+        $ScanFiles += Get-Item -LiteralPath $ExtraPath
+    }
+}
 
-$ForbiddenPattern = '\b(sorry|admit|native_decide|axiom)\b|\bLean\.ofReduceBool\b'
+$ForbiddenPattern = '\b(sorry|admit|native_decide|axiom|implemented_by|extern|unsafe)\b|\bLean\.ofReduceBool\b'
 $CandidatePattern = $ForbiddenPattern.Replace('\b', '')
 $Hits = @()
 foreach ($File in $ScanFiles) {
