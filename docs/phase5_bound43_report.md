@@ -1,15 +1,15 @@
-# Phase 5 Final Report · Pure-Kernel Lean 4 Proof of `1/43` (Phase 1.5 Compressed & Zero-Mathlib Decoupled)
+# Phase 5 Final Report · Pure-Kernel Lean 4 Proof of `1/43` (Sub-80 MB Elaborated Compression & Zero-Mathlib Decoupled)
 
-**`Erdos128.bound_43 : SparseHalfBound 1 43` and `Erdos128.erdos_128_constant_43 : Erdos128RationalBound 1 43` are fully built, axiom-audited across all 420 `Erdos128` modules, and replayed module-by-module via Lean 4.35.0's standalone `leanchecker` on Linux (WSL2).**
+**`Erdos128.bound_43 : SparseHalfBound 1 43` and `Erdos128.erdos_128_constant_43 : Erdos128RationalBound 1 43` are fully built, axiom-audited across all 427 `Erdos128` modules, and replayed module-by-module via Lean 4.35.0's standalone `leanchecker` on Linux (WSL2).**
 
 All 39 closed density bands covering `[221/1000, 377/1000]` are assembled directly in [Bound43.lean](../lean/Erdos128/Bound43.lean) and combined with the pure-kernel outer reductions (`low_density_43` in [LowDensity.lean](../lean/Erdos128/LowDensity.lean), `high_density_43` and `reduction_43` in [HighDensityIndep.lean](../lean/Erdos128/HighDensityIndep.lean), consumed by [Middle.lean](../lean/Erdos128/Middle.lean)) to prove unconditionally for every finite triangle-free simple graph $G$ on $n \ge 0$ vertices that there exists $S \subseteq V$ with $2|S| + 1 \ge n$ and $43\,e(G[S]) \le n^2$. Earlier bounds [`Bound5_211.lean`](../lean/Erdos128/Bound5_211.lean) and [`Bound42.lean`](../lean/Erdos128/Bound42.lean) are preserved via one-line monotonicity (`bound_43 → bound_5_211 → bound_42`).
 
 Supporting archived verification artifacts in `docs/`:
-- [`docs/bound43_audit_axioms.txt`](bound43_audit_axioms.txt): complete verbatim `AuditAxioms.lean` output (`566` lines; `129,737` declarations / `80,746` theorems across `420` `Erdos128` modules).
-- [`docs/bound43_source_manifest.sha256`](bound43_source_manifest.sha256): LF-normalized SHA-256 digests and line counts for all `424` tracked Lean 4 source files.
-- [`docs/replay_bound43.tsv`](replay_bound43.tsv): complete per-module standalone `leanchecker` replay ledger (`419/419` `PASS` rows with elapsed seconds and peak RSS KiB).
+- [`docs/bound43_audit_axioms.txt`](bound43_audit_axioms.txt): complete verbatim `AuditAxioms.lean` output (`585` lines; `141,288` declarations / `80,750` theorems across `427` `Erdos128` modules).
+- [`docs/bound43_source_manifest.sha256`](bound43_source_manifest.sha256): LF-normalized SHA-256 digests for all `431` tracked Lean 4 source files.
+- [`docs/replay_bound43.tsv`](replay_bound43.tsv): complete per-module standalone `leanchecker` replay ledger (`426/426` `PASS` rows with elapsed seconds and peak RSS KiB).
 
-## Hybrid 3-Tier Certificate Footprint & Phase 1.5 Kernel Compression
+## Hybrid 3-Tier Certificate Footprint & Sub-80 MB Pure-Kernel Compression
 
 The 39 slices in [cover43/](../python/erdos128_sdp/evidence/cover43/) cover `[0.221, 0.377]` with 38 exact shared endpoints and uniform certified Python upper bound $10987418263505010119701 / 472459072839277547520000 \le 0.023255809647 < 1/43$ (weakest slice `[291, 293]`, margin $4.30743 \times 10^{-9}$):
 
@@ -20,24 +20,25 @@ The 39 slices in [cover43/](../python/erdos128_sdp/evidence/cover43/) cover `[0.
 | `order9_odd` | `[272, 328]` | 18 | 34,146 | 8,340 | 43,750 | 40 / 44 / 76 |
 | **Total** | **`[221, 377]`** | **39** | **54,652** | **14,060** | **57,596** | **40 / 44 / 76** |
 
-Compared with the initial unoptimized 39-slice export (`b050d6d`), five pure-kernel engineering optimizations preserve the exact same 39 mathematical certificates while dramatically reducing footprint and replay cost:
-1. **Root-7 feature quotient** (`export_lean9.py`): quotients identical `(factor, split_level)` flag coordinates via `Block9.index`, cutting `Data*R7` source from `380.19 MiB` to **`180.28 MiB`** (`-52.6%`) and total generated source from `656.87 MB` to **`435.72 MB` (`415.53 MiB`)**.
+Compared with the initial unoptimized 39-slice export (`b050d6d`, `656.87 MB` generated source, `846M` `.olean`s, `222,421` declarations), six pure-kernel engineering optimizations preserve the exact same 39 mathematical certificates while reducing `lean/` to **`38.45 MiB` (`40.32 MB`)** and the entire tracked repository (including all untouched Python evidence) to **`75.04 MiB` (`78.69 MB`)**:
+1. **Root-7 feature quotient** (`export_lean9.py`): quotients identical `(factor, split_level)` flag coordinates via `Block9.index`.
 2. **Bounded-size `noncomputable` lookup subtrees + known-mass scoring** (`Lookups`, `ScanChecks.lean`, `StreamChecks.lean`): eliminates dead compiler IR from `.olean`s and removes the redundant mass traversal in `score9`, speeding `Checks291` replay by **3.2×** (`~333s → 104.5s`).
-3. **Grouped 16-host interval checks + folded slice bridges** (`Bound43.lean`): reduces `Checks*` `.olean` size from `~138 MiB` to **`7.0 MiB`** (`Checks291.olean`: `6.14 MB → 226 KB`, **27.1×**) and folds all 39 tiny `Slice*`/`O8Slice*` wrappers into `Bound43.lean`, cutting total declarations from `222,421 → 129,737` and theorems from `207,136 → 80,746` (`-61.0%`).
+3. **Grouped 16-host interval checks + folded slice bridges** (`Bound43.lean`): reduces `Checks*` `.olean` size from `~138 MiB` to **`7.0 MiB`** and folds all 39 tiny `Slice*`/`O8Slice*` wrappers into `Bound43.lean`, cutting theorems from `207,136 → 80,750` (`-61.0%`).
 4. **7-basis-vector `Lanes7` check** (`Cert9/Basis.lean`): reduces root-7 lane checking from `967,552` to `52,913` basis evaluations, speeding `Lanes7` replay by **16.4×** (`453.3s → 27.6s`).
-5. **Zero-Mathlib numerical layer decoupling**: splits pure-`Init` definitions and boolean checkers out of Mathlib soundness bridges so **354/354** generated numerical modules (`377/419` non-umbrella modules in `Erdos128`) have **zero transitive `Mathlib` imports**, cutting total `Erdos128` `.olean` size from `846M → 497M` (`-41.3%`) and cutting 2-vCPU 5-module concurrent `leanchecker` RAM by **5.0×** (`11.12 GiB → 2.24 GiB`).
+5. **Zero-Mathlib numerical layer decoupling**: splits numerical definitions and boolean checkers out of Mathlib soundness bridges so **355/355** generated `Cert9/` modules (`383/426` non-umbrella modules in `Erdos128`) have **zero transitive `Mathlib` imports**, cutting 2-vCPU 5-module concurrent `leanchecker` RAM by **5.0×** (`11.12 GiB → 2.24 GiB`).
+6. **Data-only elaboration-time reconstruction & 96-bit caches** (`Cert9/EmitCore.lean`, `Emit8.lean`, `Emit9.lean`, `EmitCache.lean`, `EmitOrbit.lean`, `EmitLayout.lean`, `SharedIdx.lean`; `429` lines total): stores only compact 48-bit factors, 5-bit cut patterns, deduplicated block indices, and minimal `W`-only orbit witnesses in Git; six small data-only elaborators emit ordinary `noncomputable` `Nat` literals, `Block`/`Block9` constructors, 96-bit cache pages (`baseShift = 2^94`), `Stream9` structs, and `Layout7`/`Dictionary7` tables via `addDecl (.defnDecl ...)` without synthesizing any proofs or adding axioms. Every reconstructed literal is independently checked by the existing `decide +kernel` proofs, shrinking `export_lean9.py --all` output by **20.9×** (`656.87 MB → 31.42 MB` / `29.96 MiB`), `Erdos128` `.olean`s to **`437M`**, and 4-thread `leanchecker -v Erdos128` peak HWM to **`5.16 GiB` (`5.54 GB` dec)**.
 
-### Disjoint Lean File Inventory (`424` `.lean` files total)
+### Disjoint Lean File Inventory (`431` `.lean` files total)
 
 | Disjoint category | Files | Notes |
 |---|---:|---|
-| Hand-written core, entry, audit, `Cert/`, and `Cert9/` files (excluding generated `Bound43.lean`, `AuditBound43.lean`) | 57 | `7,170` lines (`12` core/entry/audit `3,225` L + `26` `Cert/` `2,267` L + `19` `Cert9/` `1,678` L; adding generated `Bound43.lean` + `AuditBound43.lean` gives the 59-file / `7,967`-line appendix tables) |
-| Deterministic generated files from `export_lean9.py --all` | 357 | `435,715,104` bytes (`415.53 MiB`: `354` Zero-Mathlib modules under `Cert9/` + `Bound43.lean` + `AuditBound43.lean` + `Pilot43.lean`) |
+| Hand-written core, entry, audit, `Cert/`, and `Cert9/` files (including 6 `Cert9/Emit*.lean`, excluding generated `Bound43.lean`, `AuditBound43.lean`) | 63 | `7,599` lines (`12` core/entry/audit `3,225` L + `26` `Cert/` `2,267` L + `25` `Cert9/` `2,107` L; adding generated `Bound43.lean` + `AuditBound43.lean` gives the 65-file / `8,396`-line appendix tables) |
+| Deterministic generated files from `export_lean9.py --all` | 358 | `31,420,613` bytes (`29.96 MiB`: `355` Zero-Mathlib modules under `Cert9/` including `SharedIdx.lean` + `Bound43.lean` + `AuditBound43.lean` + `Pilot43.lean`) |
 | Legacy generated order-8 shared Zero-Mathlib files under `Cert/` | 9 | `Reps.lean`, `Layout.lean`, `Tables.lean`, `Orbits0.lean`–`Orbits5.lean` |
 | Pilot audit script | 1 | `AuditPilot43.lean` (`46` lines) |
-| **Total** | **424** | **`420`** imported in `Erdos128` closure (umbrella `Erdos128.lean` + **`419`** non-umbrella modules: **`418`** declaration-introducing + **`1`** import aggregator `Erdos128.Cert.Shared`; **`377`** Zero-Mathlib, **`42`** Mathlib-importing) |
+| **Total** | **431** | **`427`** imported in `Erdos128` closure (umbrella `Erdos128.lean` + **`426`** non-umbrella modules: **`383`** Zero-Mathlib, **`43`** Mathlib-importing) |
 
-Compiled `.olean` disk usage measured cleanly in WSL2 via `du -sh`: **`497M`** total under `.lake/build/lib/lean/Erdos128` (down from `846M`).
+Compiled `.olean` disk usage measured cleanly in WSL2 via `du -sh`: **`437M`** total under `.lake/build/lib/lean/Erdos128` (down from `846M` initial and `497M` Phase 1.5).
 
 ## Linux (WSL2) and Python Verification Measurements
 
@@ -45,31 +46,31 @@ Measured on Linux under WSL2 `Ubuntu-26.04` (`Linux 6.18.58`, `x86_64-unknown-li
 
 | Verification Command | Wall Time | Peak RSS | Outcome |
 |---|---:|---:|---|
-| Full clean `lake build Erdos128` (Phase 1.5; 6 cores first 16m + 10 cores final 19m 08s; folded `Bound43` incremental `19.5s`) | `~35.5 min` (`5.9s` `Bound43`) | **2.69 GiB** (`2,819,208 KiB`) | Exit 0, `1,731` jobs, `497M` `.olean`s |
-| `lake env lean AuditAxioms.lean` | `2.81s` | **2.52 GiB** (`2,642,296 KiB`) | **`129,737` declarations (`80,746` theorems) across `420` `Erdos128` modules**, strictly `[propext, Classical.choice, Quot.sound]`, 4 negative controls passed |
-| 8-worker per-module standalone `leanchecker <Mod>` across all **419** non-umbrella `Erdos128` modules (`scripts/replay_bound43_parallel.py`) | **`39.08 min`** (`2,344.66s`, `306.70 min` sum time, `7.85×` utilization) | **2.43 GiB** (`2,551,420 KiB` on `Erdos128.Cert.Orbits`) | **`419 / 419` passed** (complete ledger in `docs/replay_bound43.tsv`) |
-| Multi-module `LEAN_NUM_THREADS=2 leanchecker -v Erdos128` (all 420 modules, 150s RAM trajectory probe) | `150s` probe | **3.43 GiB** (`3.60 GB` dec; steady `1.59–2.49 GiB`) | Fits comfortably inside `7.7 GB` (`6.7 GB` avail) |
-| Multi-module `LEAN_NUM_THREADS=4 leanchecker -v Erdos128` (all 420 modules, 120s RAM trajectory probe) | `120s` probe | **5.71 GiB** (`5.98 GB` dec; steady `4.02–5.30 GiB`) | Fits inside `7.7 GB` (`6.0 GB` matches v1 `1/42`) |
-| `python -B -m python.erdos128_sdp.export_lean9 --all --check` | `~210s` | — | `54,652` strict inequalities; `357` files (`435,715,104` bytes) byte-identical |
+| Full clean `taskset -c 0-9 lake build Erdos128` (10 cores) | **`29:18`** (`1,758s`; `Bound43` `1.7s`) | **2.72 GiB** (`2,851,296 KiB`) | Exit 0, `1,737` jobs, **`437M`** `.olean`s |
+| `lake env lean AuditAxioms.lean` | `4.42s` | **2.51 GiB** (`2,628,688 KiB`) | **`141,288` declarations (`80,750` theorems) across `427` `Erdos128` modules**, strictly `[propext, Classical.choice, Quot.sound]`, 4 negative controls passed |
+| 8-worker per-module standalone `leanchecker <Mod>` across all **426** non-umbrella `Erdos128` modules (`scripts/replay_bound43_parallel.py`) | **`42.32 min`** (`2,539.22s`, `332.16 min` sum time, `7.85×` utilization) | **2.43 GiB** (`2,549,108 KiB` on `Erdos128.Cert.Orbits`) | **`426 / 426` passed** (complete ledger in `docs/replay_bound43.tsv`) |
+| Multi-module `LEAN_NUM_THREADS=2 leanchecker -v Erdos128` (all 427 modules, 120s RAM probe) | `120s` probe | **3.12 GiB** (`3.35 GB` dec HWM) | Fits comfortably inside `7.7 GB` (`6.7 GB` avail) |
+| Multi-module `LEAN_NUM_THREADS=4 leanchecker -v Erdos128` (all 427 modules, 120s RAM probe) | `120s` probe | **5.16 GiB** (`5.54 GB` dec HWM) | Fits inside `7.7 GB` (`-0.55 GiB` below Phase 1.5; below `1/42` v1 `6.0 GB`) |
+| `python -B -m python.erdos128_sdp.export_lean9 --all --check` | `330.3s` | — | `54,652` strict inequalities; `358` files (`31,420,613` bytes) byte-identical |
 | `python -B -m python.erdos128_sdp.route_b_cover43_replay` | `62s` | — | `39 / 39` closed slices (`[221, 377]`), zero gaps, uniform bound `< 1/43` |
-| `python -B -m unittest python.erdos128_sdp.test_sdp python.erdos128_sdp.test_root5 python.erdos128_sdp.test_cover43` | `67.2s` | — | **`17 / 17`** tests passed (`6 + 3 + 8`) |
-| Frozen `Spec.lean` LF SHA-256 & comment-stripped forbidden-token scan (`424` `.lean` files, `8` tokens) | `9s` | — | `fb550b5856c543d1618fce456d52a43cee533425956dd095f823b68715a486ca`, **0 hits** |
+| `python -B -m unittest discover -s python/erdos128_sdp -t . -p "test_*.py" -v` | `139.7s` | — | **`17 / 17`** tests passed (`6 + 3 + 8`) |
+| Frozen `Spec.lean` LF SHA-256 & comment-stripped forbidden-token scan (`431` `.lean` files, `8` tokens) | `9s` | — | `fb550b5856c543d1618fce456d52a43cee533425956dd095f823b68715a486ca`, **0 hits** |
 
 ### Replay Trust Boundary and Monolithic `--fresh` Note
 
-We replayed every non-umbrella module (`419/419`) of the `420`-module `Erdos128` import closure using Lean `v4.35.0`'s standalone `leanchecker` (`leanchecker <Mod>`), which uses Lean's own kernel implementation to check each module's replayable declarations against its imported `.olean` environment (complete per-module ledger archived in [`docs/replay_bound43.tsv`](replay_bound43.tsv)). Covering the complete project closure against a consistent build gives compositional replay of all project declarations, conditional on imported external dependency `.olean`s (Lean core / Mathlib) and the Lean implementation. In addition, 120–150s memory probes of multi-module `leanchecker -v Erdos128` confirm peak HWM of `3.60 GB` decimal at 2 threads and `5.98 GB` decimal at 4 threads, and a 120s probe of monolithic `leanchecker --fresh Erdos128` peaked at `2.74 GB` decimal; full monolithic empty-environment `--fresh` completion wall time remains unmeasured (summed per-module time `306.70 min` indicates a multi-hour single-core workload). Separately, the two-slice pilot `Erdos128.Pilot43` passed monolithic `leanchecker --fresh` on Windows in `1h 28m 29s` (`2.585 GB` decimal peak working set).
+We replayed every non-umbrella module (`426/426`) of the `427`-module `Erdos128` import closure using Lean `v4.35.0`'s standalone `leanchecker` (`leanchecker <Mod>`), which uses Lean's own kernel implementation to check each module's replayable declarations against its imported `.olean` environment (complete per-module ledger archived in [`docs/replay_bound43.tsv`](replay_bound43.tsv)). Covering the complete project closure against a consistent build gives compositional replay of all project declarations, conditional on imported external dependency `.olean`s (Lean core / Mathlib) and the Lean implementation. In addition, 120s memory probes of multi-module `leanchecker -v Erdos128` confirm peak HWM of `3.35 GB` decimal at 2 threads and `5.54 GB` decimal at 4 threads, and a 120s probe of monolithic `leanchecker --fresh Erdos128` peaked at `2.79 GB` decimal; full monolithic empty-environment `--fresh` completion wall time remains unmeasured. Separately, the two-slice pilot `Erdos128.Pilot43` passed monolithic `leanchecker --fresh` on Windows in `1h 28m 29s` (`2.585 GB` decimal peak working set).
 
 ## Top 10 Slowest Modules in Per-Module Standalone `leanchecker` (`docs/replay_bound43.tsv`)
 
 | Module | Time (s) | Peak RSS (MiB) |
 |---|---:|---:|
-| `Erdos128.Cert9.Autos7` | 350.5 | 1,250 |
-| `Erdos128.Cert9.Extensions` | 267.0 | 839 |
-| `Erdos128.Cert9.Orbits3_7` | 228.0 | 656 |
-| `Erdos128.Cert9.Orbits3_8` | 227.8 | 654 |
-| `Erdos128.Cert9.Orbits3_0` | 226.8 | 656 |
-| `Erdos128.Cert9.Orbits3_9` | 226.7 | 652 |
-| `Erdos128.Cert9.Orbits3_11` | 226.0 | 655 |
-| `Erdos128.Cert9.Orbits3_5` | 225.5 | 655 |
-| `Erdos128.Cert9.Orbits3_4` | 225.3 | 656 |
-| `Erdos128.Cert9.Orbits3_10` | 225.1 | 655 |
+| `Erdos128.Cert9.Autos7` | 548.6 | 1,491 |
+| `Erdos128.Cert9.Extensions` | 541.9 | 838 |
+| `Erdos128.Cert9.Orbits3_7` | 201.6 | 898 |
+| `Erdos128.Cert9.Orbits3_9` | 201.2 | 886 |
+| `Erdos128.Cert9.Orbits3_8` | 200.9 | 901 |
+| `Erdos128.Cert9.Orbits3_5` | 200.2 | 899 |
+| `Erdos128.Cert9.Orbits3_3` | 200.1 | 887 |
+| `Erdos128.Cert9.Orbits3_10` | 199.7 | 888 |
+| `Erdos128.Cert9.Orbits3_11` | 199.6 | 895 |
+| `Erdos128.Cert9.Orbits3_1` | 199.6 | 899 |

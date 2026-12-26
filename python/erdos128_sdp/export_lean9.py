@@ -2,7 +2,9 @@
 
 Run from the repository root:
     python -B -m python.erdos128_sdp.export_lean9 --all [--check]
-Both modes replay the exact archive and the Lean coordinates.
+Both modes replay the exact archive and the Lean coordinates. The compact
+files store factors, cuts and normalization witnesses. Cert9.Emit* expands
+these to ordinary data before the existing kernel checks run.
 """
 import argparse
 import re
@@ -226,30 +228,34 @@ def layout(write, r):
     denom = next(n for n in range(1, 100000) if len({m % n for m in masks}) == len(masks))
     look = sum(i << (8*(m % denom)) for i, m in enumerate(masks))
     key, mod = KEYS[r]
-    out = header("LayoutChecks")
+    out = header("EmitLayout" if r == 7 else "LayoutChecks")
     out += (f"noncomputable def sh{r} : Shape := ⟨{len(masks)}, {literal(pack(masks,64))}, "
             f"{literal(pack(key,12))}, {mod}, {literal(look)}, {denom}⟩\n")
     perms = list(map(perm, plist(r)))
     lookup = Lookups(f"layout{r}")
-    autos, lanes = [], []
-    for g in graphs(r):
-        a = list(map(perm, actions(r,g)))
-        if len(a) >= 100:
-            packed = table(a,48,128,'j',lookup,nested=True)
-            autos.append(f"((List.range {len(a)}).map ({packed}))")
-        else:
-            autos.append("["+",".join(map(str,a))+"]")
-        row = lane_row(r,g)
-        vals = [int.from_bytes(z.astype('<u2').tobytes(), 'little') for z in row]
-        packed = table(vals, 16*len(a), max(1,min(64,1024//len(a))), 'j', lookup, nested=True)
-        lanes.append(f"({packed})")
-    var = "i" if r != 1 else "_"
     words = table(perms,48,lookup=lookup,nested=True)
-    auto = lookup.select(autos, typ="List Nat")
-    lane = lookup.select(lanes, typ="Nat → Nat")
-    out += lookup.emit()
-    out += f"noncomputable def rt{r} : Roots {r} := ⟨{words}, fun {var} => {auto}⟩\n"
-    out += f"noncomputable def lanes{r} : Lanes := fun {var} => {lane}\n"
+    if r == 7:
+        out += lookup.emit()
+        out += f"noncomputable def words7 : Nat → Nat := {words}\nlayoutSeven\n"
+    else:
+        autos, lanes = [], []
+        for g in graphs(r):
+            a = list(map(perm, actions(r,g)))
+            if len(a) >= 100:
+                packed = table(a,48,128,'j',lookup,nested=True)
+                autos.append(f"((List.range {len(a)}).map ({packed}))")
+            else:
+                autos.append("["+",".join(map(str,a))+"]")
+            row = lane_row(r,g)
+            vals = [int.from_bytes(z.astype('<u2').tobytes(), 'little') for z in row]
+            packed = table(vals, 16*len(a), max(1,min(64,1024//len(a))), 'j', lookup, nested=True)
+            lanes.append(f"({packed})")
+        var = "i" if r != 1 else "_"
+        auto = lookup.select(autos, typ="List Nat")
+        lane = lookup.select(lanes, typ="Nat → Nat")
+        out += lookup.emit()
+        out += f"noncomputable def rt{r} : Roots {r} := ⟨{words}, fun {var} => {auto}⟩\n"
+        out += f"noncomputable def lanes{r} : Lanes := fun {var} => {lane}\n"
     out += f"theorem order{r} : rt{r}.ok = true := by decide +kernel\n"
     write(f"Layout{r}",out)
     out = header(f"Layout{r}")
@@ -350,19 +356,22 @@ class Atlas:
         out = header("StreamChecks", f"Layout{r}")
         out += f"noncomputable def tl{r} : Tiles9 {r} {k} := ⟨{len(tiles(r))}, {table(list(map(perm9,tiles(r))),72)}⟩\n"
         out += f"theorem tile{r} : tl{r}.valid = true := by decide +kernel\n"
-        vec = []
         lookup = Lookups(f"dictPage{r}")
-        for row in self.flags:
-            n = row.shape[1]
-            vals = [int.from_bytes(z.astype('<u2').tobytes(),'little') for z in row]
-            packed = table(vals,16*n,max(1,min(128,1024//n)),'j',lookup,nested=True)
-            vec.append(f"({packed})")
-        var = '_' if r == 1 else 'i'
         codes = table(self.codes,28,256,lookup=lookup,nested=(r != 1))
-        vectors = lookup.select(vec, typ="Nat → Nat")
+        if r == 7:
+            out += "vectorsSeven\n"
+            vectors = "vectors7"
+        else:
+            vec = []
+            for row in self.flags:
+                n = row.shape[1]
+                vals = [int.from_bytes(z.astype('<u2').tobytes(),'little') for z in row]
+                packed = table(vals,16*n,max(1,min(128,1024//n)),'j',lookup,nested=True)
+                vec.append(f"({packed})")
+            var = '_' if r == 1 else 'i'
+            vectors = f"fun {var} => " + lookup.select(vec, typ="Nat → Nat")
         out += lookup.emit()
-        out += (f"noncomputable def dict{r} : Dict := ⟨{len(self.codes)}, {codes}, "
-                f"fun {var} => {vectors}⟩\n")
+        out += f"noncomputable def dict{r} : Dict := ⟨{len(self.codes)}, {codes}, {vectors}⟩\n"
         write(f"Dictionary{r}", out)
 
     def traces(self, write, nine):
@@ -417,21 +426,23 @@ class Atlas:
             witnesses.append(q)
         streams = []
         shards = 4 if r == 7 else 12
-        out = [header("Catalogue",f"Dictionary{r}") for _ in range(shards)]
+        width = {1: 0, 3: 3, 5: 7, 7: 13}[r]
+        out = ["" for _ in range(shards)]
+        inputs = [[] for _ in range(shards)]
         for j,(row,hints) in enumerate(zip(np.stack(words).T,np.stack(witnesses).T)):
             counts = Counter(map(int,row))
             streams.append(counts)
-            loc = {v:n for n,v in enumerate(counts)}
-            w, u = pack(hints,13), pack([loc[v] for v in row],10)
+            require(0 <= min(hints) and max(hints) < 1 << width, "normalization witness overflow")
+            inputs[j % shards].append(literal(pack(hints,width)) if width else "0")
             out[j % shards] += (
-                f"noncomputable def stream{r}_{j} : Stream9 := ⟨{len(counts)}, {literal(pack(counts,24))}, "
-                f"{literal(pack(counts.values(),24))}⟩\n"
                 f"theorem verified{r}_{j}h : ∃ w u, verify9 tl{r} rt{r} sh{r} lanes{r} dict{r} "
                 f"(graphs {j}) w u stream{r}_{j} = true :=\n"
-                f"  ⟨{literal(w)}, {literal(u)}, by decide +kernel⟩\n")
+                f"  ⟨stream{r}_{j}W, stream{r}_{j}U, by decide +kernel⟩\n")
         print("weighted slots",r,sum(map(len,streams)),flush=True)
         for j,text in enumerate(out):
-            write(f"Orbits{r}_{j}", text)
+            pre = header("Catalogue",f"Dictionary{r}","SharedIdx","EmitOrbit")
+            pre += f"orbitShard {r} {j} {shards} [" + ",\n".join(inputs[j]) + "]\n"
+            write(f"Orbits{r}_{j}", pre + text)
         shared = header(f"Autos{r}",f"Lanes{r}",*(f"Orbits{r}_{j}" for j in range(shards)))
         lookup = Lookups(f"streamPage{r}")
         indexed = lookup.select([f"stream{r}_{j}" for j in range(len(streams))],
@@ -447,8 +458,19 @@ class Atlas:
 
 
 
-PAD = 1 << 112
-SHIFT = 1 << 126
+def shared_indices(write, atlas):
+    out = header("MatrixChecks")
+    for r in (0, 2, 4, 6, 1, 3, 5):
+        for i, g in enumerate(graphs(r)):
+            idx = (pack(np.maximum(0, atlas[r].index[i]), 10) if r % 2
+                   else hash_index(r, g))
+            out += f"noncomputable def idx{r}_{i} : Nat := {literal(idx)}\n"
+    write("SharedIdx", out)
+
+
+WIDTH = 96
+SHIFT = 1 << (WIDTH-2)
+MARGINAL_SHIFT = 1 << 126
 
 
 def audit_widths(blocks, l, h):
@@ -599,23 +621,19 @@ def quotient7(block, d):
             [(*cut[:-1], restrict(cut[-1])) for cut in cuts]), np.array(ids), len(reps)
 
 
-def rowtree(mat, bias, lookup=None, *, named=False):
-    rows = [literal(pack([x+bias for x in row],128)) for row in mat]
-    if len(rows) == 1:
-        return f"(fun _ => {rows[0]})"
-    if named:
-        return lookup.select(rows, named=True)
-    body = lookup.select(rows) if lookup else tree(rows, boolean=True)
-    return f"(fun i => {body})"
-
-
 def vector(rows, shift):
     require(all(abs(x) < 1 << shift for row in rows for x in row), "factor overflow")
-    return "[" + ",".join(literal(pack([x+(1 << shift) for x in row],128)) for row in rows) + "]"
+    return "[" + ",".join(literal(pack([x+(1 << shift) for x in row],48))
+                          for row in rows) + "]"
+
+
+def cut_words(cuts):
+    return "[" + ",".join(f"{w},{b},{u},{v},{literal(pack(z,5))}"
+                          for w,b,u,v,z in cuts) + "]"
 
 
 def numeric8(write, l, h, blocks):
-    out = "import Erdos128.Cert.Four\n"+header()
+    out = "import Erdos128.Cert.Four\n"+header("Emit8","SharedIdx")
     for r in (0,2,4,6):
         names = []
         for i,g in enumerate(graphs(r)):
@@ -625,11 +643,8 @@ def numeric8(write, l, h, blocks):
             d = len(flag_types(r,g))
             require(0 < d <= 256 and all(len(row) == d for row in rows)
                     and all(len(c[-1]) == d for c in cuts), "wrong even block dimension")
-            mat = (rowtree(values((rows,0,0,[]),d,l,h)[0],1<<100)
-                   if rows else f"(fun _ => fastRow {d} [] 0)")
-            cv = ",".join(f"⟨{w},{b},{u},{v},{pack(z,5)}⟩" for w,b,u,v,z in cuts)
-            out += (f"noncomputable def {name} : Block := ⟨{d},{literal(hash_index(r,g))},"
-                    f"{vector(rows,40)},{mat},{low},{high},[{cv}]⟩\n")
+            out += (f"blockEight {name} {d} idx{r}_{i} {vector(rows,40)} "
+                    f"{low} {high} {cut_words(cuts)}\n")
         var = 'i' if r else '_'
         out += (f"noncomputable def test{l}_{r} : Test {r} {(8-r)//2} := "
                 f"⟨sh{r},fun {var} => {tree(names,boolean=True)}⟩\n"
@@ -644,8 +659,7 @@ def numeric8(write, l, h, blocks):
 def numeric9(write, atlas, l, h, blocks):
     r, k = atlas.r, (9-atlas.r)//2
     names, mats = [], []
-    out = header("MatrixChecks",f"Layout{r}")
-    lookup = Lookups(f"row{l}r{r}", compact=True)
+    out = header("Emit9","SharedIdx",f"Layout{r}")
     body = ""
     for i,g in enumerate(graphs(r)):
         name = f"odd{l}_{r}_{i}"
@@ -656,30 +670,23 @@ def numeric9(write, atlas, l, h, blocks):
                 and all(len(c[-1]) == d for c in cuts), "wrong odd block dimension")
         raw = values(blocks[r,g],d,l,h)
         mats.append(raw)
-        indices = np.maximum(0, atlas.index[i])
         if r == 7:
             reduced, ids, d = quotient7(blocks[r,g], d)
             rows,low,high,cuts = reduced
-            indices = ids[indices]
+            indices = ids[np.maximum(0, atlas.index[i])]
             p, q = values(reduced,d,l,h)
             for full, compact in zip(raw, (p,q)):
                 require(np.array_equal(full, compact[np.ix_(ids,ids)]),
                         f"{l}: root 7 block {i} quotient mismatch")
-        index = pack(indices,10)
-        cv = ",".join(f"⟨⟨{w},{b},{u},{v},{pack(z,5)}⟩,{literal(pack(z,128))}⟩"
-                      for w,b,u,v,z in cuts)
-        m0 = m1 = "(fun _ => 0)"
-        if r == 7:
-            m0 = rowtree(p,PAD,lookup,named=True)
-            m1 = m0 if np.array_equal(p,q) else rowtree(q,PAD,lookup)
-        body += (f"noncomputable def {name} : Block9 := ⟨{d},{literal(index)},{vector(rows,48)},"
-                f"{low},{high},[{cv}],{m0},{m1}⟩\n"
-                f"theorem ok{l}_{r}_{i} : {name}.ok {k} {l} {h} = true := by decide +kernel\n")
+        index = literal(pack(indices,10)) if r == 7 else f"idx{r}_{i}"
+        body += (f"blockNine {name} {d} {index} {vector(rows,47)} "
+                 f"{low} {high} {cut_words(cuts)} {l} {h}\n"
+                 f"theorem ok{l}_{r}_{i} : {name}.ok {k} {l} {h} = true := by decide +kernel\n")
     var = '_' if r == 1 else 'i'
     family = f"family{l}_{r}"
     families = Lookups(f"blocks{l}r{r}", compact=True)
     blocks_at = families.select(names, typ="Block9")
-    out += lookup.emit() + body + families.emit()
+    out += body + families.emit()
     out += (f"noncomputable def {family} : Family {r} {k} := "
             f"⟨sh{r},fun {var} => {blocks_at}⟩\n")
     # Segment leaves with explicit indices avoid higher-order inference
@@ -701,7 +708,7 @@ def numeric9(write, atlas, l, h, blocks):
         widths.extend([act.shape[1]]*len(x))
     print(l,r,"matrix bits",max(abs(v).bit_length() for pair in mats for z in pair for v in z.flat),
           "slot bits",max(abs(v).bit_length() for v in slot),flush=True)
-    require(all(abs(v) < SHIFT for v in slot), "slot overflow")
+    require(all(-SHIFT <= x < (1 << WIDTH) - SHIFT for x in slot), "slot overflow")
     cache_table(write,l,r,slot,widths)
     return np.array([2*factorial(k)**2*sum(m*slot[q] for q,m in c.items())
                      for c in atlas.streams],object)
@@ -709,12 +716,10 @@ def numeric9(write, atlas, l, h, blocks):
 
 
 def cache_table(write, l, r, slot, widths):
-    out = header("ScanChecks",f"Dictionary{r}",f"Data{l}R{r}")
+    out = header("EmitCache",f"Dictionary{r}",f"Data{l}R{r}")
     m = f"m{l}_{r}"
     f = f"slotOK rt{r} family{l}_{r} dict{r} {m}"
-    lookup = Lookups(f"{m}page")
-    packed = table([SHIFT+x for x in slot],128,lookup=lookup)
-    out += lookup.emit() + f"noncomputable def {m} : Nat → Nat := {packed}\n"
+    out += f"cachePages {l} {r}\n"
     pred = f"fun j => {f} j = true"
     start = 0
     groups = []
@@ -833,10 +838,10 @@ def checks8(write, l, h):
 
 def even_checks(write, l, h, expected):
     out = header("Hosts8", f"Data{l}Even")
-    require(all(abs(v) < SHIFT for v in expected), f"{l}: marginal overflow")
-    packed = table([int(v)+SHIFT for v in expected],128,64)
+    require(all(abs(v) < MARGINAL_SHIFT for v in expected), f"{l}: marginal overflow")
+    packed = table([int(v)+MARGINAL_SHIFT for v in expected],128,64)
     out += (f"noncomputable def bound{l} (i : Nat) : Int := "
-            f"(({packed}) i : Int) - {SHIFT}\n")
+            f"(({packed}) i : Int) - {MARGINAL_SHIFT}\n")
     out += columns8(l, f"fun i a b c d => check8 even{l} 1 43 {l} {h} a b c d (bound{l} i)")
     write(f"Even{l}",out)
 
@@ -1042,6 +1047,7 @@ def generate(check=False, *, full=False):
         a.traces(write,replay.band9.nine)
         atlas[r] = a
 
+    shared_indices(write, atlas)
     widths = defaultdict(list)
     columns = 0
     for l, h in (SLICES if full else PILOTS):
@@ -1069,6 +1075,10 @@ def generate(check=False, *, full=False):
     if full:
         bound43(write)
         audit43(write)
+        marker = b"Generated by python.erdos128_sdp.export_lean9."
+        for path in DEST.glob("*.lean"):
+            if path.stem not in files:
+                require(marker not in path.read_bytes(), f"obsolete generated module {path}")
     for name in TIERS:
         group = widths[name]
         if group:

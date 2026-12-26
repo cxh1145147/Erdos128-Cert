@@ -1,3 +1,21 @@
+warning: mathlib: repository has local changes:
+  /home/cxh/projects/Erdos128-Cert/lean/.lake/packages/mathlib
+warning: plausible: repository has local changes:
+  /home/cxh/projects/Erdos128-Cert/lean/.lake/packages/plausible
+warning: LeanSearchClient: repository has local changes:
+  /home/cxh/projects/Erdos128-Cert/lean/.lake/packages/LeanSearchClient
+warning: importGraph: repository has local changes:
+  /home/cxh/projects/Erdos128-Cert/lean/.lake/packages/importGraph
+warning: proofwidgets: repository has local changes:
+  /home/cxh/projects/Erdos128-Cert/lean/.lake/packages/proofwidgets
+warning: aesop: repository has local changes:
+  /home/cxh/projects/Erdos128-Cert/lean/.lake/packages/aesop
+warning: Qq: repository has local changes:
+  /home/cxh/projects/Erdos128-Cert/lean/.lake/packages/Qq
+warning: batteries: repository has local changes:
+  /home/cxh/projects/Erdos128-Cert/lean/.lake/packages/batteries
+warning: Cli: repository has local changes:
+  /home/cxh/projects/Erdos128-Cert/lean/.lake/packages/Cli
 Erdos128.Erdos128Conjecture : Prop
 Erdos128.Erdos128RationalBound (num den : ℕ) : Prop
 Erdos128.SparseHalfBound (num den : ℕ) : Prop
@@ -563,4 +581,5 @@ Erdos128.Cert.rep8_free (i : Fin 410) : (Erdos128.Cert.rep8 i).CliqueFree 3
 Erdos128.Cert.average {V : Type} [Fintype V] (G : SimpleGraph V) (F : SimpleGraph (Fin 8) → ℚ) :
   ∑ f, F (SimpleGraph.comap f G) = 1 / ↑(Nat.factorial 8) * ∑ f, ∑ p, F (SimpleGraph.comap (⇑p) (SimpleGraph.comap f G))
 'Erdos128.Cert.average' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked 129737 declarations including 80746 theorem declarations in 420 Erdos128 modules.
+Checked 141288 declarations including 80750 theorem declarations in 427 Erdos128 modules.
+AuditAxioms elapsed=4.42 s maxrss=2628688 KB

@@ -8,7 +8,7 @@ variable {r k : Nat}
 
 /-- A second bias is removed once per tile, after summing the
 stabilizer lanes. The check is an equality of unbounded naturals. -/
-def baseShift : Nat := 85070591730234615865843651857942052864
+def baseShift : Nat := 2^94
 
 def slotSum (t : Family r k) (D : Dict) (c n : Nat) :=
   force (root c) fun i =>

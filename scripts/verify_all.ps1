@@ -5,7 +5,7 @@
 .DESCRIPTION
     1. Verifies the frozen TCB Spec.lean SHA-256 (LF-normalized bytes).
     2. Scans lean/Erdos128.lean, lean/Erdos128 (recursively), lean/AuditAxioms.lean,
-       lean/AuditBound43.lean, and lean/AuditPilot43.lean (all 424 project Lean files)
+       lean/AuditBound43.lean, and lean/AuditPilot43.lean (all 431 project Lean files)
        for forbidden tokens, after stripping Lean line and block comments.
     3. Builds the Erdos128 Lean library.
     4. Type-checks AuditAxioms.lean against the built library.
