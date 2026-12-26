@@ -54,7 +54,7 @@
 \maketitle
 
 \begin{abstract}
-Erd\H{o}s Problem~\#128 asks whether every $n$-vertex triangle-free simple graph contains an induced subgraph on at least $\lfloor n/2 \rfloor$ vertices spanning at most $n^2/50$ edges. We prove unconditionally for all finite orders $n \ge 0$ that every triangle-free simple graph admits an induced subgraph on at least $\lfloor n/2 \rfloor$ vertices with at most $n^2/43$ edges, improving our earlier $1/42$ formalization (\code{certxiv:2612.00160v1}). The entire proof is formalized in Lean~4 (\code{v4.35.0}) with all axiom dependencies contained in the three standard axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}, using no compiler-trust axiom (\code{Lean.ofReduceBool}), no \code{native\_decide}, and no external graph catalogue. On the middle-density band $0.221 < 2e(G)/n^2 < 0.377$, we construct a gap-free $39$-slice, three-tier hybrid cover combining $13$ order-$8$ slices, $8$ order-$9$ $7$-root slices, and $18$ order-$9$ full odd-root ($r \in \{1, 3, 5, 7\}$) slices ($54{,}652$ strictly negative host columns). Inside Lean~4, an order-$9$ kernel verifier establishes $1{,}897$-host coverage inductively from order~$8$, reuses the order-$8$ orbit proofs through a $9$-vertex deletion marginal, precomputes feature-quotiented combined $7$-root cut matrices, evaluates odd-root Gram rows on demand in radix $2^{128}$, and decouples all $354$ generated numerical modules from \code{Mathlib}. All $129{,}737$ declarations ($80{,}746$ theorems) across the $420$-module \code{Erdos128} closure pass programmatic axiom auditing, and all $419$ non-umbrella modules pass per-module standalone \code{leanchecker} replay on Linux (WSL2). Alongside $1/43$ (with $5/211$ and $1/42$ as monotonicity corollaries), the library retains all-$n$ exact $1/50$ bounds for $e(G) \le \frac{23}{250}n^2$ and $e(G) \ge \frac{1999}{10000}n^2$, and exact $1/50$ sharpness for even-scale balanced $C_5$ blow-ups $\mathrm{blowupC5}(2k)$ (with odd $s$ attaining $s\lfloor s/2 \rfloor < (5s)^2/50$) and all balanced Petersen blow-ups $\mathrm{blowupPetersen}(k)$.
+Erd\H{o}s Problem~\#128 asks whether every $n$-vertex triangle-free simple graph contains an induced subgraph on at least $\lfloor n/2 \rfloor$ vertices spanning at most $n^2/50$ edges. We prove unconditionally for all finite orders $n \ge 0$ that every triangle-free simple graph admits an induced subgraph on at least $\lfloor n/2 \rfloor$ vertices with at most $n^2/43$ edges, improving our earlier $1/42$ formalization (\code{certxiv:2612.00160v1}). The entire proof is formalized in Lean~4 (\code{v4.35.0}) with all axiom dependencies contained in the three standard axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}, using no compiler-trust axiom (\code{Lean.ofReduceBool}), no \code{native\_decide}, and no external graph catalogue. On the middle-density band $0.221 < 2e(G)/n^2 < 0.377$, we construct a gap-free $39$-slice, three-tier hybrid cover combining $13$ order-$8$ slices, $8$ order-$9$ $7$-root slices, and $18$ order-$9$ full odd-root ($r \in \{1, 3, 5, 7\}$) slices ($54{,}652$ strictly negative host columns). Inside Lean~4, an order-$9$ kernel verifier establishes $1{,}897$-host coverage inductively from order~$8$, reuses the order-$8$ orbit proofs through a $9$-vertex deletion marginal, precomputes feature-quotiented combined $7$-root cut matrices, evaluates odd-root Gram rows on demand in radix $2^{128}$, reconstructs redundant numerical tables at elaboration time via six small data-only elaborators while keeping all $355$ generated \code{Cert9/} modules free of \code{Mathlib} imports, and verifies all $96$-bit cached slot sums and host inequalities in the kernel. All $141{,}288$ declarations ($80{,}750$ theorems) across the $427$-module \code{Erdos128} closure pass programmatic axiom auditing, and all $426$ non-umbrella modules pass per-module standalone \code{leanchecker} replay on Linux (WSL2). Alongside $1/43$ (with $5/211$ and $1/42$ as monotonicity corollaries), the library retains all-$n$ exact $1/50$ bounds for $e(G) \le \frac{23}{250}n^2$ and $e(G) \ge \frac{1999}{10000}n^2$, and exact $1/50$ sharpness for even-scale balanced $C_5$ blow-ups $\mathrm{blowupC5}(2k)$ (with odd $s$ attaining $s\lfloor s/2 \rfloor < (5s)^2/50$) and all balanced Petersen blow-ups $\mathrm{blowupPetersen}(k)$.
 \end{abstract}
 
 \section{Introduction, Prior Work, and Main Results}
@@ -463,16 +463,16 @@ $7$ & $1$ & $107$ & $128$ & $196{,}835$ & $41{,}086$ & $41{,}086$ \\
 
 The Lean~4 library is built with Lean~\code{v4.35.0} and Mathlib~\code{v4.35.0} (pinned in \lean{lean/lake-manifest.json} at commit \code{56a005855ea17e0b0958f73ec801ae140b0a1679}) \cite{MouraUllrich2021,Mathlib2020}, with \lean{certxiv.json} set to \code{\{"lean": ["lean"]\}}. All formal proofs, scripts, and archived verification logs are pinned at the immutable Lean verification baseline commit
 \[
-  \texttt{4bf1fae7d2ad90d4bcaf30bfcc0518d0ae151a7f}
+  \texttt{523b083f6dbc0caeaa5a0cec83f89217d404435a}
 \]
-(zero Lean source diff between this baseline and the subsequent manuscript commit). Compared with an initial unoptimized export ($656.87$\,MB generated source, $846$\,MB \code{.olean}s, $222{,}421$ declarations), five pure-kernel optimizations reduce generated source to $435.72$\,MB ($415.53$\,MiB) and compiled \code{Erdos128} \code{.olean}s to $497$\,MB while preserving the exact $39$ certificates: (i)~quotienting identical root-$7$ \code{(factor, split\_level)} flag coordinates via \lean{Block9.index} (cutting \lean{Data*R7} from $380.19$ to $180.28$\,MiB); (ii)~bounded-size \code{noncomputable} lookup subtrees and known-mass scoring (speeding \lean{Checks291} replay by $3.2\times$); (iii)~grouped $16$-host interval proofs and folding all $39$ slice wrappers into \lean{Bound43.lean}; (iv)~$7$-basis-vector lane verification in \lean{Cert9/Basis.lean} (speeding \lean{Lanes7} replay from $453.3$\,s to $27.6$\,s); and (v)~splitting pure-\code{Init} numerical definitions and boolean checkers out of \code{Mathlib} soundness bridges so all $354/354$ generated numerical modules ($377/419$ non-umbrella \code{Erdos128} modules) have zero transitive \code{Mathlib} imports. The repository contains $424$ Lean source files partitioned into four disjoint categories:
+(zero Lean source diff between this baseline and the subsequent manuscript commit). Compared with an initial unoptimized export ($656.87$\,MB generated source, $846$\,MB \code{.olean}s, $222{,}421$ declarations), six pure-kernel optimizations reduce generated \code{export\_lean9.py} source by $20.9\times$ to $31.42$\,MB ($29.96$\,MiB; entire \lean{lean/} tree $38.45$\,MiB, full checked-out repository $75.04$\,MiB / $78.69$\,MB) and compiled \code{Erdos128} \code{.olean}s to $437$\,MB while preserving the exact $39$ certificates: (i)~quotienting identical root-$7$ \code{(factor, split\_level)} flag coordinates via \lean{Block9.index}; (ii)~bounded-size \code{noncomputable} lookup subtrees and known-mass scoring (speeding \lean{Checks291} replay by $3.2\times$); (iii)~grouped $16$-host interval proofs and folding all $39$ slice wrappers into \lean{Bound43.lean}; (iv)~$7$-basis-vector lane verification in \lean{Cert9/Basis.lean} (speeding \lean{Lanes7} replay from $453.3$\,s to $27.6$\,s); (v)~decoupling numerical definitions and boolean checkers from \code{Mathlib} soundness bridges so all $355/355$ generated \code{Cert9/} modules ($383/426$ non-umbrella \code{Erdos128} modules) have zero transitive \code{Mathlib} imports; and (vi)~six small data-only elaboration-time helpers (\lean{Cert9/EmitCore}, \lean{Emit8}, \lean{Emit9}, \lean{EmitCache}, \lean{EmitOrbit}, \lean{EmitLayout}; $429$ lines total) plus deduplicated shared indices (\lean{SharedIdx.lean}) that store only compact $48$-bit factors, $5$-bit cut patterns, and $W$-only orbit witnesses in Git and emit ordinary \code{noncomputable} \code{Nat} literals, \code{Block}/\code{Block9} constructors, $96$-bit cache pages (\code{baseShift = 2\^{}94}), and \code{Stream9} witnesses via \code{addDecl (.defnDecl \dots)} without synthesizing any proof terms or axioms---every emitted literal is verified independently by the existing kernel-checked \code{decide +kernel} theorems. The repository contains $431$ Lean source files partitioned into four disjoint categories:
 \begin{itemize}
-  \item $57$ hand-written core, entry, audit, \lean{Cert/}, and \lean{Cert9/} files ($7{,}170$ lines; adding the two generated top-level files \lean{Bound43.lean} and \lean{AuditBound43.lean} gives the $59$-file, $7{,}967$-line inventory in Appendix~\ref{app:inventory});
-  \item $357$ deterministic files ($435{,}715{,}104$ bytes) generated by \code{export\_lean9.py \dash\dash all} ($354$ Zero-\code{Mathlib} modules under \lean{Cert9/} plus \lean{Bound43.lean}, \lean{AuditBound43.lean}, and \lean{Pilot43.lean});
+  \item $63$ hand-written core, entry, audit, \lean{Cert/}, and \lean{Cert9/} files ($7{,}599$ lines, including the $6$ data-only \lean{Cert9/Emit*.lean} elaborators; adding the two generated top-level files \lean{Bound43.lean} and \lean{AuditBound43.lean} gives the $65$-file, $8{,}396$-line inventory in Appendix~\ref{app:inventory});
+  \item $358$ deterministic files ($31{,}420{,}613$ bytes) generated by \code{export\_lean9.py \dash\dash all} ($355$ Zero-\code{Mathlib} modules under \lean{Cert9/} including \lean{SharedIdx.lean}, plus \lean{Bound43.lean}, \lean{AuditBound43.lean}, and \lean{Pilot43.lean});
   \item $9$ legacy generated order-$8$ shared Zero-\code{Mathlib} files under \lean{Cert/} (\lean{Reps}, \lean{Layout}, \lean{Tables}, \lean{Orbits0}--\lean{Orbits5});
   \item $1$ pilot audit file (\lean{AuditPilot43.lean}).
 \end{itemize}
-The complete $424$-file LF-normalized SHA-256 manifest is archived in \lean{docs/bound43\_source\_manifest.sha256}, the full verbatim \lean{AuditAxioms.lean} output ($566$ lines) in \lean{docs/bound43\_audit\_axioms.txt}, and the complete $419$-module per-module \code{leanchecker} ledger in \lean{docs/replay\_bound43.tsv}. The import closure of \lean{Erdos128.lean} comprises $420$ modules: the import-only umbrella \lean{Erdos128.lean} plus $419$ non-umbrella modules ($418$ declaration-introducing modules and $1$ declaration-free import aggregator \lean{Cert.Shared}; $377$ Zero-\code{Mathlib} and $42$ \code{Mathlib}-importing).
+The complete $431$-file LF-normalized SHA-256 manifest is archived in \lean{docs/bound43\_source\_manifest.sha256}, the full verbatim \lean{AuditAxioms.lean} output ($585$ lines) in \lean{docs/bound43\_audit\_axioms.txt}, and the complete $426$-module per-module \code{leanchecker} ledger in \lean{docs/replay\_bound43.tsv}. The import closure of \lean{Erdos128.lean} comprises $427$ modules: the import-only umbrella \lean{Erdos128.lean} plus $426$ non-umbrella modules ($383$ Zero-\code{Mathlib} and $43$ \code{Mathlib}-importing).
 
 \subsection{Frozen Specification, Forbidden-Token Scan, and Axiom Audit}
 
@@ -480,13 +480,13 @@ The frozen mathematical specification \lean{lean/Erdos128/Spec.lean} retains exa
 \[
   \texttt{fb550b5856c543d1618fce456d52a43cee533425956dd095f823b68715a486ca}.
 \]
-Both our standalone Python scanner and the updated \lean{scripts/verify\_all.ps1} scan all $424$ Lean files (after stripping line and nested block comments) for \code{sorry}, \code{admit}, \code{native\_decide}, \code{axiom}, \code{implemented\_by}, \code{extern}, \code{unsafe}, and \code{Lean.ofReduceBool}, reporting \textbf{zero hits}.
+Both our standalone Python scanner and the updated \lean{scripts/verify\_all.ps1} scan all $431$ Lean files (after stripping line and nested block comments) for \code{sorry}, \code{admit}, \code{native\_decide}, \code{axiom}, \code{implemented\_by}, \code{extern}, \code{unsafe}, and \code{Lean.ofReduceBool}, reporting \textbf{zero hits}.
 
-In \lean{lean/AuditAxioms.lean}, explicit \code{\#print axioms} commands inspect the headline theorems and all $39$ slice theorems, four kernel-checked negative controls verify that corrupting a factor digit (\code{factorsOK 1 [2\^{}41] = false}), tightening the order-$8$ numerator, or incrementing a cached stabilizer sum in either order-$9$ tier fails, and a Lean metaprogram runs \code{collectAxioms} on every declaration defined in all $420$ imported \code{Erdos128} modules---\textbf{$129{,}737$ declarations including $80{,}746$ theorems}, covering all internal helpers including \lean{Cert.split\_nonneg} and \lean{Cert9.finish9}---verifying that every dependency is contained in \code{\{propext, Classical.choice, Quot.sound\}}. Table~\ref{tab:claims} summarizes the principal declarations.
+In \lean{lean/AuditAxioms.lean}, explicit \code{\#print axioms} commands inspect the headline theorems and all $39$ slice theorems, four kernel-checked negative controls verify that corrupting a factor digit (\code{factorsOK 1 [2\^{}41] = false}), tightening the order-$8$ numerator, or incrementing a cached stabilizer sum in either order-$9$ tier fails, and a Lean metaprogram runs \code{collectAxioms} on every declaration defined in all $427$ imported \code{Erdos128} modules---\textbf{$141{,}288$ declarations including $80{,}750$ theorems}, covering all internal helpers and all six data-only \lean{Cert9/Emit*.lean} modules as well as \lean{Cert.split\_nonneg} and \lean{Cert9.finish9}---verifying that every dependency is contained in \code{\{propext, Classical.choice, Quot.sound\}}. Table~\ref{tab:claims} summarizes the principal declarations.
 
 \begin{table}[!ht]
 \centering
-\caption{Structured inventory of headline Lean~4 declarations audited by \lean{lean/AuditAxioms.lean} (all $129{,}737$ declarations in the $420$-module \code{Erdos128} closure are checked programmatically by \code{collectAxioms}; all entries except \lean{Cert.split\_nonneg} and \lean{Cert9.finish9} also carry explicit \code{\#print axioms} statements). Every dependency is contained in \code{\{propext, Classical.choice, Quot.sound\}}.}
+\caption{Structured inventory of headline Lean~4 declarations audited by \lean{lean/AuditAxioms.lean} (all $141{,}288$ declarations in the $427$-module \code{Erdos128} closure are checked programmatically by \code{collectAxioms}; all entries except \lean{Cert.split\_nonneg} and \lean{Cert9.finish9} also carry explicit \code{\#print axioms} statements). Every dependency is contained in \code{\{propext, Classical.choice, Quot.sound\}}.}
 \label{tab:claims}
 \scriptsize
 \begin{tabularx}{\textwidth}{@{}L{0.33\textwidth} L{0.20\textwidth} Y@{}}
@@ -517,7 +517,7 @@ $13$ \lean{slice8\_*} and $26$ \lean{slice9\_*} & \lean{Erdos128.Bound43} & $\ma
 Table~\ref{tab:bench} records author verification runs on Linux under WSL2 (\code{Ubuntu-26.04}, kernel \code{6.18.58}, \code{x86\_64}, $12$ CPUs, $15$\,GiB RAM, Lean~\code{v4.35.0}, Mathlib~\code{v4.35.0} cache) and Windows Python~\code{3.14.7} (NumPy~\code{2.5.4}, SciPy~\code{1.18.1}, solver-free). We distinguish author-recorded verification from independent journal CI replay.
 
 \paragraph{Per-module \code{leanchecker} replay, multi-module RAM probes, and residual trust boundary.}
-We replayed every non-umbrella module ($419/419$) of the $420$-module \code{Erdos128} import closure via the $8$-worker harness \lean{scripts/replay\_bound43\_parallel.py} (complete per-module TSV ledger in \lean{docs/replay\_bound43.tsv}; \lean{Erdos128.lean} contains only five \code{import} statements) using Lean~\code{v4.35.0}'s standalone \code{leanchecker}, which uses Lean's own kernel implementation to check each module's replayable declarations against its imported \code{.olean} environment. Covering the complete project closure against a consistent build gives compositional replay of all project declarations, conditional on the imported external dependency environments (Lean core and Mathlib) and the Lean implementation. In addition, $120$--$150$\,s trajectory probes of multi-module \code{leanchecker \dash v Erdos128} across all $420$ modules measured peak HWM of $3.43$\,GiB ($3.60$\,GB decimal) at \code{LEAN\_NUM\_THREADS=2} and $5.71$\,GiB ($5.98$\,GB decimal) at \code{LEAN\_NUM\_THREADS=4} (down from $11.12$\,GiB for just $5$ modules prior to Zero-\code{Mathlib} decoupling). We did \emph{not} run monolithic empty-environment \code{leanchecker \dash\dash fresh Erdos128} to completion for the full $39$-slice library (a $120$\,s load-and-start probe peaked at $2.61$\,GiB / $2.74$\,GB decimal, while the $419$-module summed time of $306.70$\,min indicates a multi-hour single-core workload). Separately, the two-slice pilot \lean{Erdos128.Pilot43} passed monolithic \code{leanchecker \dash\dash fresh} on Windows in $1\text{h}\,28\text{m}\,29\text{s}$ ($2.585$\,GB decimal peak working set).
+We replayed every non-umbrella module ($426/426$) of the $427$-module \code{Erdos128} import closure via the $8$-worker harness \lean{scripts/replay\_bound43\_parallel.py} (complete per-module TSV ledger in \lean{docs/replay\_bound43.tsv}; \lean{Erdos128.lean} contains only five \code{import} statements) using Lean~\code{v4.35.0}'s standalone \code{leanchecker}, which uses Lean's own kernel implementation to check each module's replayable declarations against its imported \code{.olean} environment. Covering the complete project closure against a consistent build gives compositional replay of all project declarations, conditional on the imported external dependency environments (Lean core and Mathlib) and the Lean implementation. In addition, $120$\,s trajectory probes of multi-module \code{leanchecker \dash v Erdos128} across all $427$ modules measured peak HWM of $3.12$\,GiB ($3.35$\,GB decimal) at \code{LEAN\_NUM\_THREADS=2} and $5.16$\,GiB ($5.54$\,GB decimal) at \code{LEAN\_NUM\_THREADS=4} (down from $11.12$\,GiB for just $5$ modules prior to Zero-\code{Mathlib} decoupling). We did \emph{not} run monolithic empty-environment \code{leanchecker \dash\dash fresh Erdos128} to completion for the full $39$-slice library (a $120$\,s load-and-start probe peaked at $2.59$\,GiB / $2.79$\,GB decimal, while the $426$-module summed time of $332.16$\,min indicates a multi-hour single-core workload). Separately, the two-slice pilot \lean{Erdos128.Pilot43} passed monolithic \code{leanchecker \dash\dash fresh} on Windows in $1\text{h}\,28\text{m}\,29\text{s}$ ($2.585$\,GB decimal peak working set).
 
 \begin{table}[!ht]
 \centering
@@ -528,14 +528,14 @@ We replayed every non-umbrella module ($419/419$) of the $420$-module \code{Erdo
 \toprule
 Command & Wall & Peak RSS & Observed Outcome \\
 \midrule
-Clean \code{lake build Erdos128} ($6$/$10$-core) & $\approx 35.5$\,min & $2.69$\,GiB & $1{,}731$ jobs ($497$\,MB \code{.olean}s; folded \lean{Bound43} $5.9$\,s), exit $0$ \\
-\code{lake env lean AuditAxioms.lean} & $2.81$\,s & $2.52$\,GiB & $129{,}737$ decls ($80{,}746$ theorems) in $420$ modules, standard axioms only \\
-$8$-worker \code{leanchecker <Mod>} ($419$ mods) & $39.08$\,min & $2.43$\,GiB & $419/419$ passed ($306.70$\,min sum; $7.85\times$ util.; \lean{docs/replay\_bound43.tsv}) \\
-\code{LEAN\_NUM\_THREADS=2/4 leanchecker Erdos128} & $150$/$120$\,s & $3.43$/$5.71$\,GiB & All $420$ modules concurrent HWM ($3.60$ / $5.98$\,GB decimal probes) \\
-\code{export\_lean9 \dash\dash all \dash\dash check} & $210$\,s & --- & $54{,}652$ strict inequalities; $357$ files ($435{,}715{,}104$\,B) byte-identical \\
+Clean \code{lake build Erdos128} ($10$-core) & $29.30$\,min & $2.72$\,GiB & $1{,}737$ jobs ($437$\,MB \code{.olean}s; \lean{Bound43} $1.7$\,s), exit $0$ \\
+\code{lake env lean AuditAxioms.lean} & $4.42$\,s & $2.51$\,GiB & $141{,}288$ decls ($80{,}750$ theorems) in $427$ modules, standard axioms only \\
+$8$-worker \code{leanchecker <Mod>} ($426$ mods) & $42.32$\,min & $2.43$\,GiB & $426/426$ passed ($332.16$\,min sum; $7.85\times$ util.; \lean{docs/replay\_bound43.tsv}) \\
+\code{LEAN\_NUM\_THREADS=2/4 leanchecker Erdos128} & $120$/$120$\,s & $3.12$/$5.16$\,GiB & All $427$ modules concurrent HWM ($3.35$ / $5.54$\,GB decimal probes) \\
+\code{export\_lean9 \dash\dash all \dash\dash check} & $330.3$\,s & --- & $54{,}652$ strict inequalities; $358$ files ($31{,}420{,}613$\,B) byte-identical \\
 \code{route\_b\_cover43\_replay} & $62$\,s & --- & $39/39$ closed slices ($[221, 377]$), zero gaps, uniform bound $< 1/43$ \\
-\code{unittest test\_sdp test\_root5 test\_cover43} & $67.2$\,s & --- & $17/17$ Python unit and negative-control tests passed ($6+3+8$) \\
-Comment-stripped forbidden-token scan & $9$\,s & --- & $424$ Lean files, $8$ tokens, $0$ hits; frozen \code{Spec.lean} SHA-256 matched \\
+\code{unittest test\_sdp test\_root5 test\_cover43} & $139.7$\,s & --- & $17/17$ Python unit and negative-control tests passed ($6+3+8$) \\
+Comment-stripped forbidden-token scan & $9$\,s & --- & $431$ Lean files, $8$ tokens, $0$ hits; frozen \code{Spec.lean} SHA-256 matched \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -583,14 +583,14 @@ Erdos128.bound_43 : Erdos128.SparseHalfBound 1 43
 Erdos128.erdos_128_constant_43 : Erdos128.Erdos128RationalBound 1 43
 'Erdos128.erdos_128_constant_43' depends on axioms:
   [propext, Classical.choice, Quot.sound]
-Checked 129737 declarations including 80746 theorem declarations
-  in 420 Erdos128 modules.
+Checked 141288 declarations including 80750 theorem declarations
+  in 427 Erdos128 modules.
 \end{verbatim}
 }
 
 \section{Module Inventory and Reproduction Commands}\label{app:inventory}
 
-Tables~\ref{tab:modules_core} and~\ref{tab:modules_cert} list $59$ top-level, entry, audit, and hand-written kernel Lean~4 files (total $7{,}967$ lines, of which $57$ files totaling $7{,}170$ lines are hand-written and $2$ files---\lean{Bound43.lean} and \lean{AuditBound43.lean}, $797$ lines---are generated by \code{export\_lean9.py}). Together with the remaining $355$ files from \code{export\_lean9.py \dash\dash all}, the $9$ legacy order-$8$ generated files under \lean{Cert/}, and \lean{AuditPilot43.lean}, this accounts disjointly for all $424$ Lean source files ($57 + 357 + 9 + 1 = 424$; full manifest in \lean{docs/bound43\_source\_manifest.sha256}).
+Tables~\ref{tab:modules_core} and~\ref{tab:modules_cert} list $65$ top-level, entry, audit, and hand-written kernel Lean~4 files (total $8{,}396$ lines, of which $63$ files totaling $7{,}599$ lines are hand-written---including the $6$ data-only \lean{Cert9/Emit*.lean} elaborators, $429$ lines---and $2$ files---\lean{Bound43.lean} and \lean{AuditBound43.lean}, $797$ lines---are generated by \code{export\_lean9.py}). Together with the remaining $356$ files from \code{export\_lean9.py \dash\dash all} (including \lean{Cert9/SharedIdx.lean}), the $9$ legacy order-$8$ generated files under \lean{Cert/}, and \lean{AuditPilot43.lean}, this accounts disjointly for all $431$ Lean source files ($63 + 358 + 9 + 1 = 431$; full manifest in \lean{docs/bound43\_source\_manifest.sha256}).
 
 \begin{table}[!ht]
 \centering
@@ -615,7 +615,7 @@ File & Lines & LF SHA-256 & File & Lines & LF SHA-256 \\
 
 \begin{table}[!ht]
 \centering
-\caption{Hand-written order-$8$ (\code{Cert/}, $26$ files, $2{,}267$ lines) and order-$9$ (\code{Cert9/}, $19$ files, $1{,}678$ lines) kernel modules (LF-normalized SHA-256 prefixes).}
+\caption{Hand-written order-$8$ (\code{Cert/}, $26$ files, $2{,}267$ lines) and order-$9$ (\code{Cert9/}, $25$ files, $2{,}107$ lines, including $6$ data-only \code{Emit*.lean} elaborators) kernel modules (LF-normalized SHA-256 prefixes).}
 \label{tab:modules_cert}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -623,35 +623,38 @@ File & Lines & LF SHA-256 & File & Lines & LF SHA-256 \\
 \toprule
 File (\code{Cert/}) & Lines & LF SHA-256 & File (\code{Cert/} \& \code{Cert9/}) & Lines & LF SHA-256 \\
 \midrule
-\lean{Cert/Accum.lean} & $60$ & \code{7781a56963175ced} & \lean{Cert/Tiles.lean} & $152$ & \code{18e1a2fcc54819a4} \\
-\lean{Cert/Arithmetic.lean} & $114$ & \code{251be118ca0b004c} & \lean{Cert/Trace.lean} & $74$ & \code{a3e30f4c31fd7232} \\
-\lean{Cert/Classification.lean} & $105$ & \code{55d9bec48d4b5931} & \lean{Cert/Values.lean} & $101$ & \code{4d0490c9f6ec0046} \\
-\lean{Cert/Compute.lean} & $33$ & \code{1333f3404280276c} & \lean{Cert9/Actions.lean} & $22$ & \code{10e789bcd1690598} \\
-\lean{Cert/Connect.lean} & $153$ & \code{9b10895721bed736} & \lean{Cert9/Basis.lean} & $70$ & \code{528d1a8dd8e782aa} \\
-\lean{Cert/Core.lean} & $64$ & \code{bb75e7813954e66f} & \lean{Cert9/BoardChecks.lean} & $28$ & \code{e565a38754ead7fa} \\
-\lean{Cert/Coverage.lean} & $19$ & \code{7948c945391916be} & \lean{Cert9/Boards.lean} & $112$ & \code{fb9cf2923cf30f32} \\
-\lean{Cert/Digits.lean} & $135$ & \code{19a00e025a8c6332} & \lean{Cert9/Bridge.lean} & $73$ & \code{aca5fc2930e716f0} \\
-\lean{Cert/Fast.lean} & $50$ & \code{ece35d1bb15e4ef8} & \lean{Cert9/Gather.lean} & $164$ & \code{0f710c37e11081f2} \\
-\lean{Cert/Finish.lean} & $89$ & \code{bd952fb37d432719} & \lean{Cert9/LayoutChecks.lean} & $24$ & \code{db39190305fa5ef0} \\
-\lean{Cert/Four.lean} & $42$ & \code{a9fa23e4c2c82919} & \lean{Cert9/Linear.lean} & $76$ & \code{33904e23a15f347a} \\
-\lean{Cert/Lanes.lean} & $106$ & \code{166ec3c3d5096df2} & \lean{Cert9/Marginal.lean} & $121$ & \code{d653c3ac4ac5b90d} \\
-\lean{Cert/Lookup.lean} & $65$ & \code{d504a113c9daa3d3} & \lean{Cert9/Matrix.lean} & $156$ & \code{179e56ac40c3daa2} \\
-\lean{Cert/Orbits.lean} & $59$ & \code{eac2b7570df8dc19} & \lean{Cert9/MatrixChecks.lean} & $132$ & \code{1d21be33ad7910cb} \\
-\lean{Cert/Packed.lean} & $165$ & \code{bf3026ba3d18fc6b} & \lean{Cert9/Projection.lean} & $11$ & \code{532a0016bb08dc9c} \\
-\lean{Cert/Read.lean} & $125$ & \code{cdce7c47b8a81bfb} & \lean{Cert9/Replay.lean} & $189$ & \code{b771d0018647aa0a} \\
-\lean{Cert/Roots.lean} & $115$ & \code{ab7e8abe114a19ab} & \lean{Cert9/Scan.lean} & $54$ & \code{b04ce7ff83eedaa4} \\
-\lean{Cert/Rows.lean} & $30$ & \code{a2d46ab791f262e8} & \lean{Cert9/ScanChecks.lean} & $40$ & \code{1d6a9ed5dc22d340} \\
-\lean{Cert/Sampling.lean} & $122$ & \code{54260c2dccb34e27} & \lean{Cert9/StreamChecks.lean} & $97$ & \code{4b5eda4a0d896139} \\
-\lean{Cert/Shared.lean} & $6$ & \code{6b0ae602e1b323b8} & \lean{Cert9/Tiles.lean} & $168$ & \code{a29d80aa7250e4c2} \\
-\lean{Cert/Sound.lean} & $41$ & \code{500d0d9ab8ca08a0} & \lean{Cert9/Trace.lean} & $54$ & \code{2a7c4a23458dc4af} \\
-\lean{Cert/Split.lean} & $102$ & \code{6e75746dd655e380} & \lean{Cert9/Wide.lean} & $87$ & \code{761bd5cf2c067ad7} \\
-\lean{Cert/Structures.lean} & $140$ & \code{321e99f05a9d99b3} & & & \\
+\lean{Cert/Accum.lean} & $60$ & \code{7781a56963175ced} & \lean{Cert9/Actions.lean} & $22$ & \code{10e789bcd1690598} \\
+\lean{Cert/Arithmetic.lean} & $114$ & \code{251be118ca0b004c} & \lean{Cert9/Basis.lean} & $70$ & \code{528d1a8dd8e782aa} \\
+\lean{Cert/Classification.lean} & $105$ & \code{55d9bec48d4b5931} & \lean{Cert9/BoardChecks.lean} & $28$ & \code{e565a38754ead7fa} \\
+\lean{Cert/Compute.lean} & $33$ & \code{1333f3404280276c} & \lean{Cert9/Boards.lean} & $112$ & \code{fb9cf2923cf30f32} \\
+\lean{Cert/Connect.lean} & $153$ & \code{9b10895721bed736} & \lean{Cert9/Bridge.lean} & $73$ & \code{aca5fc2930e716f0} \\
+\lean{Cert/Core.lean} & $64$ & \code{bb75e7813954e66f} & \lean{Cert9/Emit8.lean} & $34$ & \code{89d55af637fd655f} \\
+\lean{Cert/Coverage.lean} & $19$ & \code{7948c945391916be} & \lean{Cert9/Emit9.lean} & $34$ & \code{66eaf279815a137c} \\
+\lean{Cert/Digits.lean} & $135$ & \code{19a00e025a8c6332} & \lean{Cert9/EmitCache.lean} & $70$ & \code{9fe7a9a164d1402c} \\
+\lean{Cert/Fast.lean} & $50$ & \code{ece35d1bb15e4ef8} & \lean{Cert9/EmitCore.lean} & $105$ & \code{ec076593c1365197} \\
+\lean{Cert/Finish.lean} & $89$ & \code{bd952fb37d432719} & \lean{Cert9/EmitLayout.lean} & $63$ & \code{c75ad0a71bfd1adf} \\
+\lean{Cert/Four.lean} & $42$ & \code{a9fa23e4c2c82919} & \lean{Cert9/EmitOrbit.lean} & $123$ & \code{3f702691f4415c88} \\
+\lean{Cert/Lanes.lean} & $106$ & \code{166ec3c3d5096df2} & \lean{Cert9/Gather.lean} & $164$ & \code{0f710c37e11081f2} \\
+\lean{Cert/Lookup.lean} & $65$ & \code{d504a113c9daa3d3} & \lean{Cert9/LayoutChecks.lean} & $24$ & \code{db39190305fa5ef0} \\
+\lean{Cert/Orbits.lean} & $59$ & \code{eac2b7570df8dc19} & \lean{Cert9/Linear.lean} & $76$ & \code{33904e23a15f347a} \\
+\lean{Cert/Packed.lean} & $165$ & \code{bf3026ba3d18fc6b} & \lean{Cert9/Marginal.lean} & $121$ & \code{d653c3ac4ac5b90d} \\
+\lean{Cert/Read.lean} & $125$ & \code{cdce7c47b8a81bfb} & \lean{Cert9/Matrix.lean} & $156$ & \code{179e56ac40c3daa2} \\
+\lean{Cert/Roots.lean} & $115$ & \code{ab7e8abe114a19ab} & \lean{Cert9/MatrixChecks.lean} & $132$ & \code{1d21be33ad7910cb} \\
+\lean{Cert/Rows.lean} & $30$ & \code{a2d46ab791f262e8} & \lean{Cert9/Projection.lean} & $11$ & \code{532a0016bb08dc9c} \\
+\lean{Cert/Sampling.lean} & $122$ & \code{54260c2dccb34e27} & \lean{Cert9/Replay.lean} & $189$ & \code{b771d0018647aa0a} \\
+\lean{Cert/Shared.lean} & $6$ & \code{6b0ae602e1b323b8} & \lean{Cert9/Scan.lean} & $54$ & \code{b04ce7ff83eedaa4} \\
+\lean{Cert/Sound.lean} & $41$ & \code{500d0d9ab8ca08a0} & \lean{Cert9/ScanChecks.lean} & $40$ & \code{f7ee0b7b5e9bce26} \\
+\lean{Cert/Split.lean} & $102$ & \code{6e75746dd655e380} & \lean{Cert9/StreamChecks.lean} & $97$ & \code{4b5eda4a0d896139} \\
+\lean{Cert/Structures.lean} & $140$ & \code{321e99f05a9d99b3} & \lean{Cert9/Tiles.lean} & $168$ & \code{a29d80aa7250e4c2} \\
+\lean{Cert/Tiles.lean} & $152$ & \code{18e1a2fcc54819a4} & \lean{Cert9/Trace.lean} & $54$ & \code{2a7c4a23458dc4af} \\
+\lean{Cert/Trace.lean} & $74$ & \code{a3e30f4c31fd7232} & \lean{Cert9/Wide.lean} & $87$ & \code{761bd5cf2c067ad7} \\
+\lean{Cert/Values.lean} & $101$ & \code{4d0490c9f6ec0046} & & & \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{Permanent repository and reproduction commands.}
-The complete source tree, Lean~4 proofs, verification scripts, and archived integer certificates are hosted at \url{https://github.com/cxh1145147/Erdos128-Cert} (Lean verification baseline commit \lean{4bf1fae7d2ad90d4bcaf30bfcc0518d0ae151a7f}; Lean~\code{v4.35.0}, Mathlib~\code{v4.35.0} pinned in \lean{lean/lake-manifest.json}). Neither Lean building nor \code{export\_lean9 \dash\dash all \dash\dash check} nor \code{route\_b\_cover43\_replay} invokes Clarabel (the Python checks require only \code{numpy} and \code{scipy}):
+The complete source tree, Lean~4 proofs, verification scripts, and archived integer certificates are hosted at \url{https://github.com/cxh1145147/Erdos128-Cert} (Lean verification baseline commit \lean{523b083f6dbc0caeaa5a0cec83f89217d404435a}; Lean~\code{v4.35.0}, Mathlib~\code{v4.35.0} pinned in \lean{lean/lake-manifest.json}). Neither Lean building nor \code{export\_lean9 \dash\dash all \dash\dash check} nor \code{route\_b\_cover43\_replay} invokes Clarabel (the Python checks require only \code{numpy} and \code{scipy}):
 \begin{verbatim}
 cd lean
 taskset -c 0-9 env LEAN_NUM_THREADS=10 lake build Erdos128
