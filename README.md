@@ -53,37 +53,30 @@ This repository was developed under author direction (`Cui Xinghui`) using a mul
 
 ## Verification
 
-The numerical certificate modules import only Lean's `Init` and other numerical modules. Generated lookups are `noncomputable` so the kernel can reduce them without storing compiler code. The order-eight columns share their stream witnesses in `Cert9.Hosts8`. The graph proofs enter through `Cert.Finish` and `Cert9.Bridge` at the slice boundary.
+The immutable **Lean verification baseline** commit is `4bf1fae7d2ad90d4bcaf30bfcc0518d0ae151a7f` (zero Lean source diff relative to the subsequent manuscript commit; complete verbatim axiom audit in [`docs/bound43_audit_axioms.txt`](docs/bound43_audit_axioms.txt), 424-file LF SHA-256 manifest in [`docs/bound43_source_manifest.sha256`](docs/bound43_source_manifest.sha256), and complete 419-module standalone `leanchecker` ledger in [`docs/replay_bound43.tsv`](docs/replay_bound43.tsv)).
 
-For a smaller check, run these commands from `lean/`. The two pilot slices cover both order-nine layouts. The third target exercises the order-eight bridge.
-
-```bash
-lake build Erdos128.Pilot43 Erdos128.Cert9.O8Slice221
-lake env lean AuditPilot43.lean
-lake env leanchecker Erdos128.Cert9.Data291R7
-lake env leanchecker Erdos128.Cert9.Checks291
-```
-
-The staged [Linux build](scripts/build_bound43_linux.sh) checks the loaded module names of representative numerical imports and fails if any load Mathlib. The historical measurements below refer to the earlier verification baseline.
-
-The immutable **Lean verification baseline** commit is `b050d6d1e06f29f0ca1f4b33fb111ebfef65c120` (zero Lean source diff relative to the subsequent manuscript commit; complete verbatim axiom audit in [`docs/bound43_audit_axioms.txt`](docs/bound43_audit_axioms.txt) and 448-file LF SHA-256 manifest in [`docs/bound43_source_manifest.sha256`](docs/bound43_source_manifest.sha256)).
-
-[`Bound43.lean`](lean/Erdos128/Bound43.lean) assembles all 39 closed bands (54,652 kernel-checked host columns). [`Bound5_211.lean`](lean/Erdos128/Bound5_211.lean) and [`Bound42.lean`](lean/Erdos128/Bound42.lean) derive the earlier `5/211` and `1/42` exports by monotonicity (`bound_43 → bound_5_211 → bound_42`). See [docs/phase5_bound43_report.md](docs/phase5_bound43_report.md) for the full native Linux build, axiom audit (222,421 declarations / 207,136 theorems across 444 `Erdos128` modules), and 6-core per-module standalone `leanchecker` replay measurements (all 443 non-umbrella modules passed — 438 declaration-introducing plus 5 declaration-free import aggregators — peak single-module RSS `2.96 GiB`).
+All **354/354** generated numerical certificate modules (`377/419` non-umbrella modules in `Erdos128`) import only Lean's `Init` and other numerical modules (Zero-`Mathlib`). Generated lookups are `noncomputable` so the kernel reduces them without storing compiler IR, order-eight columns share stream witnesses in `Cert9.Hosts8`, and all 39 slice bridges are assembled directly in [`Bound43.lean`](lean/Erdos128/Bound43.lean) (compiled `Erdos128` `.olean`s total `497M`; 54,652 kernel-checked host columns). [`Bound5_211.lean`](lean/Erdos128/Bound5_211.lean) and [`Bound42.lean`](lean/Erdos128/Bound42.lean) derive the earlier `5/211` and `1/42` exports by monotonicity (`bound_43 → bound_5_211 → bound_42`). See [docs/phase5_bound43_report.md](docs/phase5_bound43_report.md) for the full native Linux build, axiom audit (`129,737` declarations / `80,746` theorems across `420` `Erdos128` modules), 8-worker per-module standalone `leanchecker` replay (`419/419` passed in `39.08 min`, peak single-module RSS `2.43 GiB`), and multi-module `leanchecker Erdos128` RAM probes (`3.60 GB` at 2 threads, `5.98 GB` at 4 threads).
 
 ```bash
 # 1. Linux / WSL2 build and axiom audit (Lean v4.35.0 + Mathlib cache)
 cd lean
-taskset -c 0-5 env LEAN_NUM_THREADS=6 lake build Erdos128
+taskset -c 0-9 env LEAN_NUM_THREADS=10 lake build Erdos128
 lake env lean AuditAxioms.lean
 cd ..
 
-# 2. Parallel per-module standalone leanchecker replay across the import closure
-python3 scripts/replay_bound43_parallel.py --workers 6 --log-file docs/replay_bound43.tsv
+# 2. Parallel per-module standalone leanchecker replay across all 419 non-umbrella modules
+python3 scripts/replay_bound43_parallel.py --workers 8 --log-file docs/replay_bound43.tsv
 
-# 3. Python solver-free certificate, exporter, and test-suite checks (from repo root; requires numpy and scipy)
+# 3. Smaller pilot & Zero-Mathlib check (from lean/)
+lake build Erdos128.Pilot43 Erdos128.Cert9.O8Checks221
+lake env lean AuditPilot43.lean
+lake env leanchecker Erdos128.Cert9.Data291R7
+lake env leanchecker Erdos128.Cert9.Checks291
+
+# 4. Python solver-free certificate, exporter, and test-suite checks (from repo root; requires numpy and scipy)
 python3 -B -m python.erdos128_sdp.route_b_cover43_replay
 python3 -B -m python.erdos128_sdp.export_lean9 --all --check
 python3 -B -m unittest python.erdos128_sdp.test_sdp python.erdos128_sdp.test_root5 python.erdos128_sdp.test_cover43
 ```
 
-On Windows, `scripts/verify_all.ps1` runs the frozen `Spec.lean` LF SHA-256 check, comment-stripped forbidden-token scan across all project Lean files (8 forbidden tokens), `lake build Erdos128`, and `AuditAxioms.lean` (with optional `-FreshReplay` and `-IncludePythonChecks`).
+The staged [Linux build](scripts/build_bound43_linux.sh) checks the loaded module names of representative numerical imports and fails if any load Mathlib. On Windows, `scripts/verify_all.ps1` runs the frozen `Spec.lean` LF SHA-256 check, comment-stripped forbidden-token scan across all 424 project Lean files (8 forbidden tokens), `lake build Erdos128`, and `AuditAxioms.lean` (with optional `-FreshReplay` and `-IncludePythonChecks`).
