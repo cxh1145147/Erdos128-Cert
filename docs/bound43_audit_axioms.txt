@@ -563,4 +563,4 @@ Erdos128.Cert.rep8_free (i : Fin 410) : (Erdos128.Cert.rep8 i).CliqueFree 3
 Erdos128.Cert.average {V : Type} [Fintype V] (G : SimpleGraph V) (F : SimpleGraph (Fin 8) → ℚ) :
   ∑ f, F (SimpleGraph.comap f G) = 1 / ↑(Nat.factorial 8) * ∑ f, ∑ p, F (SimpleGraph.comap (⇑p) (SimpleGraph.comap f G))
 'Erdos128.Cert.average' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked 222421 declarations including 207136 theorem declarations in 444 Erdos128 modules.
+Checked 129737 declarations including 80746 theorem declarations in 420 Erdos128 modules.

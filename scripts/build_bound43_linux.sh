@@ -49,13 +49,13 @@ batches() {
 
 # Use exactly the 39 imports selected by the theorem. Keep the old
 # 5/211 slice data and unrelated default targets out of the build.
-mapfile -t slices < <(sed -nE 's/^import (Erdos128\.Cert9\.(O8)?Slice[0-9]{3})$/\1/p' Erdos128/Bound43.lean)
-[[ ${#slices[@]} == 39 ]] || { echo "Expected 39 slice imports" >&2; exit 1; }
+mapfile -t slices < <(sed -nE 's/^import (Erdos128\.Cert9\.(O8)?Checks[0-9]{3})$/\1/p' Erdos128/Bound43.lean)
+[[ ${#slices[@]} == 39 ]] || { echo "Expected 39 slice check imports" >&2; exit 1; }
 data=()
 checks=()
 for target in "${slices[@]}"; do
-    lo=${target##*Slice}
-    if [[ $target == *.O8Slice* ]]; then
+    lo=${target##*Checks}
+    if [[ $target == *.O8Checks* ]]; then
         data+=("Erdos128.Cert9.O8Data$lo")
         checks+=("Erdos128.Cert9.O8Checks$lo")
     else
