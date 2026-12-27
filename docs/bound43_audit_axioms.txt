@@ -582,4 +582,4 @@ Erdos128.Cert.average {V : Type} [Fintype V] (G : SimpleGraph V) (F : SimpleGrap
   ∑ f, F (SimpleGraph.comap f G) = 1 / ↑(Nat.factorial 8) * ∑ f, ∑ p, F (SimpleGraph.comap (⇑p) (SimpleGraph.comap f G))
 'Erdos128.Cert.average' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked 141288 declarations including 80750 theorem declarations in 427 Erdos128 modules.
-AuditAxioms elapsed=4.42 s maxrss=2628688 KB
+AuditAxioms elapsed=9.97 s maxrss=2607404 KB

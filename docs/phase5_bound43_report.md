@@ -5,7 +5,7 @@
 All 39 closed density bands covering `[221/1000, 377/1000]` are assembled directly in [Bound43.lean](../lean/Erdos128/Bound43.lean) and combined with the pure-kernel outer reductions (`low_density_43` in [LowDensity.lean](../lean/Erdos128/LowDensity.lean), `high_density_43` and `reduction_43` in [HighDensityIndep.lean](../lean/Erdos128/HighDensityIndep.lean), consumed by [Middle.lean](../lean/Erdos128/Middle.lean)) to prove unconditionally for every finite triangle-free simple graph $G$ on $n \ge 0$ vertices that there exists $S \subseteq V$ with $2|S| + 1 \ge n$ and $43\,e(G[S]) \le n^2$. Earlier bounds [`Bound5_211.lean`](../lean/Erdos128/Bound5_211.lean) and [`Bound42.lean`](../lean/Erdos128/Bound42.lean) are preserved via one-line monotonicity (`bound_43 → bound_5_211 → bound_42`).
 
 Supporting archived verification artifacts in `docs/`:
-- [`docs/bound43_audit_axioms.txt`](bound43_audit_axioms.txt): complete verbatim `AuditAxioms.lean` output (`585` lines; `141,288` declarations / `80,750` theorems across `427` `Erdos128` modules).
+- [`docs/bound43_audit_axioms.txt`](bound43_audit_axioms.txt): complete verbatim `AuditAxioms.lean` output (`567` lines, zero dependency warnings; `141,288` declarations / `80,750` theorems across `427` `Erdos128` modules; all 9 pinned Lake dependencies verified at exact manifest revisions with zero non-whitespace diffs).
 - [`docs/bound43_source_manifest.sha256`](bound43_source_manifest.sha256): LF-normalized SHA-256 digests for all `431` tracked Lean 4 source files.
 - [`docs/replay_bound43.tsv`](replay_bound43.tsv): complete per-module standalone `leanchecker` replay ledger (`426/426` `PASS` rows with elapsed seconds and peak RSS KiB).
 
@@ -47,7 +47,7 @@ Measured on Linux under WSL2 `Ubuntu-26.04` (`Linux 6.18.58`, `x86_64-unknown-li
 | Verification Command | Wall Time | Peak RSS | Outcome |
 |---|---:|---:|---|
 | Full clean `taskset -c 0-9 lake build Erdos128` (10 cores) | **`29:18`** (`1,758s`; `Bound43` `1.7s`) | **2.72 GiB** (`2,851,296 KiB`) | Exit 0, `1,737` jobs, **`437M`** `.olean`s |
-| `lake env lean AuditAxioms.lean` | `4.42s` | **2.51 GiB** (`2,628,688 KiB`) | **`141,288` declarations (`80,750` theorems) across `427` `Erdos128` modules**, strictly `[propext, Classical.choice, Quot.sound]`, 4 negative controls passed |
+| `lake env lean AuditAxioms.lean` | `10.63s` | **2.49 GiB** (`2,606,416 KiB`) | **`141,288` declarations (`80,750` theorems) across `427` `Erdos128` modules**, strictly `[propext, Classical.choice, Quot.sound]`, 0 warnings, 4 negative controls passed |
 | 8-worker per-module standalone `leanchecker <Mod>` across all **426** non-umbrella `Erdos128` modules (`scripts/replay_bound43_parallel.py`) | **`42.32 min`** (`2,539.22s`, `332.16 min` sum time, `7.85×` utilization) | **2.43 GiB** (`2,549,108 KiB` on `Erdos128.Cert.Orbits`) | **`426 / 426` passed** (complete ledger in `docs/replay_bound43.tsv`) |
 | Multi-module `LEAN_NUM_THREADS=2 leanchecker -v Erdos128` (all 427 modules, 120s RAM probe) | `120s` probe | **3.12 GiB** (`3.35 GB` dec HWM) | Fits comfortably inside `7.7 GB` (`6.7 GB` avail) |
 | Multi-module `LEAN_NUM_THREADS=4 leanchecker -v Erdos128` (all 427 modules, 120s RAM probe) | `120s` probe | **5.16 GiB** (`5.54 GB` dec HWM) | Fits inside `7.7 GB` (`-0.55 GiB` below Phase 1.5; below `1/42` v1 `6.0 GB`) |
